@@ -1,20 +1,19 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button'
 import CounterTest from '@/components/CounterTest.vue'
+import MapMain from '@/components/MapMain.vue'
 </script>
 
 <template>
-  <h1 class="bg-secondary-900 text-white p-5">Hello Tailwind CSS!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
-
-  <div>
-    <Button variant="destructive"> Secondary </Button>
-    <Button>Login with Email</Button>
+  <div class="flex flex-col h-screen">
+    <header class="py-4 bg-primary-500 text-white text-center">
+      Sticky Header and Footer with Tailwind
+    </header>
+    <main class="flex-1 overflow-y-auto">
+      <MapMain />
+    </main>
+    <footer class="py-1 bg-gray-700 text-center text-white text-sm">Tailwind is Awesome 😎</footer>
   </div>
-  <CounterTest />
 </template>
 
 <style scoped></style>
