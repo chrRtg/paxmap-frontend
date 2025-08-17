@@ -1,6 +1,15 @@
 # paxmap-frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+## Stack / Tooling
+
+- Vue3
+- vue-router
+- Vite
+- Pinia
+- VueUse
+- Tailwind 4
+- shadcn-vue (Components)
+- lucide-vue-next (Icons)
 
 ## Recommended IDE Setup
 
