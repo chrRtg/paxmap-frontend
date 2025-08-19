@@ -15,31 +15,31 @@ export const useMapStore = defineStore('map', {
     mapname: '', // Name of the current map
   }),
   actions: {
-    setMap(mapInstance) {
+    setMap(mapInstance: L.Map | null) {
       this.map = mapInstance
     },
     getMap() {
       return this.map
     },
-    setL(LibraryReference) {
+    setL(LibraryReference: typeof L | null) {
       this.L = LibraryReference
     },
     getL() {
       return this.L
     },
-    setLocation(coords) {
+    setLocation(coords: [number, number]) {
       this.currentLoc = coords
     },
     getLocation() {
       return this.currentLoc
     },
-    setZoom(zoom) {
+    setZoom(zoom: number) {
       this.currentZoom = zoom
     },
     getZoom() {
       return this.currentZoom
     },
-    setMapname(name) {
+    setMapname(name: string) {
       this.mapname = name
     },
     getMapname() {
