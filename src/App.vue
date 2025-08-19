@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button'
 import CounterTest from '@/components/CounterTest.vue'
-import MapMain from '@/components/MapMain.vue'
+import MapMain from '@/components/map/MapMain.vue'
 </script>
 
 <template>

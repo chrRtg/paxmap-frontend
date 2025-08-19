@@ -1,5 +1,6 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useMapStore } from '@/stores/mapstore'
 import { APP_CONSTANTS, MAP_CONSTANTS } from '@/constants/constants.js'
 import { useStringUtils } from '@/composables/useStringUtils'
 
@@ -13,15 +14,23 @@ import 'leaflet.fullscreen/Control.FullScreen.css'
 import 'leaflet-switch-basemap/src/L.switchBasemap.css'
 import 'leaflet-control-resetview/src/L.Control.ResetView.css'
 
+const mapStore = useMapStore() // pinia store for map state management
 const { reduceString } = useStringUtils()
 
 const initialMap = ref(null)
+
+mapStore.setL(L) // set Leaflet instance in the store
+mapStore.setMap(initialMap)
 
 onMounted(() => {
   initMap()
 })
 
-function initMap() {
+function initMap(
+  mapName: string = 'kerys',
+  mapCoordinates: number[] = [0, 0],
+  mapZoom: number = 2,
+) {
   if (initialMap.value) {
     initialMap.value.remove()
   }
@@ -64,12 +73,21 @@ function initMap() {
   }).setView([1, 1], 2)
 
   // array with basemaps is in the format understood by L.basemapsSwitcher
+
+  interface BasemapItem {
+    layer: any // Leaflet TileLayer type
+    icon: string
+    name: string
+    techname: string
+    mapid: number
+  }
+
   const basemaps = [
     {
       layer: L.tileLayer(
         `${MAP_CONSTANTS.MAPTILES_URL}ancien/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
         {},
-      ).addTo(initialMap.value), //DEFAULT MAP
+      ),
       icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_ancien.png',
       name: 'Ancien',
       techname: reduceString('Ancien'),
@@ -117,6 +135,19 @@ function initMap() {
     },
   ]
 
+  // Usage - Find single element with techname "ancien"
+  const currentMap: BasemapItem | undefined = findBasemapByTechname(mapName, basemaps)
+  if (currentMap) {
+    currentMap.layer.addTo(initialMap.value)
+    initialMap.value.setView(mapCoordinates, mapZoom)
+  } else {
+    console.error('Basemap with techname `{$mapName}` not found')
+  }
+
+  mapStore.setMapname(mapName)
+  mapStore.setLocation(mapCoordinates)
+  mapStore.setZoom(mapZoom)
+
   // adds a reset switch to reset the map view to a defined position and zoom level
   L.control
     .resetView({
@@ -132,6 +163,10 @@ function initMap() {
   new L.basemapsSwitcher(basemaps, {
     position: 'bottomleft',
   }).addTo(initialMap.value)
+}
+
+function findBasemapByTechname(techname: string, basemaps: object): BasemapItem | undefined {
+  return basemaps.find((basemap: BasemapItem) => basemap.techname === techname)
 }
 </script>
 
