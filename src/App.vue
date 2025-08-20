@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Button } from '@/components/ui/button'
+import { ChevronLeft } from 'lucide-vue-next'
 import MapMain from './components/map/MapMain.vue'
 
 // Reactive state
@@ -62,14 +63,8 @@ onUnmounted(() => {
               class="text-white hover:bg-black/20 px-4 py-2 text-lg transition-colors"
               type="button"
             >
-              <i
-                :class="[
-                  'fa-solid fa-angle-left pr-2 rotate-transition',
-                  sidebarCollapsed ? 'rotate-180' : '',
-                ]"
-              ></i>
+              <ChevronLeft :class="['rotate-transition', sidebarCollapsed ? 'rotate-180' : '']" />
             </button>
-
             <!-- Brand -->
             <a
               href="#"
