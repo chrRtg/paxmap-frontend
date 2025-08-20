@@ -1,23 +1,33 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { ChevronFirst } from 'lucide-vue-next'
 
-// Reactive state
-const sidebarCollapsed = ref(false)
-const mobileMenuOpen = ref(false)
+import { useAsideStore } from '@/stores/aside'
 
-// Methods
-const toggleSidebar = () => {
-  sidebarCollapsed.value = !sidebarCollapsed.value
-}
+const asideStore = useAsideStore()
 
 const checkSidebarVisibility = () => {
-  if (window.innerWidth >= 1000) {
-    sidebarCollapsed.value = false
+  if (window.innerWidth >= 500) {
+    asideStore.open()
+    console.log('desktop ' + window.innerWidth)
   } else {
-    sidebarCollapsed.value = true
+    asideStore.close()
+    console.log('MOBILE ' + window.innerWidth)
   }
 }
+
+watch(
+  () => asideStore.isAsideOpen,
+  (newValue, oldValue) => {
+    console.log('Aside state changed:', { newValue, oldValue })
+  },
+)
+watch(
+  () => asideStore.hasAside,
+  (newValue, oldValue) => {
+    console.log('hasAside state changed:', { newValue, oldValue })
+  },
+)
 
 // Lifecycle hooks
 onMounted(() => {
@@ -40,7 +50,7 @@ onUnmounted(() => {
     <aside
       :class="[
         'w-[264px] min-w-[264px] sidebar-transition shadow-2xl z-50 overflow-hidden bg-stone-700 text-white',
-        sidebarCollapsed ? '-ml-[264px]' : '',
+        asideStore.isAsideOpen ? '' : '-ml-[264px]',
       ]"
     >
       <div class="h-full overflow-y-auto overflow-x-hidden">
@@ -57,17 +67,19 @@ onUnmounted(() => {
           <div class="flex items-center">
             <!-- Sidebar Toggle Button -->
             <button
-              @click="toggleSidebar"
+              @click="asideStore.toggle()"
               class="text-white hover:bg-black/20 px-2 py-2 text-lg transition-colors"
               type="button"
             >
-              <ChevronFirst :class="['rotate-transition', sidebarCollapsed ? 'rotate-180' : '']" />
+              <ChevronFirst
+                :class="['rotate-transition', asideStore.isAsideOpen ? '' : 'rotate-180']"
+              />
             </button>
 
             <!-- Brand -->
             <a
               href="#"
-              @click.prevent="toggleSidebar"
+              @click.prevent="asideStore.toggle()"
               class="text-white font-bold text-xl hover:text-white/90 no-underline"
             >
               PaxmaP
