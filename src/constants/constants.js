@@ -13,4 +13,5 @@ export const MAP_CONSTANTS = {
   MAP_SIZE: [8192, 8192],
   MIN_ZOOm: 1,
   MAX_ZOOM: 6,
+  MAP_ATTRIBUTION: 'All intellectual property and assets related to Pax Dei game are reserved by MAINFRAME INDUSTRIES',
 }

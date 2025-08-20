@@ -58,7 +58,7 @@ export function useInitMapComposable() {
       {
         layer: L.tileLayer(
           `${MAP_CONSTANTS.MAPTILES_URL}ancien/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
-          {},
+          { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION },
         ),
         icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_ancien.png',
         name: 'Ancien',
@@ -68,7 +68,7 @@ export function useInitMapComposable() {
       {
         layer: L.tileLayer(
           `${MAP_CONSTANTS.MAPTILES_URL}kerys/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
-          {},
+          { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION },
         ),
         icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_kerys.png',
         name: 'Kerys',
@@ -78,7 +78,7 @@ export function useInitMapComposable() {
       {
         layer: L.tileLayer(
           `${MAP_CONSTANTS.MAPTILES_URL}inis-gallia/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
-          {},
+          { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION },
         ),
         icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_inis-gallia.png',
         name: 'Inis-Gallia',
@@ -88,7 +88,7 @@ export function useInitMapComposable() {
       {
         layer: L.tileLayer(
           `${MAP_CONSTANTS.MAPTILES_URL}merrie/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
-          {},
+          { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION },
         ),
         icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_merrie.png',
         name: 'Merrie',
@@ -98,7 +98,7 @@ export function useInitMapComposable() {
       {
         layer: L.tileLayer(
           `${MAP_CONSTANTS.MAPTILES_URL}lyonesse/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
-          {},
+          { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION },
         ),
         icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_lyonesse.png',
         name: 'Lyonesse',

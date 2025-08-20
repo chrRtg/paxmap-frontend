@@ -1,8 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { Button } from '@/components/ui/button'
-import { ChevronLeft } from 'lucide-vue-next'
-import MapMain from './components/map/MapMain.vue'
+import { ChevronFirst } from 'lucide-vue-next'
 
 // Reactive state
 const sidebarCollapsed = ref(false)
@@ -60,11 +58,12 @@ onUnmounted(() => {
             <!-- Sidebar Toggle Button -->
             <button
               @click="toggleSidebar"
-              class="text-white hover:bg-black/20 px-4 py-2 text-lg transition-colors"
+              class="text-white hover:bg-black/20 px-2 py-2 text-lg transition-colors"
               type="button"
             >
-              <ChevronLeft :class="['rotate-transition', sidebarCollapsed ? 'rotate-180' : '']" />
+              <ChevronFirst :class="['rotate-transition', sidebarCollapsed ? 'rotate-180' : '']" />
             </button>
+
             <!-- Brand -->
             <a
               href="#"
@@ -79,7 +78,7 @@ onUnmounted(() => {
       </nav>
 
       <!-- Main Content -->
-      <MapMain class="flex-1 w-full h-full bg-stone-800" />
+      <RouterView />
 
       <!-- Footer -->
       <footer class="bg-stone-800 text-gray-300 p-2 text-xs">

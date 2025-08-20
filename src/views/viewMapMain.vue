@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { onMounted } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
-import { useInitMapComposable } from './useInitMap'
-import { APP_CONSTANTS, MAP_CONSTANTS } from '@/constants/constants.js'
-import { useMultiFetch, ApiResult } from '@/composables/useMultiFetch'
+import { useInitMapComposable } from '../components/map/useInitMap'
+import { useMultiFetch } from '@/composables/useMultiFetch'
 
 const { initMap } = useInitMapComposable()
 
@@ -60,7 +59,7 @@ onMounted(() => {
     </div>
     //-->
   </div>
-  <div id="paxmap" class="w-full h-full"></div>
+  <div id="paxmap" class="flex-1 w-full h-full"></div>
 </template>
 
 <style scoped>
