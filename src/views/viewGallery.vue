@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useAsideStore } from '@/stores/aside'
 const asideStore = useAsideStore()
 </script>

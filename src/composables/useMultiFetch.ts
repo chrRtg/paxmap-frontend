@@ -22,7 +22,7 @@ export function useMultiFetch(urls: string[]) {
         ),
       )
 
-      results.value = settled.map((result, i) => {
+      results.value = settled.map((result, _i) => {
         if (result.status === 'fulfilled') {
           return { success: true, data: result.value, error: null }
         } else {

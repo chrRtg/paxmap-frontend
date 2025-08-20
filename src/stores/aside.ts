@@ -1,5 +1,6 @@
 // stores/aside.ts
 // This file defines a Pinia store for managing the state of the off-canvas sidebar (aside)
+import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
 export const useAsideStore = defineStore('aside', () => {
