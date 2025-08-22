@@ -53,6 +53,7 @@ onMounted(() => {
 </script>
 
 <template>
+  <div id="paxmap" class="flex-1 w-full h-full"></div>
   <div
     v-if="showSpinner"
     class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-2000"
@@ -83,7 +84,6 @@ onMounted(() => {
       ></path>
     </svg>
   </div>
-  <div id="paxmap" class="flex-1 w-full h-full"></div>
 </template>
 
 <style scoped>
