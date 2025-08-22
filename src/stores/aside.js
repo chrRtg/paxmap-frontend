@@ -21,7 +21,7 @@ export const useAsideStore = defineStore('aside', () => {
       isAsideOpen.value = false
     }
   }
-  function setIsMobile(val: boolean) {
+  function setIsMobile(val) {
     isMobile.value = val
   }
   function setHasAside() {

@@ -1,4 +1,4 @@
-import { ref, toRaw, shallowRef } from 'vue'
+import { shallowRef } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
@@ -12,48 +12,41 @@ import 'leaflet-control-resetview'
 export function useInitMapComposable() {
   const mapStore = useMapStore()
   const { reduceString } = useStringUtils()
-  const initialMap = shallowRef(null) // Use shallowRef to avoid deep reactivity issues with Leaflet objects
+  const initialMap = shallowRef(null)
 
-  type Basemap = {
-    layer: L.TileLayer
-    icon: string
-    name: string
-    techname: string
-    mapid: number
-  }
-
-  function findBasemapByTechname(techname: string, basemaps: Basemap[]) {
+  function findBasemapByTechname(techname, basemaps) {
     return basemaps.find((basemap) => basemap.techname === techname)
   }
 
   function initMap(
-    mapName: string = 'kerys',
-    mapCoordinates: number[] = [0, 0],
-    mapZoom: number = 2,
+    mapName = 'kerys',
+    mapCoordinates = [0, 0],
+    mapZoom = 2,
   ) {
     const yx = L.latLng
-    const xy = function (x: number[] | number, y: number = 0) {
+    const xy = function (x, y = 0) {
       if (Array.isArray(x)) {
         return yx(x[1], x[0])
       }
       return yx(y, x)
     }
 
-    L.CRS.MySimple = L.extend({}, L.CRS.Simple, {
+    const mySimpleCRS = L.extend({}, L.CRS.Simple, {
       transformation: new L.Transformation(1 / 16, 0, 1 / 16, 0),
     })
 
     const bounds = L.latLngBounds([xy([0, 0]), xy(MAP_CONSTANTS.MAP_SIZE)])
 
-    // here we reference the DOM Object with the id 'paxmap'
     initialMap.value = L.map('paxmap', {
-      crs: L.CRS.MySimple,
-      fullscreenControl: true,
+      crs: mySimpleCRS,
       doubleClickZoom: false,
       maxBounds: bounds,
       minZoom: MAP_CONSTANTS.MIN_ZOOM,
       maxZoom: MAP_CONSTANTS.MAX_ZOOM,
     }).setView([1, 1], 2)
+
+    // Add fullscreen control after map initialization
+    L.control.fullscreen({ position: 'topleft' }).addTo(initialMap.value)
 
     const basemaps = [
       {
@@ -130,7 +123,7 @@ export function useInitMapComposable() {
     }).addTo(initialMap.value)
 
     // persist the map state in the store
-    mapStore.setMap(initialMap)
+    mapStore.setMap(initialMap.value)
     mapStore.setMapname(mapName)
     mapStore.setLocation(mapCoordinates)
     mapStore.setZoom(mapZoom)
@@ -150,16 +143,18 @@ export function useInitMapComposable() {
     })
   }
 
-  function handleMapChange(event: Event) {
-    // let prevmapname = currentmapname;
+  function handleMapChange(event) {
     mapStore.setMapname(event.layer.options.layername)
   }
 
-  function handleMapZoomChange(event: Event) {
-    mapStore.setZoom(event.target.getZoom())
+  function handleMapZoomChange(event) {
+    const map = event.target
+    if (map && typeof map.getZoom === 'function') {
+      mapStore.setZoom(map.getZoom())
+    }
   }
 
-  function handleMapMoveChange(event: Event) {
+  function handleMapMoveChange(event) {
     const pos = event.target.getCenter()
     mapStore.setLocation([pos.lng, pos.lat])
   }

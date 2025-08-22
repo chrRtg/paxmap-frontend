@@ -1,5 +1,6 @@
 // src/router.ts
 import { createRouter, createWebHistory } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
 
 import MapMain from '@/views/viewMapMain.vue'
 import Gallery from '@/views/viewGallery.vue'

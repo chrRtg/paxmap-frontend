@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script setup>
 import { onMounted, computed, toRaw, ref } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { APP_CONSTANTS } from '@/constants/constants.ts'
-import { useInitMapComposable } from '../components/map/useInitMap'
+import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 
 const { initMap } = useInitMapComposable()

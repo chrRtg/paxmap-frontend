@@ -41,6 +41,12 @@ npm run dev
 npm run build
 ```
 
+### preview Build in local webserver
+
+```sh
+npm run preview
+```
+
 ### Lint with [ESLint](https://eslint.org/)
 
 ```sh

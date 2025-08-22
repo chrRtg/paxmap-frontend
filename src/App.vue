@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { onMounted, onUnmounted, watch } from 'vue'
 import { ChevronFirst } from 'lucide-vue-next'
 
 import { useAsideStore } from '@/stores/aside'
