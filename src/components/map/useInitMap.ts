@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
-import { MAP_CONSTANTS } from '@/constants/constants.js'
+import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
 
 import * as L from 'leaflet'
@@ -13,7 +13,15 @@ export function useInitMapComposable() {
   const { reduceString } = useStringUtils()
   const initialMap = ref(null)
 
-  function findBasemapByTechname(techname: string, basemaps: any[]) {
+  type Basemap = {
+    layer: L.TileLayer
+    icon: string
+    name: string
+    techname: string
+    mapid: number
+  }
+
+  function findBasemapByTechname(techname: string, basemaps: Basemap[]) {
     return basemaps.find((basemap) => basemap.techname === techname)
   }
 
@@ -23,26 +31,22 @@ export function useInitMapComposable() {
     mapZoom: number = 2,
   ) {
     if (initialMap.value) {
-      initialMap.value.remove()
+      initialMap.value = ''
     }
 
     const yx = L.latLng
-    const xy = function (x: number[] | number, y?: number) {
+    const xy = function (x: number[] | number, y: number = 0) {
       if (Array.isArray(x)) {
         return yx(x[1], x[0])
       }
       return yx(y, x)
     }
 
-    // @ts-ignore
     L.CRS.MySimple = L.extend({}, L.CRS.Simple, {
       transformation: new L.Transformation(1 / 16, 0, 1 / 16, 0),
     })
 
-    const bounds = L.latLngBounds([
-      xy([0, 0]),
-      xy([MAP_CONSTANTS.MAP_SIZE, MAP_CONSTANTS.MAP_SIZE]),
-    ])
+    const bounds = L.latLngBounds([xy([0, 0]), xy(MAP_CONSTANTS.MAP_SIZE)])
 
     // here we reference the DOM Object with the id 'paxmap'
     initialMap.value = L.map('paxmap', {
@@ -119,7 +123,6 @@ export function useInitMapComposable() {
     mapStore.setLocation(mapCoordinates)
     mapStore.setZoom(mapZoom)
 
-    // @ts-ignore
     L.control
       .resetView({
         position: 'topleft',
@@ -129,7 +132,6 @@ export function useInitMapComposable() {
       })
       .addTo(initialMap.value)
 
-    // @ts-ignore
     new L.basemapsSwitcher(basemaps, {
       position: 'bottomleft',
     }).addTo(initialMap.value)

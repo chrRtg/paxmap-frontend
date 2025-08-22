@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS - Center A Div</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .method-box {
+            transition: all 0.3s ease;
+        }
+
+        .method-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-2">Centering Techniques with Tailwind CSS</h1>
+        <p class="text-center text-gray-600 mb-12">Different ways to vertically and horizontally center a div</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Method 1: Flexbox -->
+            <div class="bg-white p-6 rounded-xl shadow-md method-box">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">1. Flexbox Method</h2>
+                <div class="h-48 bg-gray-100 rounded-lg flex justify-center items-center">
+                    <div class="bg-blue-500 text-white px-4 py-2 rounded-lg">Centered with Flexbox</div>
+                </div>
+                <div class="mt-4 p-4 bg-gray-800 text-white rounded-lg font-mono text-sm">
+                    <p>flex justify-center items-center</p>
+                </div>
+            </div>
+
+            <!-- Method 2: Grid -->
+            <div class="bg-white p-6 rounded-xl shadow-md method-box">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">2. Grid Method</h2>
+                <div class="h-48 bg-gray-100 rounded-lg grid place-items-center">
+                    <div class="bg-green-500 text-white px-4 py-2 rounded-lg">Centered with Grid</div>
+                </div>
+                <div class="mt-4 p-4 bg-gray-800 text-white rounded-lg font-mono text-sm">
+                    <p>grid place-items-center</p>
+                </div>
+            </div>
+
+            <!-- Method 3: Absolute Positioning -->
+            <div class="bg-white p-6 rounded-xl shadow-md method-box">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">3. Absolute Positioning</h2>
+                <div class="h-48 bg-gray-100 rounded-lg relative">
+                    <div
+                        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-purple-500 text-white px-4 py-2 rounded-lg">
+                        Centered with Absolute</div>
+                </div>
+                <div class="mt-4 p-4 bg-gray-800 text-white rounded-lg font-mono text-sm">
+                    <p>absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2</p>
+                </div>
+            </div>
+
+            <!-- Method 4: Margin Auto -->
+            <div class="bg-white p-6 rounded-xl shadow-md method-box">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">4. Margin Auto (Flex Alternative)</h2>
+                <div class="h-48 bg-gray-100 rounded-lg flex">
+                    <div class="m-auto bg-yellow-500 text-white px-4 py-2 rounded-lg">Centered with Margin Auto</div>
+                </div>
+                <div class="mt-4 p-4 bg-gray-800 text-white rounded-lg font-mono text-sm">
+                    <p>flex + m-auto</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">When to Use Each Method</h2>
+            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                <li><span class="font-medium">Flexbox</span> - Best for centering items within a container when you're
+                    already using flexbox for layout</li>
+                <li><span class="font-medium">Grid</span> - Most modern approach, simple and clean when using CSS grid
+                </li>
+                <li><span class="font-medium">Absolute Positioning</span> - Useful when you need to center an element
+                    relative to its parent regardless of other content</li>
+                <li><span class="font-medium">Margin Auto</span> - Good alternative when working with flexbox and single
+                    elements</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
