@@ -184,3 +184,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .text-label {
+    @apply text-white text-[2em] font-normal whitespace-nowrap [text-shadow:-1px_-1px_0_#000,1px_-1px_0_#000,-1px_1px_0_#000,1px_1px_0_#000];
+  }
+}

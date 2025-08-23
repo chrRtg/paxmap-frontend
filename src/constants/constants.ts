@@ -9,9 +9,9 @@ export const APP_CONSTANTS = {
 }
 
 export const MAP_CONSTANTS = {
-  MAPTILES_URL: 'https://map.paxtools.info/map_tiles/',
+  MAPTILES_URL: 'https://map.paxtools.info/',
   MAP_VERSION: '250611',
-  MAP_SIZE: [8192, 8192],
+  MAP_SIZE: [4096, 4096], // 1/2 original size of the map images
   MIN_ZOOM: 1,
   MAX_ZOOM: 6,
   MAP_ATTRIBUTION:

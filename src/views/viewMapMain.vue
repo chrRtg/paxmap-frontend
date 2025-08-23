@@ -3,9 +3,11 @@ import { onMounted, computed, toRaw, ref } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { APP_CONSTANTS } from '@/constants/constants.ts'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
+import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 
 const { initMap } = useInitMapComposable()
+const { buildMapData } = useBuildMapdataComposable()
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
@@ -38,12 +40,12 @@ async function init() {
   // only call loadMap if ALL were successful
   const allSuccessful = results.value.every((r) => r.success)
   if (allSuccessful) {
-    console.log(toRaw(allData.value[0]))
-    console.log(toRaw(allData.value[1]))
-    console.log(toRaw(allData.value[2]))
-
+    mapStore.currentServer = 1 // ### tbd set current server, maybe from a store for user settings
     initMap()
+    buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
     showSpinner.value = false
+
+    console.log(mapStore.mapData)
   }
 }
 
@@ -55,6 +57,7 @@ onMounted(() => {
 <template>
   <div id="paxmap" class="flex-1 w-full h-full"></div>
   <div
+    id="mapspinner"
     v-if="showSpinner"
     class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-2000"
   >

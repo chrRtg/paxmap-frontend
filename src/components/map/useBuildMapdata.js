@@ -1,0 +1,235 @@
+import { useMapStore } from '@/stores/mapstore'
+import { MAP_CONSTANTS } from '@/constants/constants.ts'
+import { useStringUtils } from '@/composables/useStringUtils'
+import { useEventListener } from '@vueuse/core'
+import * as L from 'leaflet'
+
+
+export function useBuildMapdataComposable() {
+  const mapStore = useMapStore()
+  const { reduceString } = useStringUtils()
+
+
+  function buildMapData(
+    categoriesFromApi = null,
+    locationFromApi = null,
+    serversFromApi = null,
+  ) {
+    CreateMapCategorystorage(categoriesFromApi)
+    fillMapdata(locationFromApi)
+
+    for (const [key, value] of Object.entries(mapStore.mapCategoriesLookup)) {
+      //console.log('mapCategoriesLookup key', key, 'value', value.ct);
+      mapStore.map.addLayer(mapStore.mapData['kerys']['mapdatalayer'][value.ct][key]);
+    }
+  }
+
+
+  /**
+   * Creates a structured object we finally keep all map-layers, markers and text, build from API categories and the basemaps object.
+   * @param {Array} categories - The API categories.
+   * @returns {Object} The structured category object.
+   */
+  function CreateMapCategorystorage(categories) {
+    for (let key in categories) {
+      var c_slug = reduceString(categories[key].cat_slug);
+      var ct_slug = reduceString(categories[key].cattype_slug);
+
+      // create category and subcategories in mapStore.mapCategories
+
+      // category type in object? Otherwise add him
+      if (!mapStore.mapCategories.hasOwnProperty(ct_slug)) {
+        mapStore.mapCategories[ct_slug] = {
+          tid: categories[key].cattype_id,
+          slug: ct_slug,
+          name: categories[key]['cattype_name_' + mapStore.currentLanguage] ? categories[key]['cattype_name_' + mapStore.currentLanguage] : categories[key]['cattype_name'],
+          mapspec: categories[key].cattype_mapspec
+        };
+        mapStore.mapCategories[ct_slug]['categories'] = new Object();
+        // add a map layer for this category into each map
+        mapStore.basemaps.forEach((mapval) => {
+          let mapname = reduceString(mapval.name);
+          if (!mapStore.mapData[mapname]) {
+            mapStore.mapData[mapname] = {};  // make sure parent exists
+          }
+          if (!mapStore.mapData[mapname].mapdatalayer) {
+            mapStore.mapData[mapname].mapdatalayer = {};  // create mapdatalayer if missing
+          }
+          mapStore.mapData[mapname].mapdatalayer[ct_slug] = {};
+        });
+      }
+      // add category entry
+      if (!mapStore.mapCategories[ct_slug]['categories'].hasOwnProperty(c_slug)) {
+        mapStore.mapCategories[ct_slug]['categories'][c_slug] = {
+          tid: categories[key].cattype_id,
+          id: categories[key].cat_id,
+          type: categories[key].loc_type,
+          slug: c_slug,
+          name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name']
+        };
+        mapStore.mapCategoriesLookup[c_slug] = {
+          id: categories[key].cat_id,
+          type: categories[key].loc_type,
+          name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
+          ct: ct_slug,
+          icon: (categories[key].cat_icon ? `${MAP_CONSTANTS.MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
+        };
+        // add a map layer for this subcategory into each map
+        mapStore.basemaps.forEach((mapval) => {
+          let mapname = reduceString(mapval.name);
+          mapStore.mapData[mapname]['mapdatalayer'][ct_slug][c_slug] = L.layerGroup();
+        });
+      }
+    }
+  }
+
+  /**
+   * Fill map data with markers from locations.
+   * parse locations into data structure "Mapdata" and map markers to the layer
+   *
+   * @param {Object[]} locations - Array of location objects.
+   */
+  function fillMapdata(locations) {
+
+    locations.forEach((location) => {
+      // create marker
+      addMarkerToMap(location);
+    });
+  }
+
+  /**
+   * Put a location marker to the map.
+   * @param {*} location
+   * @returns
+   */
+  function addMarkerToMap(location) {
+
+    const ctSlug = reduceString(location.cattype_slug);
+    const cSlug = reduceString(location.cat_slug);
+
+    // if categorytype of location is specific to a server check if current location matches current selected server
+    if (location.cattype_mapspec != 0 && mapStore.currentServer != location.pdserver_id) {
+      // no match, skip, don't show the location
+      return;
+    }
+
+    // if category of icon not exists, skip this
+    if (!mapStore.mapData[mapStore.mapname]['mapdatalayer'][ctSlug][cSlug]) {
+      return;
+    }
+
+    let marker = null;
+    switch (location.loc_type) {
+      case 'location':
+        marker = addLocationToMap(location, cSlug, ctSlug);
+        break;
+      case 'text':
+        marker = addTextToMap(location, cSlug, ctSlug);
+        break;
+      default:
+        console.warn('Unknown location type: ' + location.loc_type);
+    }
+
+    if (marker) {
+      // the Handler detects and distinguished between single and doubleclick
+      // ### tbd
+      // marker.on('click', (e) => {
+      //   onEventMarkerClick(e);
+      // });
+
+      // Add marker to map data layer
+      if (location.mapname && mapStore.mapData[location.mapname]) {
+        mapStore.mapData[location.mapname]['mapdatalayer'][ctSlug][cSlug].addLayer(marker);
+      }
+
+      // ### tbd maybe needed later for editing?
+      // if (show_marker && show_marker['location_id'] == location.pd_id) {
+      //   show_marker['marker'] = marker;
+      // }
+    }   // if marker is in new state, add it to the new marker list}
+  }
+
+
+  /**
+   * Creates a location-marker for a location and binds a tooltip to it.
+   * called by addMarkerToMap()
+   * @param {Object} location - The location object containing lat, lon, description, etc.
+   * @param {string} cSlug - The category slug.
+   * @param {string} ctSlug - The category type slug.
+   * @returns {L.Marker} - The created marker with tooltip.
+   */
+  function addLocationToMap(location, cSlug, ctSlug) {
+    var tooltip_text = mapStore.mapCategoriesLookup[cSlug].name;
+    var marker_class = 'marker_icon';
+
+    // if location is owned by the user, highlight the marker background
+    if (location.iamowner === 1) {
+      marker_class = 'marker_ownericon';
+    }
+
+    // if location has a description, add it to the tooltip and highlight the marker
+    if (location.description) {
+      tooltip_text += '<br>' + location.description;
+      marker_class += ' marker_descicon_border'
+    }
+
+    // define icon
+    var pdIcon = L.icon({
+      iconUrl: mapStore.mapCategoriesLookup[cSlug].icon,
+      iconSize: [32, 32], // size of the icon
+      iconAnchor: [16, 16], // point of the icon which will correspond to marker's location
+      shadowAnchor: [32, 16],
+      className: marker_class
+    });
+
+    // Create a new marker
+    const marker = new L.Marker([location.lat, location.lon], {
+      draggable: false,
+      myCustomId: location.pd_id,
+      ct_slug: ctSlug,
+      c_slug: cSlug,
+      icon: pdIcon,
+    });
+
+    marker.bindTooltip(tooltip_text, {
+      permanent: false,
+      direction: 'bottom',
+      offset: L.point(0, 14),
+      noWrap: false,
+      opacity: 0.9
+    });
+
+    return marker;
+  }
+
+
+  /**
+   * Creates a text-marker and binds a tooltip to it.
+   * called by addMarkerToMap()
+   * @param {Object} location - The location object containing lat, lon, description, etc.
+   * @param {string} cSlug - The category slug.
+   * @param {string} ctSlug - The category type slug.
+   * @returns {L.Marker} - The created text-marker with tooltip.
+   */
+  function addTextToMap(location, cSlug, ctSlug) {
+
+    const marker = L.marker([location.lat, location.lon], {
+      icon: L.divIcon({
+        html: '<div>' + location.description + '</div>',
+        className: 'text-label',
+        iconSize: null
+      }),
+      draggable: false,
+      myCustomId: location.pd_id,
+      ct_slug: ctSlug,
+      c_slug: cSlug,
+    });
+
+    return marker;
+  }
+
+
+  return {
+    buildMapData,
+  }
+}

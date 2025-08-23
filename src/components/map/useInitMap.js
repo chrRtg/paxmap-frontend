@@ -10,8 +10,8 @@ import 'leaflet-switch-basemap'
 import 'leaflet-control-resetview'
 
 export function useInitMapComposable() {
-  const mapStore = useMapStore()
   const { reduceString } = useStringUtils()
+  const mapStore = useMapStore()
   const initialMap = shallowRef(null)
 
   function findBasemapByTechname(techname, basemaps) {
@@ -37,7 +37,7 @@ export function useInitMapComposable() {
 
     const bounds = L.latLngBounds([xy([0, 0]), xy(MAP_CONSTANTS.MAP_SIZE)])
 
-    initialMap.value = L.map('paxmap', {
+    const initialMap = L.map('paxmap', {
       crs: mySimpleCRS,
       doubleClickZoom: false,
       maxBounds: bounds,
@@ -46,65 +46,67 @@ export function useInitMapComposable() {
     }).setView([1, 1], 2)
 
     // Add fullscreen control after map initialization
-    L.control.fullscreen({ position: 'topleft' }).addTo(initialMap.value)
+    L.control.fullscreen({ position: 'topleft' }).addTo(initialMap)
 
     const basemaps = [
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}ancien/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/ancien/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Ancien') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_ancien.png',
+        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_ancien.png',
         name: 'Ancien',
         techname: reduceString('Ancien'),
         mapid: 8,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}kerys/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/kerys/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Kerys') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_kerys.png',
+        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_kerys.png',
         name: 'Kerys',
         techname: reduceString('Kerys'),
         mapid: 9,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}inis-gallia/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/inis-gallia/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Inis-Gallia') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_inis-gallia.png',
+        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_inis-gallia.png',
         name: 'Inis-Gallia',
         techname: reduceString('Inis-Gallia'),
         mapid: 10,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}merrie/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/merrie/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Merrie') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_merrie.png',
+        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_merrie.png',
         name: 'Merrie',
         techname: reduceString('Merrie'),
         mapid: 11,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}lyonesse/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/lyonesse/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Lyonesse') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + '64/pd_lyonesse.png',
+        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_lyonesse.png',
         name: 'Lyonesse',
         techname: reduceString('Lyonesse'),
         mapid: 12,
       },
     ]
 
+    mapStore.basemaps = basemaps
+
     const currentMap = findBasemapByTechname(mapName, basemaps)
     if (currentMap) {
-      currentMap.layer.addTo(initialMap.value)
-      initialMap.value.setView(mapCoordinates, mapZoom)
+      currentMap.layer.addTo(initialMap)
+      initialMap.setView(mapCoordinates, mapZoom)
     } else {
       console.error(`Basemap with techname \`${mapName}\` not found`)
     }
@@ -116,29 +118,29 @@ export function useInitMapComposable() {
         latlng: [0, 0],
         zoom: 2,
       })
-      .addTo(initialMap.value)
+      .addTo(initialMap)
 
     new L.basemapsSwitcher(basemaps, {
       position: 'bottomleft',
-    }).addTo(initialMap.value)
+    }).addTo(initialMap)
 
     // persist the map state in the store
-    mapStore.setMap(initialMap.value)
+    mapStore.setMap(initialMap)
     mapStore.setMapname(mapName)
     mapStore.setLocation(mapCoordinates)
     mapStore.setZoom(mapZoom)
 
-    registerMapEvents()
+    registerMapEvents(initialMap)
   }
 
-  function registerMapEvents() {
-    useEventListener(initialMap.value, 'basemapChange', (evt) => {
+  function registerMapEvents(initialMap) {
+    useEventListener(initialMap, 'basemapChange', (evt) => {
       handleMapChange(evt)
     })
-    useEventListener(initialMap.value, 'zoomend', (evt) => {
+    useEventListener(initialMap, 'zoomend', (evt) => {
       handleMapZoomChange(evt)
     })
-    useEventListener(initialMap.value, 'moveend', (evt) => {
+    useEventListener(initialMap, 'moveend', (evt) => {
       handleMapMoveChange(evt)
     })
   }
@@ -157,6 +159,7 @@ export function useInitMapComposable() {
   function handleMapMoveChange(event) {
     const pos = event.target.getCenter()
     mapStore.setLocation([pos.lng, pos.lat])
+    console.log('Map changed, new bounds: ', mapStore.map.getBounds())
   }
 
   return {
