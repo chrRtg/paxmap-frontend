@@ -9,7 +9,6 @@ export function useBuildMapdataComposable() {
   const mapStore = useMapStore()
   const { reduceString } = useStringUtils()
 
-
   function buildMapData(
     categoriesFromApi = null,
     locationFromApi = null,
@@ -18,10 +17,8 @@ export function useBuildMapdataComposable() {
     CreateMapCategorystorage(categoriesFromApi)
     fillMapdata(locationFromApi)
 
-    for (const [key, value] of Object.entries(mapStore.mapCategoriesLookup)) {
-      //console.log('mapCategoriesLookup key', key, 'value', value.ct);
-      mapStore.map.addLayer(mapStore.mapData['kerys']['mapdatalayer'][value.ct][key]);
-    }
+    // for testing purposes only
+    //activateMapLayers()
   }
 
 
@@ -31,21 +28,22 @@ export function useBuildMapdataComposable() {
    * @returns {Object} The structured category object.
    */
   function CreateMapCategorystorage(categories) {
+    let mapCategories = new Object();
     for (let key in categories) {
       var c_slug = reduceString(categories[key].cat_slug);
       var ct_slug = reduceString(categories[key].cattype_slug);
 
-      // create category and subcategories in mapStore.mapCategories
+      // create category and subcategories in mapCategories
 
       // category type in object? Otherwise add him
-      if (!mapStore.mapCategories.hasOwnProperty(ct_slug)) {
-        mapStore.mapCategories[ct_slug] = {
+      if (!mapCategories.hasOwnProperty(ct_slug)) {
+        mapCategories[ct_slug] = {
           tid: categories[key].cattype_id,
           slug: ct_slug,
           name: categories[key]['cattype_name_' + mapStore.currentLanguage] ? categories[key]['cattype_name_' + mapStore.currentLanguage] : categories[key]['cattype_name'],
           mapspec: categories[key].cattype_mapspec
         };
-        mapStore.mapCategories[ct_slug]['categories'] = new Object();
+        mapCategories[ct_slug]['categories'] = new Object();
         // add a map layer for this category into each map
         mapStore.basemaps.forEach((mapval) => {
           let mapname = reduceString(mapval.name);
@@ -59,13 +57,14 @@ export function useBuildMapdataComposable() {
         });
       }
       // add category entry
-      if (!mapStore.mapCategories[ct_slug]['categories'].hasOwnProperty(c_slug)) {
-        mapStore.mapCategories[ct_slug]['categories'][c_slug] = {
+      if (!mapCategories[ct_slug]['categories'].hasOwnProperty(c_slug)) {
+        mapCategories[ct_slug]['categories'][c_slug] = {
           tid: categories[key].cattype_id,
           id: categories[key].cat_id,
           type: categories[key].loc_type,
           slug: c_slug,
-          name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name']
+          name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
+          icon: (categories[key].cat_icon ? `${MAP_CONSTANTS.MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
         };
         mapStore.mapCategoriesLookup[c_slug] = {
           id: categories[key].cat_id,
@@ -81,6 +80,8 @@ export function useBuildMapdataComposable() {
         });
       }
     }
+    mapStore.setMapCategories(mapCategories)
+
   }
 
   /**
@@ -227,7 +228,6 @@ export function useBuildMapdataComposable() {
 
     return marker;
   }
-
 
   return {
     buildMapData,

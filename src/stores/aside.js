@@ -6,7 +6,7 @@ import { ref } from 'vue'
 export const useAsideStore = defineStore('aside', () => {
   const isAsideOpen = ref(false)
   const isMobile = ref(false)
-  const hasAside = ref(true)
+  const hasAside = ref(false)
 
   function open() {
     isAsideOpen.value = hasAside.value ? true : false

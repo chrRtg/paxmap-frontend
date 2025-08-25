@@ -1,5 +1,5 @@
 // src/stores/useMapStore.ts
-import { shallowRef } from 'vue'
+import { shallowRef, ref, nextTick } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useMapStore = defineStore('map', {
@@ -14,35 +14,39 @@ export const useMapStore = defineStore('map', {
     mapname: '', // Name of the current map
     basemaps: shallowRef([]), // basemap data object
     mapData: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
-    mapCategories: shallowRef([]), // categories of map data
-    mapCategoriesLookup: shallowRef([]), // lookup table for categories by slug
+    mapCategories: ([]), // hierachical categories of map data
+    mapCategoriesLookup: shallowRef([]), // flat
+    // lookup table for categories by slug
     currentLanguage: 'en', // current language for the map
     currentServer: null, // current server (if applicable)
+    loaded: ref(false), // whether the map data has been loaded
+    filterstate: ref({}), // state of the map filters
   }),
   actions: {
     setMap(mapInstance) {
       this.map = mapInstance
     },
-    getMap() {
-      return this.map
+    resizeMap() {
+      if (typeof this.map.invalidateSize === 'function') {
+        nextTick(() => {
+          this.map.invalidateSize()
+        })
+      }
     },
     setLocation(coords) {
       this.currentLoc = coords
     },
-    getLocation() {
-      return this.currentLoc
-    },
     setZoom(zoom) {
       this.currentZoom = zoom
-    },
-    getZoom() {
-      return this.currentZoom
     },
     setMapname(name) {
       this.mapname = name
     },
-    getMapname() {
-      return this.mapname
+    setMapCategories(categories) {
+      this.mapCategories = categories
+    },
+    setFilterState(filterstate) {
+      this.filterstate = filterstate
     },
     resetMap() {
       this.map = null
@@ -50,5 +54,15 @@ export const useMapStore = defineStore('map', {
       this.currentZoom = 2
       this.mapname = ''
     },
+  },
+  getters: {
+    getMap: (state) => state.map,
+    getLocation: (state) => state.currentLoc,
+    getZoom: (state) => state.currentZoom,
+    getMapname: (state) => state.mapname,
+    isMapLoaded: (state) => state.loaded,
+    getMapCategories: (state) => state.mapCategories,
+    getMapCategoriesLookup: (state) => state.mapCategoriesLookup,
+    getFilterState: (state) => state.filterstate,
   },
 })

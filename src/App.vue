@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, watch } from 'vue'
-import { ChevronFirst } from 'lucide-vue-next'
+import { IconLayoutSidebarRightExpandFilled } from '@tabler/icons-vue'
 
 import { useAsideStore } from '@/stores/aside'
 
 const asideStore = useAsideStore()
 
 const checkSidebarVisibility = () => {
-  if (window.innerWidth >= 500) {
+  if (window.innerWidth >= 768) {
     asideStore.open()
     console.log('desktop ' + window.innerWidth)
   } else {
@@ -15,19 +15,6 @@ const checkSidebarVisibility = () => {
     console.log('MOBILE ' + window.innerWidth)
   }
 }
-
-watch(
-  () => asideStore.isAsideOpen,
-  (newValue, oldValue) => {
-    console.log('Aside state changed:', { newValue, oldValue })
-  },
-)
-watch(
-  () => asideStore.hasAside,
-  (newValue, oldValue) => {
-    console.log('hasAside state changed:', { newValue, oldValue })
-  },
-)
 
 // Lifecycle hooks
 onMounted(() => {
@@ -49,12 +36,13 @@ onUnmounted(() => {
     <!-- Sidebar -->
     <aside
       :class="[
-        'w-[264px] min-w-[264px] sidebar-transition shadow-2xl z-50 overflow-hidden bg-stone-700 text-white',
+        'w-[264px] min-w-[264px] sidebar-transition shadow-2xl z-50 overflow-hidden bg-neutral-800 text-white',
         asideStore.isAsideOpen ? '' : '-ml-[264px]',
       ]"
     >
       <div class="h-full overflow-y-auto overflow-x-hidden">
-        <nav class="sticky top-0 bg-pax-brown-dark p-4 text-white">I am sidebar</nav>
+        <router-view name="sidebar" />
+        <!-- <nav class="sticky top-0 bg-pax-brown-dark p-4 text-white">I am sidebar</nav> -->
         <!-- Add sidebar content here -->
       </div>
     </aside>
@@ -71,7 +59,8 @@ onUnmounted(() => {
               class="text-white hover:bg-black/20 px-2 py-2 text-lg transition-colors"
               type="button"
             >
-              <ChevronFirst
+              <IconLayoutSidebarRightExpandFilled
+                stroke="{4}"
                 :class="['rotate-transition', asideStore.isAsideOpen ? '' : 'rotate-180']"
               />
             </button>

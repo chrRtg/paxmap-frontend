@@ -19,8 +19,10 @@
   },
   "dependencies": {
     "@drustack/leaflet.resetview": "^1.9.2",
+    "@tabler/icons-vue": "^3.34.1",
     "@tailwindcss/vite": "^4.1.12",
     "@unhead/vue": "^2.0.14",
+    "@vueuse/components": "^13.7.0",
     "@vueuse/core": "^13.7.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -28,7 +30,6 @@
     "leaflet-control-resetview": "^1.0.0",
     "leaflet-switch-basemap": "^1.0.6",
     "leaflet.fullscreen": "^4.0.0",
-    "lucide-vue-next": "^0.539.0",
     "pinia": "^3.0.3",
     "reka-ui": "^2.4.1",
     "tailwind-merge": "^3.3.1",

@@ -1,5 +1,6 @@
 import { shallowRef } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
+
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { useEventListener } from '@vueuse/core'
@@ -147,6 +148,7 @@ export function useInitMapComposable() {
 
   function handleMapChange(event) {
     mapStore.setMapname(event.layer.options.layername)
+    activateMapLayers()
   }
 
   function handleMapZoomChange(event) {
@@ -159,7 +161,6 @@ export function useInitMapComposable() {
   function handleMapMoveChange(event) {
     const pos = event.target.getCenter()
     mapStore.setLocation([pos.lng, pos.lat])
-    console.log('Map changed, new bounds: ', mapStore.map.getBounds())
   }
 
   return {

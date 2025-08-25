@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, computed, toRaw, ref } from 'vue'
+import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
 import { APP_CONSTANTS } from '@/constants/constants.ts'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
@@ -28,6 +29,7 @@ const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
 
 async function init() {
+  // fetch all data from the API
   await fetchData()
 
   // log errors from within the component
@@ -43,10 +45,19 @@ async function init() {
     mapStore.currentServer = 1 // ### tbd set current server, maybe from a store for user settings
     initMap()
     buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
+    mapStore.loaded = true
     showSpinner.value = false
 
     console.log(mapStore.mapData)
   }
+}
+
+/**
+ * if the map container size changes, invalidate the map size
+ * @param entries
+ */
+function onResizeObserver() {
+  mapStore.resizeMap()
 }
 
 onMounted(() => {
@@ -55,7 +66,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div id="paxmap" class="flex-1 w-full h-full"></div>
+  <div id="paxmap" v-resize-observer="onResizeObserver" class="flex-1 w-full h-full"></div>
   <div
     id="mapspinner"
     v-if="showSpinner"
@@ -91,6 +102,6 @@ onMounted(() => {
 
 <style scoped>
 #paxmap {
-  background-color: var(--color-stone-700);
+  background-color: var(--color-neutral-700);
 }
 </style>
