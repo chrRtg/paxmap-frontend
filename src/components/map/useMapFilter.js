@@ -9,9 +9,7 @@ export function useMapFilterComposable() {
   const { reduceString } = useStringUtils()
 
   function initMapFilter() {
-    buildMapFilter()
-    console.log('Map filter initialized with state:', mapStore.filterstate)
-
+    buildMapFilterstate()
 
     watch(mapStore.filterstate, (newVal, oldVal) => {
       console.log("filterstate changed from", oldVal, newVal)
@@ -20,7 +18,11 @@ export function useMapFilterComposable() {
 
   }
 
-  function buildMapFilter() {
+  /**
+   * create a flat datastructure to keep the state of the filter,
+   * which category is shown/selected and which is hidden on the map
+   */
+  function buildMapFilterstate() {
     let filterstate = {}
     for (const [key, value] of Object.entries(mapStore.mapCategories)) {
       filterstate[value.slug] = new Object();
@@ -39,6 +41,95 @@ export function useMapFilterComposable() {
     mapStore.setFilterState(filterstate)
   }
 
+  /**
+   * Show or hide all categories in a category group
+   * Enabele them in the filter and show them on the map
+   * @param groupSlug String  CategoryTypeSlug
+   */
+  function toggleFilterCategorySelection(groupSlug) {
+    const sval = mapStore.filterstate[groupSlug]._state > 50 ? false : true // enable or disable all in category group?
+    mapStore.filterstate[groupSlug]._state = sval ? 100 : 0
+
+    for (const [categorySlug, value] of Object.entries(mapStore.filterstate[groupSlug])) {
+      if (categorySlug.startsWith('_')) {
+        continue
+      }
+      mapStore.filterstate[groupSlug][categorySlug] = sval
+      showOrHideCategory(groupSlug, categorySlug)
+    }
+  }
+
+  /**
+   * Toggle category visibility on the map.
+   * @groupSlug String  CategoryTypeSlug
+   * @categorySlug  String  CatgegoryType
+   */
+  function toggleCategory(groupSlug, categorySlug) {
+    // toggle value
+    mapStore.filterstate[groupSlug][categorySlug] = !mapStore.filterstate[groupSlug][categorySlug]
+    showOrHideCategory(groupSlug, categorySlug)
+  }
+
+  /**
+   * Depending on the filterstate, show or hide the category on the map
+   * @param groupSlug
+   * @param categorySlug
+   */
+  function showOrHideCategory(groupSlug, categorySlug) {
+    if (mapStore.filterstate[groupSlug][categorySlug]) {
+      showMapLayer(groupSlug, categorySlug)
+    } else {
+      hideMapLayer(groupSlug, categorySlug)
+    }
+
+    calculateCategoryGroupPercentage()
+  }
+
+  /**
+   * Set Filterstate to true, ensure the category is shown on the map
+   * @param groupSlug
+   * @param categorySlug
+   */
+  function trueFilterstate(groupSlug, categorySlug) {
+    mapStore.filterstate[groupSlug][categorySlug] = true
+    showOrHideCategory(groupSlug, categorySlug)
+  }
+
+  /**
+   * Set Filterstate to true, ensure the category is hidden on the map
+   * @param groupSlug
+   * @param categorySlug
+   */
+  function falseFilterstate(groupSlug, categorySlug) {
+    mapStore.filterstate[groupSlug][categorySlug] = false
+    showOrHideCategory(groupSlug, categorySlug)
+  }
+
+
+  /**
+   * calclulate the percentage of enabled categories in a category group
+   * store the rounded integer in _state of each category group
+   */
+  function calculateCategoryGroupPercentage() {
+    let truecount = 0
+    let count = 0
+    for (const [categoryGroupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
+      truecount = 0
+      count = 0
+      for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
+        if (categorySlug.startsWith('_')) {
+          continue
+        }
+        count++
+        if (cvalue) {
+          truecount++
+        }
+      }
+      mapStore.filterstate[categoryGroupSlug]._state = Math.round((truecount / count) * 100)
+    }
+  }
+
+
 
 
   function showMapLayer(catgroup, category) {
@@ -50,6 +141,10 @@ export function useMapFilterComposable() {
 
   return {
     initMapFilter,
+    toggleFilterCategorySelection,
+    toggleCategory,
+    trueFilterstate,
+    falseFilterstate,
     showMapLayer,
     hideMapLayer
   }

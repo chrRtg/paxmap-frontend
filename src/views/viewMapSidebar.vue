@@ -2,13 +2,20 @@
 import { ref, watch, computed } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useAsideStore } from '@/stores/aside'
-import { IconCaretRightFilled } from '@tabler/icons-vue'
+import { IconCaretRightFilled, IconFilter } from '@tabler/icons-vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
+import PercentageIcon from '@/components/ui/usePercentageIcon.vue'
 
 const mapStore = useMapStore() // pinia store for map state management
 const asideStore = useAsideStore()
 
-const { initMapFilter, showMapLayer, hideMapLayer } = useMapFilterComposable()
+const {
+  initMapFilter,
+  toggleFilterCategorySelection,
+  toggleCategory,
+  trueFilterstate,
+  falseFilterstate,
+} = useMapFilterComposable()
 
 const filterReady = ref(false)
 
@@ -25,7 +32,11 @@ watch(
 // Track expanded/collapsed state by group.tid
 const expanded = ref(new Set())
 
-function toggleFilterCategory(tid) {
+/**
+ * Open or close category group in the Sidebar
+ * @param tid
+ */
+function toggleFilterCategoryVisibility(tid) {
   if (expanded.value.has(tid)) {
     expanded.value.delete(tid)
   } else {
@@ -35,33 +46,15 @@ function toggleFilterCategory(tid) {
   expanded.value = new Set(expanded.value)
 }
 
-function toggleCategory(groupSlug, categorySlug) {
-  // toggle value
-  mapStore.filterstate[groupSlug][categorySlug] = !mapStore.filterstate[groupSlug][categorySlug]
-  if (mapStore.filterstate[groupSlug][categorySlug]) {
-    showMapLayer(groupSlug, categorySlug)
-  } else {
-    hideMapLayer(groupSlug, categorySlug)
-  }
-}
-
-// gives for a catgegory the filterstate. If true, show border
+/**
+ * gives for a catgegory the filterstate. If true, show border
+ * also shows or hides the category on the map
+ */
 const showBorder = computed(() => {
-  return (group, category) => {
-    console.log('showBorder', group, category, mapStore.filterstate[group][category])
-    return mapStore.filterstate[group][category]
+  return (groupSlug, categorySlug) => {
+    return mapStore.filterstate[groupSlug][categorySlug]
   }
 })
-
-function trueFilterstate(group, category) {
-  console.log('trueFilterstate', group, category)
-  mapStore.filterstate[group][category] = true
-}
-
-function falseFilterstate(group, category) {
-  console.log('falseFilterstate', group, category)
-  mapStore.filterstate[group][category] = false
-}
 </script>
 
 <template>
@@ -78,19 +71,46 @@ function falseFilterstate(group, category) {
 
     <div v-if="filterReady">
       <p>Map is loaded and ready!</p>
-      <h2 class="text-lg font-bold text-neutral-200">Filters</h2>
+      <div class="flex items-center gap-1 text-neutral-300">
+        <IconFilter color="var(--color-secondary-500)" />
+        <h2 class="text-lg font-bold text-neutral-300">Filters</h2>
+        <button
+          @click="toggleFilterCategoryVisibility('animals')"
+          aria-label="Toggle category list"
+        >
+          <PercentageIcon
+            :percent="0"
+            class="inline ml-2 size-6"
+            color="var(--color-secondary-500)"
+          />
+        </button>
+      </div>
       <ul>
         <li v-for="group in mapStore.mapCategories" :key="group.tid" class="mt-2">
-          <div class="flex items-center gap-1">
-            <button @click="toggleFilterCategory(group.tid)" aria-label="Toggle category list">
+          <div class="flex items-center gap-1 text-neutral-300">
+            <button
+              @click="toggleFilterCategoryVisibility(group.tid)"
+              aria-label="Toggle category list"
+            >
               <IconCaretRightFilled
                 class="transition-transform duration-350 size-5"
                 :class="{ 'rotate-90': expanded.has(group.tid) }"
               />
             </button>
-            <a href="#" @click.prevent="toggleFilterCategory(group.tid)" class="text-neutral-300">
-              {{ group.name }}
-            </a>
+            <a href="#" @click.prevent="toggleFilterCategoryVisibility(group.tid)" class="">{{
+              group.name
+            }}</a>
+
+            <button
+              @click="toggleFilterCategorySelection(group.slug)"
+              aria-label="Show/Hide all in category"
+            >
+              <PercentageIcon
+                :percent="mapStore.filterstate[group.slug]._state"
+                class="inline ml-2 size-5 align-[-15%]"
+                color="var(--color-primary-600)"
+              />
+            </button>
           </div>
           <!-- Categories list shown below, not in flex row -->
           <transition
@@ -106,9 +126,13 @@ function falseFilterstate(group, category) {
                 <div class="flex items-center gap-1 py-1">
                   <div
                     :class="showBorder(group.slug, cat.slug) ? 'border border-primary-700' : ''"
-                    class="w-[28px] h-[28px] flex items-center justify-center"
+                    class="w-[24px] h-[24px] flex items-center justify-center transition-transform hover:delay-500 hover:duration-200 duration-100 ease-in-out hover:scale-400 hover:bg-neutral-700 cursor-pointer"
                   >
-                    <img :src="cat.icon" class="w-[24px] h-[24px]" />
+                    <img
+                      :src="cat.icon"
+                      class="w-[22px] h-[22px]"
+                      @click.prevent="toggleCategory(group.slug, cat.slug)"
+                    />
                   </div>
                   <a
                     href="#"
