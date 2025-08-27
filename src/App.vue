@@ -9,10 +9,8 @@ const asideStore = useAsideStore()
 const checkSidebarVisibility = () => {
   if (window.innerWidth >= 768) {
     asideStore.open()
-    console.log('desktop ' + window.innerWidth)
   } else {
     asideStore.close()
-    console.log('MOBILE ' + window.innerWidth)
   }
 }
 

@@ -18,7 +18,6 @@ const routes = [
       default: MapMain,
       sidebar: MapSidebar,
     },
-    props: (route) => ({ id: route.params.id ? Number(route.params.id) : null }),
   },
   { path: '/gallery', name: 'Gallery', component: Gallery },
   { path: '/imprint', name: 'Imprint', component: Imprint },

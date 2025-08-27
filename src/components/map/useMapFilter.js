@@ -10,10 +10,11 @@ export function useMapFilterComposable() {
 
   function initMapFilter() {
     buildMapFilterstate()
+    renderFilterState()
 
-    watch(mapStore.filterstate, (newVal, oldVal) => {
-      console.log("filterstate changed from", oldVal, newVal)
-    })
+    // watch(mapStore.filterstate, (newVal, oldVal) => {
+    //   console.log("filterstate changed from", oldVal, newVal)
+    // })
 
 
   }
@@ -26,7 +27,7 @@ export function useMapFilterComposable() {
     let filterstate = {}
     for (const [key, value] of Object.entries(mapStore.mapCategories)) {
       filterstate[value.slug] = new Object();
-      filterstate[value.slug]['_state'] = 0;
+      filterstate[value.slug]['_state'] = 100;
       // Sort categories by localized name
       let sorted_category = Object.fromEntries(
         Object.entries(mapStore.mapCategories[key]['categories']).sort(([, a], [, b]) => a.name.localeCompare(b.name))
@@ -34,7 +35,7 @@ export function useMapFilterComposable() {
 
       // add categories
       for (const [ckey, cvalue] of Object.entries(sorted_category)) {
-        filterstate[value.slug][cvalue.slug] = false;
+        filterstate[value.slug][cvalue.slug] = true;
       }
 
     }
@@ -43,6 +44,7 @@ export function useMapFilterComposable() {
 
   /**
    * Show or hide all categories in a category group
+   * Show if _state is < 50, hide if _state is >50
    * Enabele them in the filter and show them on the map
    * @param groupSlug String  CategoryTypeSlug
    */
@@ -68,6 +70,43 @@ export function useMapFilterComposable() {
     // toggle value
     mapStore.filterstate[groupSlug][categorySlug] = !mapStore.filterstate[groupSlug][categorySlug]
     showOrHideCategory(groupSlug, categorySlug)
+  }
+
+  /**
+     * calclulate the percentage of enabled categories in a category group
+     * store the rounded integer in _state of each category group
+     */
+  function calculateCategoryGroupPercentage() {
+    let truecount = 0
+    let count = 0
+    for (const [categoryGroupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
+      truecount = 0
+      count = 0
+      for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
+        if (categorySlug.startsWith('_')) {
+          continue
+        }
+        count++
+        if (cvalue) {
+          truecount++
+        }
+      }
+      mapStore.filterstate[categoryGroupSlug]._state = Math.round((truecount / count) * 100)
+    }
+  }
+
+  /**
+   * Show or hide all categories on the map depending on the filterstate
+   */
+  function renderFilterState() {
+    for (const [categoryGroupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
+      for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
+        if (categorySlug.startsWith('_')) {
+          continue
+        }
+        showOrHideCategory(categoryGroupSlug, categorySlug)
+      }
+    }
   }
 
   /**
@@ -105,38 +144,22 @@ export function useMapFilterComposable() {
     showOrHideCategory(groupSlug, categorySlug)
   }
 
+  /**
+   * Add a layer to the map
+   * @param catgroup
+   * @param category
+   */
+  function showMapLayer(catgroup, category) {
+    mapStore.map.addLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
+  }
 
   /**
-   * calclulate the percentage of enabled categories in a category group
-   * store the rounded integer in _state of each category group
+   * Remove a layer from the map
+   * @param catgroup
+   * @param category
    */
-  function calculateCategoryGroupPercentage() {
-    let truecount = 0
-    let count = 0
-    for (const [categoryGroupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
-      truecount = 0
-      count = 0
-      for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
-        if (categorySlug.startsWith('_')) {
-          continue
-        }
-        count++
-        if (cvalue) {
-          truecount++
-        }
-      }
-      mapStore.filterstate[categoryGroupSlug]._state = Math.round((truecount / count) * 100)
-    }
-  }
-
-
-
-
-  function showMapLayer(catgroup, category) {
-    mapStore.map.addLayer(mapStore.mapData['kerys']['mapdatalayer'][catgroup][category]);
-  }
   function hideMapLayer(catgroup, category) {
-    mapStore.map.removeLayer(mapStore.mapData['kerys']['mapdatalayer'][catgroup][category]);
+    mapStore.map.removeLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
   }
 
   return {
@@ -145,6 +168,7 @@ export function useMapFilterComposable() {
     toggleCategory,
     trueFilterstate,
     falseFilterstate,
+    renderFilterState,
     showMapLayer,
     hideMapLayer
   }

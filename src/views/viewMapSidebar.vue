@@ -15,6 +15,7 @@ const {
   toggleCategory,
   trueFilterstate,
   falseFilterstate,
+  renderFilterState,
 } = useMapFilterComposable()
 
 const filterReady = ref(false)
@@ -25,6 +26,7 @@ watch(
   (newValue, oldValue) => {
     asideStore.setHasAside()
     initMapFilter()
+
     filterReady.value = true
   },
 )
@@ -44,6 +46,27 @@ function toggleFilterCategoryVisibility(tid) {
   }
   // Force reactivity because Set is not deeply reactive
   expanded.value = new Set(expanded.value)
+}
+
+const allFiltersToggleP = ref(100)
+let allFiltersToggle = true
+
+/**
+ * Toggle all categories on or off
+ */
+function toggleFilterAll() {
+  allFiltersToggle = !allFiltersToggle
+  allFiltersToggleP.value = allFiltersToggle ? 100 : 0
+  for (const [groupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
+    mapStore.filterstate[groupSlug]['_state'] = allFiltersToggle ? 100 : 0
+    for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
+      if (categorySlug.startsWith('_')) {
+        continue
+      }
+      mapStore.filterstate[groupSlug][categorySlug] = allFiltersToggle
+    }
+  }
+  renderFilterState()
 }
 
 /**
@@ -71,15 +94,17 @@ const showBorder = computed(() => {
 
     <div v-if="filterReady">
       <p>Map is loaded and ready!</p>
-      <div class="flex items-center gap-1 text-neutral-300">
+      <!-- Filter START -->
+      <div
+        class="flex items-center gap-1 text-neutral-300"
+        @click="toggleFilterAll()"
+        aria-label="Toggle category group list"
+      >
         <IconFilter color="var(--color-secondary-500)" />
         <h2 class="text-lg font-bold text-neutral-300">Filters</h2>
-        <button
-          @click="toggleFilterCategoryVisibility('animals')"
-          aria-label="Toggle category list"
-        >
+        <button>
           <PercentageIcon
-            :percent="0"
+            :percent="allFiltersToggleP"
             class="inline ml-2 size-6"
             color="var(--color-secondary-500)"
           />
@@ -147,5 +172,6 @@ const showBorder = computed(() => {
         </li>
       </ul>
     </div>
+    <!-- Filter END -->
   </nav>
 </template>
