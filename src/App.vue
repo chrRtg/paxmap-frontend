@@ -118,7 +118,7 @@ onUnmounted(() => {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(67, 38, 14);
+  background-color: var(--color-primary-500);
   border-radius: 20px;
   border: transparent;
 }

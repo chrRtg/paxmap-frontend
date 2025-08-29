@@ -1,29 +1,25 @@
 <script setup>
-import { ref, watch, computed } from 'vue'
+import { ref, watch } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useAsideStore } from '@/stores/aside'
-import { IconCaretRightFilled, IconFilter } from '@tabler/icons-vue'
+import { useUserStore } from '@/stores/userstore'
+import { IconCaretRightFilled, IconFilter, IconHistory } from '@tabler/icons-vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
-import PercentageIcon from '@/components/ui/usePercentageIcon.vue'
+import PercentageIcon from '@/components/ui/PercentageIcon.vue'
+import FilterItem from '@/components/ui/FilterItem.vue'
 
 const mapStore = useMapStore() // pinia store for map state management
 const asideStore = useAsideStore()
+const userStore = useUserStore()
 
-const {
-  initMapFilter,
-  toggleFilterCategorySelection,
-  toggleCategory,
-  trueFilterstate,
-  falseFilterstate,
-  renderFilterState,
-} = useMapFilterComposable()
+const { initMapFilter, toggleFilterCategorySelection, renderFilterState } = useMapFilterComposable()
 
 const filterReady = ref(false)
 
 // wait until the map data has been fetched from the API and processed
 watch(
   () => mapStore.loaded,
-  (newValue, oldValue) => {
+  () => {
     asideStore.setHasAside()
     initMapFilter()
 
@@ -59,7 +55,7 @@ function toggleFilterAll() {
   allFiltersToggleP.value = allFiltersToggle ? 100 : 0
   for (const [groupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
     mapStore.filterstate[groupSlug]['_state'] = allFiltersToggle ? 100 : 0
-    for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
+    for (const [categorySlug] of Object.entries(cgvalue)) {
       if (categorySlug.startsWith('_')) {
         continue
       }
@@ -68,35 +64,30 @@ function toggleFilterAll() {
   }
   renderFilterState()
 }
-
-/**
- * gives for a catgegory the filterstate. If true, show border
- * also shows or hides the category on the map
- */
-const showBorder = computed(() => {
-  return (groupSlug, categorySlug) => {
-    return mapStore.filterstate[groupSlug][categorySlug]
-  }
-})
 </script>
 
 <template>
   <nav class="sticky top-0 bg-neutral-800 p-4 text-white">
-    <h2 class="text-lg font-bold mb-2">Map Sidebar</h2>
-    <ol>
-      <li>
-        <a href="#" @click="trueFilterstate('animals', 'bear')">bear on</a>
-      </li>
-      <li><a href="#" @click="falseFilterstate('animals', 'bear')">bear off</a></li>
-      <li><a href="#" @click="trueFilterstate('flowers', 'batflower')">batflower on</a></li>
-      <li><a href="#" @click="falseFilterstate('flowers', 'batflower')">batflower off</a></li>
-    </ol>
-
     <div v-if="filterReady">
-      <p>Map is loaded and ready!</p>
+      <!-- History START -->
+      <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
+        <IconHistory color="var(--color-secondary-500)" />
+        <h2 class="text-lg font-bold text-neutral-300">History</h2>
+      </div>
+      <ul class="ml-6 mt-1 text-sm">
+        <li v-for="(item, index) in userStore.getHistory" :key="index">
+          <FilterItem
+            :groupSlug="mapStore.mapCategoriesLookup[item].ct"
+            :categorySlug="item"
+            :name="mapStore.mapCategoriesLookup[item].name"
+            :icon="mapStore.mapCategoriesLookup[item].icon"
+          />
+        </li>
+      </ul>
+      <!-- History END -->
       <!-- Filter START -->
       <div
-        class="flex items-center gap-1 text-neutral-300"
+        class="flex items-center gap-1 text-neutral-300 mt-7"
         @click="toggleFilterAll()"
         aria-label="Toggle category group list"
       >
@@ -148,24 +139,12 @@ const showBorder = computed(() => {
           >
             <ul v-if="expanded.has(group.tid)" class="ml-6 mt-1 text-sm">
               <li v-for="cat in Object.values(group.categories)" :key="cat.id">
-                <div class="flex items-center gap-1 py-1">
-                  <div
-                    :class="showBorder(group.slug, cat.slug) ? 'border border-primary-700' : ''"
-                    class="w-[24px] h-[24px] flex items-center justify-center transition-transform hover:delay-500 hover:duration-200 duration-100 ease-in-out hover:scale-400 hover:bg-neutral-700 cursor-pointer"
-                  >
-                    <img
-                      :src="cat.icon"
-                      class="w-[22px] h-[22px]"
-                      @click.prevent="toggleCategory(group.slug, cat.slug)"
-                    />
-                  </div>
-                  <a
-                    href="#"
-                    @click.prevent="toggleCategory(group.slug, cat.slug)"
-                    class="text-neutral-300"
-                    >{{ cat.name }}</a
-                  >
-                </div>
+                <FilterItem
+                  :groupSlug="group.slug"
+                  :categorySlug="cat.slug"
+                  :name="cat.name"
+                  :icon="cat.icon"
+                />
               </li>
             </ul>
           </transition>

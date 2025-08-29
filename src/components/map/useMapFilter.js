@@ -1,22 +1,36 @@
 import { watch } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
+import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
 import { useStringUtils } from '@/composables/useStringUtils'
 
 
 export function useMapFilterComposable() {
   const mapStore = useMapStore()
+  const userStore = useUserStore()
+  const { addMapHistoryEntry } = useMapHistoryComposable()
   const { reduceString } = useStringUtils()
 
   function initMapFilter() {
-    buildMapFilterstate()
+    setupFilterstate()
     renderFilterState()
 
     // watch(mapStore.filterstate, (newVal, oldVal) => {
     //   console.log("filterstate changed from", oldVal, newVal)
     // })
 
+  }
 
+  /**
+   * If a filterstate is stored in localstorage, use it. Otherwise create a new one.
+   */
+  function setupFilterstate() {
+    if (userStore.getFilterState && Object.keys(userStore.getFilterState).length > 0) {
+      mapStore.setFilterState(userStore.getFilterState)
+    } else {
+      mapStore.setFilterState(buildMapFilterstate())
+    }
   }
 
   /**
@@ -39,7 +53,7 @@ export function useMapFilterComposable() {
       }
 
     }
-    mapStore.setFilterState(filterstate)
+    return (filterstate)
   }
 
   /**
@@ -69,7 +83,7 @@ export function useMapFilterComposable() {
   function toggleCategory(groupSlug, categorySlug) {
     // toggle value
     mapStore.filterstate[groupSlug][categorySlug] = !mapStore.filterstate[groupSlug][categorySlug]
-    showOrHideCategory(groupSlug, categorySlug)
+    showOrHideCategory(groupSlug, categorySlug, true)
   }
 
   /**
@@ -114,13 +128,16 @@ export function useMapFilterComposable() {
    * @param groupSlug
    * @param categorySlug
    */
-  function showOrHideCategory(groupSlug, categorySlug) {
+  function showOrHideCategory(groupSlug, categorySlug, addToHistory = false) {
     if (mapStore.filterstate[groupSlug][categorySlug]) {
       showMapLayer(groupSlug, categorySlug)
+      if (addToHistory) {
+        addMapHistoryEntry(categorySlug)
+      }
     } else {
       hideMapLayer(groupSlug, categorySlug)
     }
-
+    userStore.setFilterState(mapStore.filterstate)
     calculateCategoryGroupPercentage()
   }
 
@@ -150,6 +167,7 @@ export function useMapFilterComposable() {
    * @param category
    */
   function showMapLayer(catgroup, category) {
+    console.log('showMapLayer', catgroup, category, mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category])
     mapStore.map.addLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
   }
 
@@ -159,6 +177,7 @@ export function useMapFilterComposable() {
    * @param category
    */
   function hideMapLayer(catgroup, category) {
+    console.log('hideMapLayer', catgroup, category)
     mapStore.map.removeLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
   }
 

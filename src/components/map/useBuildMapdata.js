@@ -1,7 +1,6 @@
 import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
-import { useEventListener } from '@vueuse/core'
 import * as L from 'leaflet'
 
 
