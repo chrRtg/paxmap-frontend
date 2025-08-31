@@ -167,7 +167,6 @@ export function useMapFilterComposable() {
    * @param category
    */
   function showMapLayer(catgroup, category) {
-    console.log('showMapLayer', catgroup, category, mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category])
     mapStore.map.addLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
   }
 
@@ -177,7 +176,6 @@ export function useMapFilterComposable() {
    * @param category
    */
   function hideMapLayer(catgroup, category) {
-    console.log('hideMapLayer', catgroup, category)
     mapStore.map.removeLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
   }
 

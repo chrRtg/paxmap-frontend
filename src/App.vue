@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, watch } from 'vue'
 import { IconLayoutSidebarRightExpandFilled } from '@tabler/icons-vue'
+import { ModalsContainer } from 'vue-final-modal'
+import MyModalPreview from '@/components/modals/testmodal/MyModalPreview.vue'
 
 import { useAsideStore } from '@/stores/aside'
 
@@ -72,12 +74,14 @@ onUnmounted(() => {
               PaxmaP
             </a>
           </div>
+          <MyModalPreview />
           <div>and here someting diffarent</div>
         </div>
       </nav>
 
       <!-- Main Content -->
       <RouterView />
+      <ModalsContainer />
 
       <!-- Footer -->
       <footer class="bg-stone-800 text-gray-300 p-2 text-xs">

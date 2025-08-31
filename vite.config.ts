@@ -13,4 +13,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  preview: {
+    port: 5001,
+  },
+  // for dev
+  server: {
+    port: 5002,
+  },
 })

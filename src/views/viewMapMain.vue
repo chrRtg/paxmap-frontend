@@ -20,9 +20,9 @@ const mapStore = useMapStore() // pinia store for map state management
 const showSpinner = ref(true)
 
 const urls = [
-  APP_CONSTANTS.API_URL + 'categories',
-  APP_CONSTANTS.API_URL + 'pdlocations',
-  APP_CONSTANTS.API_URL + 'pdservers',
+  import.meta.env.VITE_API_URL + 'categories',
+  import.meta.env.VITE_API_URL + 'pdlocations',
+  import.meta.env.VITE_API_URL + 'pdservers',
 ]
 
 const { results, fetchData } = useMultiFetch(urls)

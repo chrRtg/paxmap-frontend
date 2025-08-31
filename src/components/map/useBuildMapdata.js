@@ -63,14 +63,14 @@ export function useBuildMapdataComposable() {
           type: categories[key].loc_type,
           slug: c_slug,
           name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
-          icon: (categories[key].cat_icon ? `${MAP_CONSTANTS.MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
+          icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
         };
         mapStore.mapCategoriesLookup[c_slug] = {
           id: categories[key].cat_id,
           type: categories[key].loc_type,
           name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
           ct: ct_slug,
-          icon: (categories[key].cat_icon ? `${MAP_CONSTANTS.MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
+          icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
         };
         // add a map layer for this subcategory into each map
         mapStore.basemaps.forEach((mapval) => {

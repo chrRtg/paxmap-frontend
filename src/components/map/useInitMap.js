@@ -52,50 +52,50 @@ export function useInitMapComposable() {
     const basemaps = [
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/ancien/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${import.meta.env.VITE_MAPTILES_URL}map_tiles/ancien/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Ancien') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_ancien.png',
+        icon: import.meta.env.VITE_MAPTILES_URL + 'map_tiles/64/pd_ancien.png',
         name: 'Ancien',
         techname: reduceString('Ancien'),
         mapid: 8,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/kerys/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${import.meta.env.VITE_MAPTILES_URL}map_tiles/kerys/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Kerys') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_kerys.png',
+        icon: import.meta.env.VITE_MAPTILES_URL + 'map_tiles/64/pd_kerys.png',
         name: 'Kerys',
         techname: reduceString('Kerys'),
         mapid: 9,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/inis-gallia/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${import.meta.env.VITE_MAPTILES_URL}map_tiles/inis-gallia/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Inis-Gallia') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_inis-gallia.png',
+        icon: import.meta.env.VITE_MAPTILES_URL + 'map_tiles/64/pd_inis-gallia.png',
         name: 'Inis-Gallia',
         techname: reduceString('Inis-Gallia'),
         mapid: 10,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/merrie/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${import.meta.env.VITE_MAPTILES_URL}map_tiles/merrie/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Merrie') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_merrie.png',
+        icon: import.meta.env.VITE_MAPTILES_URL + 'map_tiles/64/pd_merrie.png',
         name: 'Merrie',
         techname: reduceString('Merrie'),
         mapid: 11,
       },
       {
         layer: L.tileLayer(
-          `${MAP_CONSTANTS.MAPTILES_URL}map_tiles/lyonesse/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
+          `${import.meta.env.VITE_MAPTILES_URL}map_tiles/lyonesse/{z}/{x}/{y}.png?v=${MAP_CONSTANTS.MAP_VERSION}`,
           { attribution: MAP_CONSTANTS.MAP_ATTRIBUTION, layername: reduceString('Lyonesse') },
         ),
-        icon: MAP_CONSTANTS.MAPTILES_URL + 'map_tiles/64/pd_lyonesse.png',
+        icon: import.meta.env.VITE_MAPTILES_URL + 'map_tiles/64/pd_lyonesse.png',
         name: 'Lyonesse',
         techname: reduceString('Lyonesse'),
         mapid: 12,
