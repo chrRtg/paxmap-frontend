@@ -9,6 +9,10 @@ defineProps<{
 const emit = defineEmits<{
   (e: 'update:modelValue', modelValue: boolean): void
 }>()
+
+function loginDiscord() {
+  window.location.href = import.meta.env.VITE_API_URL + 'auth/discord'
+}
 </script>
 
 <template>
@@ -33,6 +37,7 @@ const emit = defineEmits<{
 
         <div class="mt-7 flex flex-col gap-2">
           <button
+            @click="loginDiscord"
             class="flex items-center border border-gray-300 rounded-lg shadow-md px-6 py-2 text-sm font-medium text-white bg-[rgb(114,137,218)] hover:bg-[rgb(114,137,218)]/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
           >
             <Icon icon="fa-brands:discord" width="24" height="24" class="mr-4" />Continue with

@@ -6,6 +6,7 @@ import Gallery from '@/views/viewGallery.vue'
 import Imprint from '@/views/viewImprint.vue'
 import Help from '@/views/viewHelp.vue'
 import NotFound from '@/views/viewNotFound.vue'
+import DcLogin from '@/views/viewDcLogin.vue'
 
 const routes = [
   // Redirect root to /map
@@ -22,6 +23,7 @@ const routes = [
   { path: '/gallery', name: 'Gallery', component: Gallery },
   { path: '/imprint', name: 'Imprint', component: Imprint },
   { path: '/help', name: 'Help', component: Help },
+  { path: '/dclogin', name: 'Dclogin', component: DcLogin },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]
 
