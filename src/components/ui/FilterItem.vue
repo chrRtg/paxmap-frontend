@@ -30,8 +30,11 @@ defineProps({
     >
       <img :src="icon" class="w-[22px] h-[22px]" @click="toggleCategory(groupSlug, categorySlug)" />
     </div>
-    <a href="#" @click.prevent="toggleCategory(groupSlug, categorySlug)" class="text-neutral-300">{{
-      name
-    }}</a>
+    <a
+      href="#"
+      @click.prevent="toggleCategory(groupSlug, categorySlug)"
+      class="text-neutral-300 hover:underline hover:decoration-dotted hover:decoration-primary-500"
+      >{{ name }}</a
+    >
   </div>
 </template>

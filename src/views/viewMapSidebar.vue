@@ -113,9 +113,12 @@ function toggleFilterAll() {
                 :class="{ 'rotate-90': expanded.has(group.tid) }"
               />
             </button>
-            <a href="#" @click.prevent="toggleFilterCategoryVisibility(group.tid)" class="">{{
-              group.name
-            }}</a>
+            <a
+              href="#"
+              @click.prevent="toggleFilterCategoryVisibility(group.tid)"
+              class="hover:underline hover:decoration-dotted hover:decoration-primary-500"
+              >{{ group.name }}</a
+            >
 
             <button
               @click="toggleFilterCategorySelection(group.slug)"
