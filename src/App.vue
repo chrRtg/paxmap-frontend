@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, watch } from 'vue'
 import { IconLayoutSidebarRightExpandFilled } from '@tabler/icons-vue'
 import { ModalsContainer } from 'vue-final-modal'
-import MyModalPreview from '@/components/modals/testmodal/MyModalPreview.vue'
+import LoginModal from '@/components/modals/user/LoginModal.vue'
 
 import { useAsideStore } from '@/stores/aside'
 
@@ -74,7 +74,7 @@ onUnmounted(() => {
               PaxmaP
             </a>
           </div>
-          <MyModalPreview />
+          <LoginModal />
           <div>and here someting diffarent</div>
         </div>
       </nav>
