@@ -69,10 +69,9 @@ function login() {
             name="loginusername"
             type="text"
             autocomplete="username"
-            required=""
+            required="true"
             class="block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-black focus:ring-offset-1"
             placeholder="Username"
-            value=""
           />
           <label for="loginpassword" class="sr-only">Password</label>
           <input
@@ -80,10 +79,9 @@ function login() {
             name="loginpassword"
             type="password"
             autocomplete="current-password"
-            required=""
+            required="true"
             class="mt-2 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-black focus:ring-offset-1"
             placeholder="Password"
-            value=""
           />
 
           <button

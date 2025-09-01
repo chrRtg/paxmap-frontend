@@ -2,6 +2,11 @@
 import { useModal } from 'vue-final-modal'
 import LoginModal from '@/components/modals/user/LoginModalView.vue'
 
+export type FormData = {
+  username: string
+  password: string
+}
+
 const { open, close } = useModal({
   component: LoginModal,
   attrs: {
@@ -15,13 +20,10 @@ const { open, close } = useModal({
       }
       close()
     },
-    onClose() {
-      close()
-    },
   },
 })
 
-async function login(formData) {
+async function login(formData: FormData) {
   try {
     const response = await fetch(import.meta.env.VITE_API_URL + 'login', {
       method: 'POST',
@@ -35,6 +37,7 @@ async function login(formData) {
     if (!response.ok) {
       const errData = await response.json()
       // tbd TOAST
+      console.error('Login failed:', errData)
       // errorMessage.value = errData.message || 'Login failed.'
       return
     }
