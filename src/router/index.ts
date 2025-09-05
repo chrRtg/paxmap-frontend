@@ -1,12 +1,13 @@
 // src/router.js
-import { createRouter, createWebHistory } from 'vue-router'
+import * as vueRouter from 'vue-router'
 import MapMain from '@/views/viewMapMain.vue'
 import MapSidebar from '@/views/viewMapSidebar.vue'
 import Gallery from '@/views/viewGallery.vue'
 import Imprint from '@/views/viewImprint.vue'
 import Help from '@/views/viewHelp.vue'
 import NotFound from '@/views/viewNotFound.vue'
-import DcLogin from '@/views/viewDcLogin.vue'
+import { useUserStore } from '@/stores/userstore'
+import { useStringUtils } from '@/composables/useStringUtils'
 
 const routes = [
   // Redirect root to /map
@@ -20,15 +21,32 @@ const routes = [
       sidebar: MapSidebar,
     },
   },
+  {
+    path: '/dclogin',
+    name: 'dclogin',
+    children: [],
+    beforeEnter: (
+      to: vueRouter.RouteLocationNormalized,
+      from: vueRouter.RouteLocationNormalized,
+      next: vueRouter.NavigationGuardNext,
+    ) => {
+      const userStore = useUserStore()
+      const { rot13 } = useStringUtils()
+      const atok: string = (to.query.dcid as string) || ''
+      if (atok) {
+        userStore.setAtok(rot13(atok))
+      }
+      next({ name: 'Map' }) // or path: '/target'
+    },
+  },
   { path: '/gallery', name: 'Gallery', component: Gallery },
   { path: '/imprint', name: 'Imprint', component: Imprint },
   { path: '/help', name: 'Help', component: Help },
-  { path: '/dclogin', name: 'Dclogin', component: DcLogin },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+const router = vueRouter.createRouter({
+  history: vueRouter.createWebHistory(import.meta.env.BASE_URL),
   routes,
 })
 

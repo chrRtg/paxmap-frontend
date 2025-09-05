@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, watch } from 'vue'
 import { IconLayoutSidebarRightExpandFilled } from '@tabler/icons-vue'
 import { ModalsContainer } from 'vue-final-modal'
-import LoginModal from '@/components/modals/user/LoginModal.vue'
+import LoginModal from '@/components/user/modals/LoginModal.vue'
 
 import { useAsideStore } from '@/stores/aside'
 

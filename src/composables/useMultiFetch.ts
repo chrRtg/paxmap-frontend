@@ -1,5 +1,6 @@
 // composables/useMultiFetch.ts
 import { ref } from 'vue'
+import { useUserStore } from '@/stores/userstore'
 
 export interface ApiResult {
   success: boolean
@@ -8,6 +9,7 @@ export interface ApiResult {
 }
 
 export function useMultiFetch(urls: string[]) {
+  const userStore = useUserStore()
   const results = ref<ApiResult[]>([])
   const loading = ref<boolean>(false)
 
@@ -18,7 +20,12 @@ export function useMultiFetch(urls: string[]) {
     try {
       const settled = await Promise.allSettled(
         urls.map((url) =>
-          fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`))),
+          fetch(url, {
+            credentials: 'include',
+            headers: {
+              Authorization: `Bearer ${userStore.getAtok}`, // to add user relevant info to pdlocation entries
+            },
+          }).then((r) => (r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`))),
         ),
       )
 

@@ -1,14 +1,16 @@
 import { defineStore } from 'pinia'
 import { useStorage } from '@vueuse/core'
 
-
 export const useUserStore = defineStore('userStore', {
   state: () => ({
     filterstate: useStorage('filterstate', []),
     history: useStorage('history', []),
-    atok: useStorage('atok', ''),
+    atok: useStorage('atok', '', sessionStorage),
     username: useStorage('username', ''),
     avatar: useStorage('avatar', ''),
+    user: useStorage('user', {}),
+    permissions: useStorage('permissions', {}),
+    roles: useStorage('rights', []),
   }),
   actions: {
     setFilterState(filterstate) {
@@ -25,7 +27,16 @@ export const useUserStore = defineStore('userStore', {
     },
     setAvatar(avatar) {
       this.avatar = avatar
-    }
+    },
+    setUser(user) {
+      this.user = user
+    },
+    setPermissions(permissions) {
+      this.permissions = permissions
+    },
+    setRoles(roles) {
+      this.roles = roles
+    },
   },
   getters: {
     getFilterState: (state) => state.filterstate,
@@ -33,6 +44,9 @@ export const useUserStore = defineStore('userStore', {
     getAtok: (state) => state.atok,
     getUserName: (state) => state.username,
     getAvatar: (state) => state.avatar,
+    getUser: (state) => state.user,
+    getPermissions: (state) => state.permissions,
+    getRoles: (state) => state.roles,
   },
 })
 

@@ -20,5 +20,16 @@ export function useStringUtils() {
     )
   }
 
-  return { uuidv4, reduceString }
+  /**
+   * ROT13 decoder
+   * @param input string
+   * @returns decoded string
+   */
+  function rot13(input: string): string {
+    return input.replace(/[a-zA-Z]/g, (char) => {
+      const base = char <= 'Z' ? 65 : 97
+      return String.fromCharCode(((char.charCodeAt(0) - base + 13) % 26) + base)
+    })
+  }
+  return { uuidv4, reduceString, rot13 }
 }
