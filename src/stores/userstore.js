@@ -7,7 +7,6 @@ export const useUserStore = defineStore('userStore', {
     history: useStorage('history', []),
     atok: useStorage('atok', '', sessionStorage),
     username: useStorage('username', ''),
-    avatar: useStorage('avatar', ''),
     user: useStorage('user', {}),
     permissions: useStorage('permissions', {}),
     roles: useStorage('rights', []),
@@ -24,9 +23,6 @@ export const useUserStore = defineStore('userStore', {
     },
     setUserName(username) {
       this.username = username
-    },
-    setAvatar(avatar) {
-      this.avatar = avatar
     },
     setUser(user) {
       this.user = user
@@ -47,6 +43,27 @@ export const useUserStore = defineStore('userStore', {
     getUser: (state) => state.user,
     getPermissions: (state) => state.permissions,
     getRoles: (state) => state.roles,
+    getUserName: (state) => {
+      if (state.user && state.user.name) {
+        return state.user.name
+      } else {
+        return null
+      }
+    },
+    getAvatar: (state) => {
+      if (state.user && state.user.social_avatar) {
+        return state.user.social_avatar
+      } else {
+        return null
+      }
+    },
+    hasUser: (state) => {
+      if (state.user && Object.keys(state.user).length > 0) {
+        return true
+      } else {
+        return false
+      }
+    }
   },
 })
 

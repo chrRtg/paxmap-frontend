@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, watch } from 'vue'
-import { IconLayoutSidebarRightExpandFilled } from '@tabler/icons-vue'
-import { ModalsContainer } from 'vue-final-modal'
-import LoginModal from '@/components/user/modals/LoginModal.vue'
+import { Icon } from '@iconify/vue'
+
+//import LoginModal from '@/components/user/modals/LoginModal.vue'
+import UserMenu from '@/components/user/viewUserNavigation.vue'
 
 import { useAsideStore } from '@/stores/aside'
 
@@ -59,9 +60,11 @@ onUnmounted(() => {
               class="text-white hover:bg-black/20 px-2 py-2 text-lg transition-colors"
               type="button"
             >
-              <IconLayoutSidebarRightExpandFilled
+              <Icon
+                icon="tabler:layout-sidebar-right-expand"
                 stroke="{4}"
                 :class="['rotate-transition', asideStore.isAsideOpen ? '' : 'rotate-180']"
+                class="size-6"
               />
             </button>
 
@@ -74,8 +77,7 @@ onUnmounted(() => {
               PaxmaP
             </a>
           </div>
-          <LoginModal />
-          <div>and here someting diffarent</div>
+          <UserMenu />
         </div>
       </nav>
 

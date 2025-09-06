@@ -73,7 +73,6 @@ export function useUserRegisterComposable() {
   function clearUser() {
     userStore.setAtok('')
     userStore.setUserName('')
-    userStore.setAvatar('')
     userStore.setUser({})
     userStore.setPermissions({})
     userStore.setRoles([])

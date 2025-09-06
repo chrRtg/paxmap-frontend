@@ -48,7 +48,7 @@ async function init() {
     mapStore.loaded = true
     showSpinner.value = false
 
-    console.log(mapStore.mapData)
+    //console.log(mapStore.mapData)
   }
 }
 

@@ -31,5 +31,22 @@ export function useStringUtils() {
       return String.fromCharCode(((char.charCodeAt(0) - base + 13) % 26) + base)
     })
   }
-  return { uuidv4, reduceString, rot13 }
+
+  /**
+   * Function that takes a string and returns a string containing the first letter and,
+   * if it exists, the first capital letter after the first character.
+   * The result will be 1 or 2 characters long.
+   *
+   * @param str Input string
+   * @returns string with first and next capital letter
+   */
+  function getFirstAndNextCapital(str: string): string {
+    if (!str) return ''
+    const first = str[0]
+    const rest = str.slice(1)
+    const nextCapital = rest.match(/[A-Z]/)
+    return nextCapital ? first + nextCapital[0] : first
+  }
+
+  return { uuidv4, reduceString, rot13, getFirstAndNextCapital }
 }

@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
-import { IconCaretRightFilled, IconFilter, IconHistory } from '@tabler/icons-vue'
+import { Icon } from '@iconify/vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
 import PercentageIcon from '@/components/ui/PercentageIcon.vue'
 import FilterItem from '@/components/ui/FilterItem.vue'
@@ -71,7 +71,7 @@ function toggleFilterAll() {
     <div v-if="filterReady">
       <!-- History START -->
       <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
-        <IconHistory color="var(--color-secondary-500)" />
+        <Icon icon="tabler:history" color="var(--color-secondary-500)" class="size-6" />
         <h2 class="text-lg font-bold text-neutral-300">History</h2>
       </div>
       <ul class="ml-6 mt-1 text-sm">
@@ -91,7 +91,7 @@ function toggleFilterAll() {
         @click="toggleFilterAll()"
         aria-label="Toggle category group list"
       >
-        <IconFilter color="var(--color-secondary-500)" />
+        <Icon icon="tabler:filter-filled" color="var(--color-secondary-500)" class="size-6" />
         <h2 class="text-lg font-bold text-neutral-300">Filters</h2>
         <button>
           <PercentageIcon
@@ -108,7 +108,8 @@ function toggleFilterAll() {
               @click="toggleFilterCategoryVisibility(group.tid)"
               aria-label="Toggle category list"
             >
-              <IconCaretRightFilled
+              <Icon
+                icon="tabler:caret-right-filled"
                 class="transition-transform duration-350 size-5"
                 :class="{ 'rotate-90': expanded.has(group.tid) }"
               />
