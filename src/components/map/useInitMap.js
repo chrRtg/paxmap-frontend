@@ -1,9 +1,10 @@
-import { shallowRef } from 'vue'
+import { shallowRef, toRaw } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
-
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { useEventListener } from '@vueuse/core'
+import { useMapFilterComposable } from '@/components/map/useMapFilter'
+import { useUserStore } from '@/stores/userstore'
 
 import * as L from 'leaflet'
 import 'leaflet.fullscreen'
@@ -13,13 +14,16 @@ import 'leaflet-control-resetview'
 export function useInitMapComposable() {
   const { reduceString } = useStringUtils()
   const mapStore = useMapStore()
+  const userStore = useUserStore()
   const initialMap = shallowRef(null)
+  const { hideMap, renderFilterState } = useMapFilterComposable()
 
   function findBasemapByTechname(techname, basemaps) {
     return basemaps.find((basemap) => basemap.techname === techname)
   }
 
   function initMap(
+    // tbd ## get these from user settings or from parameter
     mapName = 'kerys',
     mapCoordinates = [0, 0],
     mapZoom = 2,
@@ -146,21 +150,38 @@ export function useInitMapComposable() {
     })
   }
 
+  function persistMapState() {
+    // const m = toRaw(userStore.getMapHistoryMapdataByName(mapStore.getMapname))
+    userStore.setMapHistoryLastmap(mapStore.getMapname)
+
+    const mapdata = {
+      location: toRaw(mapStore.getLocation),
+      zoom: mapStore.getZoom
+    }
+    userStore.setMapHistoryMap(mapStore.getMapname, mapdata)
+  }
+
   function handleMapChange(event) {
-    mapStore.setMapname(event.layer.options.layername)
-    activateMapLayers()
+    const currmap = mapStore.getMapname
+    const newmap = event.layer.options.layername
+    mapStore.setMapname(newmap)
+    persistMapState()
+    hideMap(currmap)
+    renderFilterState()
   }
 
   function handleMapZoomChange(event) {
     const map = event.target
     if (map && typeof map.getZoom === 'function') {
       mapStore.setZoom(map.getZoom())
+      persistMapState()
     }
   }
 
   function handleMapMoveChange(event) {
     const pos = event.target.getCenter()
     mapStore.setLocation([pos.lng, pos.lat])
+    persistMapState()
   }
 
   return {

@@ -17,8 +17,6 @@ export const useMapStore = defineStore('map', {
     mapCategories: ([]), // hierachical categories of map data
     mapCategoriesLookup: shallowRef([]), // flat
     // lookup table for categories by slug
-    currentLanguage: 'en', // current language for the map
-    currentServer: null, // current server (if applicable)
     loaded: ref(false), // whether the map data has been loaded
     filterstate: ref({}), // state of the map filters
   }),

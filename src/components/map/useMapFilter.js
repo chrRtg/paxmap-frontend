@@ -179,6 +179,23 @@ export function useMapFilterComposable() {
     mapStore.map.removeLayer(mapStore.mapData[mapStore.mapname]['mapdatalayer'][catgroup][category]);
   }
 
+
+  /**
+  * Deactivate all layers of a map
+  *
+  * @param {*} mapname
+  */
+  function hideMap(mapname) {
+    // remove old map
+    if (mapname) {
+      for (let ct_slug in mapStore.mapData[mapname]['mapdatalayer']) {
+        for (let c_slug in mapStore.mapData[mapname]['mapdatalayer'][ct_slug]) {
+          mapStore.map.removeLayer(mapStore.mapData[mapname]['mapdatalayer'][ct_slug][c_slug]);
+        }
+      }
+    }
+  }
+
   return {
     initMapFilter,
     toggleFilterCategorySelection,
@@ -187,6 +204,7 @@ export function useMapFilterComposable() {
     falseFilterstate,
     renderFilterState,
     showMapLayer,
-    hideMapLayer
+    hideMapLayer,
+    hideMap
   }
 }

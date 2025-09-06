@@ -44,7 +44,6 @@ async function init() {
   // only call loadMap if ALL were successful
   const allSuccessful = results.value.every((r) => r.success)
   if (allSuccessful) {
-    mapStore.currentServer = 1 // ### tbd set current server, maybe from a store for user settings
     initMap()
     buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
     mapStore.loaded = true

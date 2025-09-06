@@ -228,7 +228,8 @@ export function useBuildMapdataComposable() {
     return marker;
   }
 
+
   return {
-    buildMapData,
+    buildMapData
   }
 }

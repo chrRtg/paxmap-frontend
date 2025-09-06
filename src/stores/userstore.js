@@ -6,7 +6,12 @@ export const useUserStore = defineStore('userStore', {
     filterstate: useStorage('filterstate', []),
     history: useStorage('history', []),
     server: useStorage('server', ''),
-    lastpos: useStorage('lastpos', {}),
+    language: useStorage('language', 'en'),
+    maphistory: useStorage('maphistory', {
+      "lastmap": "",
+      "maps": {}
+    }, localStorage, { mergeDefaults: true }),
+    atok: useStorage('atok', '', sessionStorage),
     username: useStorage('username', ''),
     user: useStorage('user', {}),
     permissions: useStorage('permissions', {}),
@@ -22,8 +27,21 @@ export const useUserStore = defineStore('userStore', {
     setServer: function (server) {
       this.server = server
     },
-    setLastPos(lastpos) {
-      this.lastpos = lastpos
+    setLanguage(language) {
+      this.language = language
+    },
+    setMapHistory(maphistory) {
+      this.maphistory = maphistory
+      console.log('Set maphistory to', this.maphistory)
+    },
+    setMapHistoryLastmap(lastmap) {
+      this.maphistory.lastmap = lastmap
+    },
+    setMapHistoryMap(mapname, mapdata) {
+      this.maphistory.maps[mapname] = mapdata
+    },
+    getMapHistoryMapdataByName(mapname) {
+      return this.maphistory.maps[mapname]
     },
     setAtok(atok) {
       this.atok = atok
@@ -45,10 +63,15 @@ export const useUserStore = defineStore('userStore', {
     getFilterState: (state) => state.filterstate,
     getHistory: (state) => state.history,
     getServer: (state) => state.server,
-    getLastPos: (state) => state.lastpos,
+    getLanguage: (state) => state.language,
+    getMapHistory: (state) => state.maphistory,
+    getMapHistoryLastmap: (state) => {
+      return state.maphistory.lastmap || ''
+    },
+    getMapHistoryMaps: (state) => {
+      return state.maphistory.maps || {}
+    },
     getAtok: (state) => state.atok,
-    getUserName: (state) => state.username,
-    getAvatar: (state) => state.avatar,
     getUser: (state) => state.user,
     getPermissions: (state) => state.permissions,
     getRoles: (state) => state.roles,
