@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useModal } from 'vue-final-modal'
 import LoginModal from '@/components/user/modals/LoginModalView.vue'
@@ -11,6 +11,11 @@ const { getFirstAndNextCapital } = useStringUtils()
 const { login, logout } = useUserRegisterComposable()
 
 const userStore = useUserStore()
+
+const isOpened = ref(false)
+function toggleSidePanel() {
+  isOpened.value = !isOpened.value
+}
 
 // loggedin or not state
 const hasUser = computed(() => {
@@ -41,11 +46,20 @@ const { open, close } = useModal({
     },
   },
 })
+
+function doLogout() {
+  isOpened.value = false
+  logout()
+}
 </script>
 
 <template>
-  <div v-if="hasUser" class="flex items-center justify-start pr-3">
-    <div @click="() => logout()" class="h-10 w-10 mr-3">
+  <div
+    v-if="hasUser"
+    @click="toggleSidePanel"
+    class="flex items-center justify-start p-1 pr-3 m-1 bg-primary-600 rounded-lg hover:bg-primary-700"
+  >
+    <div class="h-9 w-9 mr-3">
       <img
         v-if="userStore.getAvatar"
         class="h-full w-full rounded-full object-cover object-center ring ring-stone-400"
@@ -54,20 +68,41 @@ const { open, close } = useModal({
       />
       <div
         v-else
-        class="inline-flex items-center justify-center w-10 h-10 text-xl text-white bg-secondary-700 rounded-full"
+        class="inline-flex items-center justify-center w-9 h-9 text-xl text-white bg-secondary-700 rounded-full"
       >
         {{ getFirstAndNextCapital(userStore.getUserName) }}
       </div>
     </div>
     <div>
       <div class="text-sm font-medium text-stone-50">{{ userStore.getUserName }}</div>
-      <div class="text-xs text-stone-200">no server selected yet</div>
+      <div class="text-xs text-stone-300">no server selected yet</div>
     </div>
     <div>
-      <Icon icon="tabler:caret-down-filled" width="20" height="20" style="color: #ce2929" />
+      <Icon icon="material-symbols:menu-rounded" class="size-7 ml-2" color="var(--color-white)" />
     </div>
   </div>
   <div v-else class="flex items-center justify-start pr-3">
-    <button @click="() => open()">Login</button>
+    <button
+      @click="() => open()"
+      class="flex items-center rounded-lg px-4 py-2 text-sm font-medium text-white bg-secondary-600 hover:bg-secondary-700 focus:outline-none"
+    >
+      <Icon icon="line-md:login" class="size-6 mr-2" />Login
+    </button>
   </div>
+  <VueSidePanel v-model="isOpened" width="300px" panel-color="var(--color-neutral-800)">
+    <div class="text-white p-5 pt-20">
+      <h2>lot of functionality</h2>
+      <hr class="py-2 mt-2 border-t border-t-stone-400" />
+      <button
+        @click="() => doLogout()"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 hover:bg-secondary-900 focus:outline-none w-full rounded-lg mt-5"
+      >
+        <Icon
+          icon="icon-park-outline:bye"
+          color="var(--color-stone-200)"
+          class="size-6 mr-2"
+        />Logout
+      </button>
+    </div>
+  </VueSidePanel>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, watch } from 'vue'
+import { ModalsContainer } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 
 //import LoginModal from '@/components/user/modals/LoginModal.vue'
@@ -51,12 +52,13 @@ onUnmounted(() => {
     <!-- Main Component -->
     <div class="flex flex-col min-h-screen w-full overflow-hidden">
       <!-- Navbar -->
-      <nav class="bg-primary-500 min-h-[48px] flex items-center">
+      <nav class="bg-primary-500 min-h-[52px] flex items-center">
         <div class="container-fluid px-0 flex items-center justify-between w-full">
           <div class="flex items-center">
             <!-- Sidebar Toggle Button -->
             <button
               @click="asideStore.toggle()"
+              v-if="asideStore.hasAside"
               class="text-white hover:bg-black/20 px-2 py-2 text-lg transition-colors"
               type="button"
             >
@@ -72,7 +74,7 @@ onUnmounted(() => {
             <a
               href="#"
               @click.prevent="asideStore.toggle()"
-              class="text-white font-bold text-xl hover:text-white/90 no-underline"
+              class="text-white font-bold text-xl p-2 hover:text-white/90 no-underline"
             >
               PaxmaP
             </a>

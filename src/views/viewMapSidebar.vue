@@ -96,7 +96,7 @@ function toggleFilterAll() {
         <button>
           <PercentageIcon
             :percent="allFiltersToggleP"
-            class="inline ml-2 size-6"
+            class="inline ml-2 size-5"
             color="var(--color-secondary-500)"
           />
         </button>
