@@ -2,8 +2,6 @@
 import { onMounted, onUnmounted, watch } from 'vue'
 import { ModalsContainer } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
-
-//import LoginModal from '@/components/user/modals/LoginModal.vue'
 import UserMenu from '@/components/user/viewUserNavigation.vue'
 
 import { useAsideStore } from '@/stores/aside'

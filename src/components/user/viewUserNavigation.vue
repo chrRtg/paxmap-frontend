@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useModal } from 'vue-final-modal'
-import LoginModal from '@/components/user/modals/LoginModalView.vue'
+import LoginModalView from '@/components/user/modals/LoginModalView.vue'
 import { useUserRegisterComposable } from '@/components/user/useUserRegister'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { Icon } from '@iconify/vue'
@@ -30,7 +30,7 @@ export type FormData = {
 }
 
 const { open, close } = useModal({
-  component: LoginModal,
+  component: LoginModalView,
   attrs: {
     onSubmit(formData) {
       login(formData)

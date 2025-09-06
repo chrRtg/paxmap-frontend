@@ -6,6 +6,8 @@ import { APP_CONSTANTS } from '@/constants/constants.ts'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
+import { useModal } from 'vue-final-modal'
+import ServerModalView from '@/components/user/modals/SelectServerModalView.vue'
 
 const { initMap } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
@@ -62,6 +64,17 @@ function onResizeObserver() {
 
 onMounted(() => {
   init()
+  open()
+})
+
+const { open, close } = useModal({
+  component: ServerModalView,
+  attrs: {
+    // onSubmit(formData) {
+    //   login(formData)
+    //   close()
+    // },
+  },
 })
 </script>
 

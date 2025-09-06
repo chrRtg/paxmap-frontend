@@ -5,7 +5,8 @@ export const useUserStore = defineStore('userStore', {
   state: () => ({
     filterstate: useStorage('filterstate', []),
     history: useStorage('history', []),
-    atok: useStorage('atok', '', sessionStorage),
+    server: useStorage('server', ''),
+    lastpos: useStorage('lastpos', {}),
     username: useStorage('username', ''),
     user: useStorage('user', {}),
     permissions: useStorage('permissions', {}),
@@ -17,6 +18,12 @@ export const useUserStore = defineStore('userStore', {
     },
     setHistory(history) {
       this.history = history
+    },
+    setServer: function (server) {
+      this.server = server
+    },
+    setLastPos(lastpos) {
+      this.lastpos = lastpos
     },
     setAtok(atok) {
       this.atok = atok
@@ -37,6 +44,8 @@ export const useUserStore = defineStore('userStore', {
   getters: {
     getFilterState: (state) => state.filterstate,
     getHistory: (state) => state.history,
+    getServer: (state) => state.server,
+    getLastPos: (state) => state.lastpos,
     getAtok: (state) => state.atok,
     getUserName: (state) => state.username,
     getAvatar: (state) => state.avatar,
