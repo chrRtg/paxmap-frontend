@@ -1,13 +1,10 @@
 <script setup>
-import { onMounted, computed, toRaw, ref } from 'vue'
+import { onMounted, onUnmounted, computed, toRaw, ref } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
-import { APP_CONSTANTS } from '@/constants/constants.ts'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
-import { useModal } from 'vue-final-modal'
-import ServerModalView from '@/components/user/modals/SelectServerModalView.vue'
 
 const { initMap } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
@@ -30,7 +27,23 @@ const urls = [
 const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
 
-async function init() {
+onMounted(() => {
+  initMap()
+  if (!mapStore.mapDataLoaded) {
+    fetchApi()
+  } else {
+    mapStore.mapLoaded = true
+    showSpinner.value = false
+  }
+})
+
+onUnmounted(() => {
+  console.log('Component has been unmounted')
+  mapStore.mapLoaded = false
+  mapStore.map = null
+})
+
+async function fetchApi() {
   // fetch all data from the API
   await fetchData()
 
@@ -44,12 +57,10 @@ async function init() {
   // only call loadMap if ALL were successful
   const allSuccessful = results.value.every((r) => r.success)
   if (allSuccessful) {
-    initMap()
     buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
-    mapStore.loaded = true
+    mapStore.mapDataLoaded = true
+    mapStore.mapLoaded = true
     showSpinner.value = false
-
-    //console.log(mapStore.mapData)
   }
 }
 
@@ -60,21 +71,6 @@ async function init() {
 function onResizeObserver() {
   mapStore.resizeMap()
 }
-
-onMounted(() => {
-  init()
-  open()
-})
-
-const { open, close } = useModal({
-  component: ServerModalView,
-  attrs: {
-    // onSubmit(formData) {
-    //   login(formData)
-    //   close()
-    // },
-  },
-})
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
@@ -14,16 +14,17 @@ const userStore = useUserStore()
 
 const { initMapFilter, toggleFilterCategorySelection, renderFilterState } = useMapFilterComposable()
 
-const filterReady = ref(false)
-
 // wait until the map data has been fetched from the API and processed
 watch(
-  () => mapStore.loaded,
+  () => mapStore.mapLoaded,
   () => {
+    console.log('Map loaded, initializing filters')
+
+    console.log('Map WhenReady fired')
     asideStore.setHasAside()
     initMapFilter()
 
-    filterReady.value = true
+    mapStore.filterLoaded = true
   },
 )
 
@@ -68,7 +69,8 @@ function toggleFilterAll() {
 
 <template>
   <nav class="sticky top-0 bg-neutral-800 p-4 text-white">
-    <div v-if="filterReady">
+    <a href="" @click.prevent="renderFilterState()" class="absolute top-4 right-4"> test</a>
+    <div v-if="mapStore.filterLoaded">
       <!-- History START -->
       <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
         <Icon icon="tabler:history" color="var(--color-secondary-500)" class="size-6" />

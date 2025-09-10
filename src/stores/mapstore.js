@@ -1,5 +1,5 @@
 // src/stores/useMapStore.ts
-import { shallowRef, ref, nextTick } from 'vue'
+import { shallowRef, ref, nextTick, markRaw } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useMapStore = defineStore('map', {
@@ -16,8 +16,10 @@ export const useMapStore = defineStore('map', {
     mapData: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
     mapCategories: ([]), // hierachical categories of map data
     mapCategoriesLookup: shallowRef([]), // flat
+    pdServerList: shallowRef([]), // list of available map servers
     // lookup table for categories by slug
-    loaded: ref(false), // whether the map data has been loaded
+    mapLoaded: ref(false), // whether the map data has been loaded
+    mapDataLoaded: ref(false), // whether the map data has been loaded
     filterstate: ref({}), // state of the map filters
   }),
   actions: {
@@ -25,7 +27,7 @@ export const useMapStore = defineStore('map', {
       this.map = mapInstance
     },
     resizeMap() {
-      if (typeof this.map.invalidateSize === 'function') {
+      if (this.map && typeof this.map.invalidateSize === 'function') {
         nextTick(() => {
           this.map.invalidateSize()
         })

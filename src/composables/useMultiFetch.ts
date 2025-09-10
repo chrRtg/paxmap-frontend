@@ -21,7 +21,6 @@ export function useMultiFetch(urls: string[]) {
       const settled = await Promise.allSettled(
         urls.map((url) =>
           fetch(url, {
-            credentials: 'include',
             headers: {
               Authorization: `Bearer ${userStore.getAtok}`, // to add user relevant info to pdlocation entries
             },

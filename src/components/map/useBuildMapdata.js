@@ -1,11 +1,13 @@
 import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
+import { usePDServerComposable } from '@/components/map/usePDServer.js'
 import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
 
 
 export function useBuildMapdataComposable() {
   const mapStore = useMapStore()
+  const { pdServerCheck } = usePDServerComposable()
   const { reduceString } = useStringUtils()
 
   function buildMapData(
@@ -13,11 +15,10 @@ export function useBuildMapdataComposable() {
     locationFromApi = null,
     serversFromApi = null,
   ) {
+    mapStore.pdServerList = serversFromApi
+    pdServerCheck()
     CreateMapCategorystorage(categoriesFromApi)
     fillMapdata(locationFromApi)
-
-    // for testing purposes only
-    //activateMapLayers()
   }
 
 

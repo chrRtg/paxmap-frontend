@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, watch } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import { ModalsContainer } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import UserMenu from '@/components/user/viewUserNavigation.vue'
@@ -83,6 +83,7 @@ onUnmounted(() => {
 
       <!-- Main Content -->
       <RouterView />
+
       <ModalsContainer />
 
       <!-- Footer -->

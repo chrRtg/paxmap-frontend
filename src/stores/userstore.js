@@ -5,10 +5,13 @@ export const useUserStore = defineStore('userStore', {
   state: () => ({
     filterstate: useStorage('filterstate', []),
     history: useStorage('history', []),
-    server: useStorage('server', ''),
+    server: useStorage('server', {
+      id: 0,
+      name: '',
+    }),
     language: useStorage('language', 'en'),
     maphistory: useStorage('maphistory', {
-      "lastmap": "",
+      "name": "",
       "maps": {}
     }, localStorage, { mergeDefaults: true }),
     atok: useStorage('atok', '', sessionStorage),

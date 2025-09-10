@@ -1,6 +1,11 @@
 <script setup>
+import { onMounted } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 const asideStore = useAsideStore()
+
+onMounted(() => {
+  asideStore.setHasNoAside()
+})
 </script>
 
 <template>
