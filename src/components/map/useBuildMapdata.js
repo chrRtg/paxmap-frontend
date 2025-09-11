@@ -1,5 +1,4 @@
 import { useMapStore } from '@/stores/mapstore'
-import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
 import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'

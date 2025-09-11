@@ -1,5 +1,7 @@
+<!-- eslint-disable vue/block-lang -->
+// eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
 <script setup>
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch, onActivated } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
@@ -18,15 +20,18 @@ const { initMapFilter, toggleFilterCategorySelection, renderFilterState } = useM
 watch(
   () => mapStore.mapLoaded,
   () => {
-    console.log('Map loaded, initializing filters')
-
-    console.log('Map WhenReady fired')
     asideStore.setHasAside()
     initMapFilter()
 
     mapStore.filterLoaded = true
   },
 )
+
+onActivated(() => {
+  if (mapStore.filterLoaded) {
+    asideStore.setHasAside()
+  }
+})
 
 // Track expanded/collapsed state by group.tid
 const expanded = ref(new Set())

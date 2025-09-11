@@ -1,5 +1,5 @@
 // src/stores/useMapStore.ts
-import { shallowRef, ref, nextTick, markRaw } from 'vue'
+import { shallowRef, ref, nextTick } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useMapStore = defineStore('map', {

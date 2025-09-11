@@ -41,7 +41,11 @@ onUnmounted(() => {
       ]"
     >
       <div class="h-full overflow-y-auto overflow-x-hidden">
-        <router-view name="sidebar" />
+        <router-view name="sidebar" v-slot="{ Component }">
+          <KeepAlive>
+            <component :is="Component" />
+          </KeepAlive>
+        </router-view>
         <!-- <nav class="sticky top-0 bg-pax-brown-dark p-4 text-white">I am sidebar</nav> -->
         <!-- Add sidebar content here -->
       </div>
@@ -82,7 +86,11 @@ onUnmounted(() => {
       </nav>
 
       <!-- Main Content -->
-      <RouterView />
+      <router-view v-slot="{ Component }">
+        <KeepAlive>
+          <component :is="Component" />
+        </KeepAlive>
+      </router-view>
 
       <ModalsContainer />
 

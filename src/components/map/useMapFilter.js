@@ -1,7 +1,5 @@
-import { watch } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
-import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
 import { useStringUtils } from '@/composables/useStringUtils'
 

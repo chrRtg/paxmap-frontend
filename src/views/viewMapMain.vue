@@ -1,5 +1,6 @@
+<!-- eslint-disable vue/block-lang -->
 <script setup>
-import { onMounted, onUnmounted, computed, toRaw, ref } from 'vue'
+import { onMounted, computed, toRaw, ref } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
@@ -29,18 +30,7 @@ const allData = computed(() => results.value.map((r) => r.data))
 
 onMounted(() => {
   initMap()
-  if (!mapStore.mapDataLoaded) {
-    fetchApi()
-  } else {
-    mapStore.mapLoaded = true
-    showSpinner.value = false
-  }
-})
-
-onUnmounted(() => {
-  console.log('Component has been unmounted')
-  mapStore.mapLoaded = false
-  mapStore.map = null
+  fetchApi()
 })
 
 async function fetchApi() {

@@ -1,9 +1,10 @@
+<!-- eslint-disable vue/block-lang -->
 <script setup>
-import { onMounted } from 'vue'
+import { onActivated } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 const asideStore = useAsideStore()
 
-onMounted(() => {
+onActivated(() => {
   asideStore.setHasNoAside()
 })
 </script>
