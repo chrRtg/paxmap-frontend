@@ -37,14 +37,11 @@ export const useUserStore = defineStore('userStore', {
       this.maphistory = maphistory
       console.log('Set maphistory to', this.maphistory)
     },
-    setMapHistoryLastmap(lastmap) {
-      this.maphistory.lastmap = lastmap
+    setMapHistoryCurrentMapname(lastmap) {
+      this.maphistory.name = lastmap
     },
     setMapHistoryMap(mapname, mapdata) {
       this.maphistory.maps[mapname] = mapdata
-    },
-    getMapHistoryMapdataByName(mapname) {
-      return this.maphistory.maps[mapname]
     },
     setAtok(atok) {
       this.atok = atok
@@ -68,11 +65,14 @@ export const useUserStore = defineStore('userStore', {
     getServer: (state) => state.server,
     getLanguage: (state) => state.language,
     getMapHistory: (state) => state.maphistory,
-    getMapHistoryLastmap: (state) => {
-      return state.maphistory.lastmap || ''
+    getMapHistoryCurrentMapname: (state) => {
+      return state.maphistory.name || ''
     },
     getMapHistoryMaps: (state) => {
       return state.maphistory.maps || {}
+    },
+    getMapHistoryMap: (state) => {
+      return state.maphistory.maps[state.maphistory.name] || ''
     },
     getAtok: (state) => state.atok,
     getUser: (state) => state.user,

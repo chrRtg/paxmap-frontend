@@ -15,19 +15,46 @@ export function useInitMapComposable() {
   const { reduceString } = useStringUtils()
   const mapStore = useMapStore()
   const userStore = useUserStore()
-  const initialMap = shallowRef(null)
   const { hideMap, renderFilterState } = useMapFilterComposable()
 
   function findBasemapByTechname(techname, basemaps) {
     return basemaps.find((basemap) => basemap.techname === techname)
   }
 
-  function initMap(
-    // tbd ## get these from user settings or from parameter
-    mapName = 'kerys',
-    mapCoordinates = [0, 0],
-    mapZoom = 2,
-  ) {
+  /**
+   * Initialize the map location and zoom based on user history
+   * ### tbd later we can inject here other location from external parameters
+   * ### tbd Laster to be enhanced by the selected server's default map
+   */
+  function initMapLocation() {
+    const mapname = userStore.getMapHistoryCurrentMapname
+    const mapdata = userStore.getMapHistoryMap
+
+    if (mapdata && mapdata.location && mapdata.zoom) {
+      mapStore.setZoom(mapdata.zoom)
+      mapStore.setLocation(mapdata.location)
+      mapStore.setMapname(mapname)
+    } else {
+      // default location if no history
+      mapStore.setZoom(2)
+      mapStore.setLocation([0, 0])
+      mapStore.setMapname('kerys')
+      persistMapState() // transfer flat mapStore values to userStore.maphistory
+    }
+  }
+
+  /**
+   * Initialize the Leaflet map
+   * - set initial view
+   * - add basemaps
+   * - add controls
+   * - register event listeners
+   * - persist map state in the store on changes
+   * - restore map state from user history if available
+   * @returns {void}
+   */
+  function initMap() {
+    initMapLocation() // ensure map location is set from history or from default
     const yx = L.latLng
     const xy = function (x, y = 0) {
       if (Array.isArray(x)) {
@@ -108,12 +135,12 @@ export function useInitMapComposable() {
 
     mapStore.basemaps = basemaps
 
-    const currentMap = findBasemapByTechname(mapName, basemaps)
+    const currentMap = findBasemapByTechname(mapStore.getMapname, basemaps)
     if (currentMap) {
       currentMap.layer.addTo(initialMap)
-      initialMap.setView(mapCoordinates, mapZoom)
+      initialMap.setView(mapStore.getLocation, mapStore.getZoom)
     } else {
-      console.error(`Basemap with techname \`${mapName}\` not found`)
+      console.error(`Basemap with techname \`${mapStore.getMapname}\` not found`)
     }
 
     L.control
@@ -131,13 +158,14 @@ export function useInitMapComposable() {
 
     // persist the map state in the store
     mapStore.setMap(initialMap)
-    mapStore.setMapname(mapName)
-    mapStore.setLocation(mapCoordinates)
-    mapStore.setZoom(mapZoom)
 
     registerMapEvents(initialMap)
   }
 
+  /**
+   * Register map events
+   * @param {*} L.map
+   */
   function registerMapEvents(initialMap) {
     useEventListener(initialMap, 'basemapChange', (evt) => {
       handleMapChange(evt)
@@ -150,9 +178,11 @@ export function useInitMapComposable() {
     })
   }
 
+  /**
+   * Persist the current map state (location, zoom, mapname) in the user map-history store
+   */
   function persistMapState() {
-    // const m = toRaw(userStore.getMapHistoryMapdataByName(mapStore.getMapname))
-    userStore.setMapHistoryLastmap(mapStore.getMapname)
+    userStore.setMapHistoryCurrentMapname(mapStore.getMapname)
 
     const mapdata = {
       location: toRaw(mapStore.getLocation),
@@ -161,15 +191,36 @@ export function useInitMapComposable() {
     userStore.setMapHistoryMap(mapStore.getMapname, mapdata)
   }
 
+  /**
+   * Handle map change event
+   * @param {*} event basemapChange
+   */
   function handleMapChange(event) {
     const currmap = mapStore.getMapname
     const newmap = event.layer.options.layername
+
     mapStore.setMapname(newmap)
-    persistMapState()
     hideMap(currmap)
+    restoreMap(newmap)
     renderFilterState()
   }
 
+  /**
+   * Restore the map location and zoom from user map-history
+   * @param {*} mapname
+   */
+  function restoreMap(mapname) {
+    const mapdata = userStore.getMapHistoryMaps[mapname]
+
+    if (mapdata && mapdata.location && mapdata.zoom) {
+      mapStore.map.setView(mapdata.location, mapdata.zoom)
+    }
+  }
+
+  /**
+   * Handle map zoom change event
+   * @param {*} event zoomend
+   */
   function handleMapZoomChange(event) {
     const map = event.target
     if (map && typeof map.getZoom === 'function') {
@@ -178,13 +229,18 @@ export function useInitMapComposable() {
     }
   }
 
+  /**
+   * Handle map move change event
+   * @param {*} event moveend
+   */
   function handleMapMoveChange(event) {
     const pos = event.target.getCenter()
-    mapStore.setLocation([pos.lng, pos.lat])
+    mapStore.setLocation([pos.lat, pos.lng])
     persistMapState()
   }
 
   return {
     initMap,
+    initMapLocation,
   }
 }

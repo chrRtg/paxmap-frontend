@@ -7,7 +7,7 @@ import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 
-const { initMap } = useInitMapComposable()
+const { initMap, initMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
 
 import 'leaflet/dist/leaflet.css'
@@ -29,7 +29,6 @@ const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
 
 onMounted(() => {
-  initMap()
   fetchApi()
 })
 
@@ -47,6 +46,8 @@ async function fetchApi() {
   // only call loadMap if ALL were successful
   const allSuccessful = results.value.every((r) => r.success)
   if (allSuccessful) {
+    initMapLocation()
+    initMap()
     buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
     mapStore.mapDataLoaded = true
     mapStore.mapLoaded = true
