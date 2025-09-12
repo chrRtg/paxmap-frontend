@@ -1,5 +1,6 @@
 import { watch, computed } from 'vue'
 import { useUserStore } from '@/stores/userstore'
+import { toast } from 'vue3-toastify'
 
 export type FormData = {
   username: string
@@ -11,8 +12,7 @@ export function useUserRegisterComposable() {
 
   // if atok changes, refetch profile
   const sAtok = computed(() => userStore.atok)
-  watch(sAtok, (newValue, oldValue) => {
-    console.log('######## watch ATOK', newValue)
+  watch(sAtok, () => {
     handleLoginStage()
   })
 
@@ -39,21 +39,20 @@ export function useUserRegisterComposable() {
       })
       if (!response.ok) {
         const errData = await response.json()
-        // tbd TOAST
         console.error('Login failed:', errData)
+        toast.error('Login failed: ' + (errData.message || 'Unknown error'))
         clearUser()
         // errorMessage.value = errData.message || 'Login failed.'
         return
       }
       const loginData = await response.json()
       // handle success (store token, redirect, etc.)
-      //console.log('Login success:', data)
       handleLoginResponse(loginData)
-      fetchUserProfile()
+      //fetchUserProfile() ATOK watch will call it anyhow
     } catch (err) {
-      // tbd TOAST
-      //errorMessage.value = 'Server error.'
-      console.error(err)
+      console.error('Fetch Profile failed: ', err)
+      const errorMsg = err instanceof Error ? err.message : String(err)
+      toast.error('Fetch Profile failed: ' + errorMsg)
       clearUser()
     }
   }
@@ -90,19 +89,19 @@ export function useUserRegisterComposable() {
       })
       if (!response.ok) {
         const errData = await response.json()
-        // tbd TOAST
+        toast.error('Fetch Profile failed: ' + errData.message)
         console.error('Fetch Profile failed:', errData)
         clearUser()
-        // errorMessage.value = errData.message || 'Login failed.'
         return
       }
       const profileResponse = await response.json()
       // handle success (store token, redirect, etc.)
       handleProfileResponse(profileResponse)
+      toast.success("Welcome, you're logged in!")
       //handleSuccesfulLogin(loginData)
     } catch (err) {
-      // tbd TOAST
-      //errorMessage.value = 'Server error.'
+      const errorMsg = err instanceof Error ? err.message : String(err)
+      toast.error('Fetch Profile failed: ' + errorMsg)
       console.error(err)
       clearUser()
     }

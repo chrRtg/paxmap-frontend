@@ -41,6 +41,7 @@ async function fetchApi() {
   results.value.forEach((r, i) => {
     if (!r.success) {
       console.error(`InitMap, FetchAPI Endpoint ${i + 1} failed:`, r.error)
+      toast.error(`InitMap, FetchAPI Endpoint ${i + 1} failed: ${r.error.message}`)
     }
   })
 
@@ -53,7 +54,6 @@ async function fetchApi() {
     mapStore.mapDataLoaded = true
     mapStore.mapLoaded = true
     showSpinner.value = false
-    toast.info('Everything has been loaded, welcome!')
   }
 }
 

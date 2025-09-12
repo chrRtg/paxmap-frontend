@@ -1,4 +1,4 @@
-import { shallowRef, toRaw } from 'vue'
+import { toRaw } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'

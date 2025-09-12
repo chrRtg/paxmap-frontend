@@ -1,6 +1,7 @@
 // composables/useMultiFetch.ts
 import { ref } from 'vue'
 import { useUserStore } from '@/stores/userstore'
+import { toast } from 'vue3-toastify'
 
 export interface ApiResult {
   success: boolean
@@ -38,6 +39,8 @@ export function useMultiFetch(urls: string[]) {
     } catch (err) {
       // this should only catch unexpected errors
       console.error('Unexpected error in composables/useMultiFetch.ts:', err)
+      const errorMessage = err instanceof Error ? err.message : String(err)
+      toast.error('Unexpected error in composables/useMultiFetch.ts: ' + errorMessage)
     } finally {
       loading.value = false
     }
