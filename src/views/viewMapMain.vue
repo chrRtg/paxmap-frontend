@@ -6,6 +6,7 @@ import { useMapStore } from '@/stores/mapstore'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
+import { toast } from 'vue3-toastify'
 
 const { initMap, initMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
@@ -52,6 +53,7 @@ async function fetchApi() {
     mapStore.mapDataLoaded = true
     mapStore.mapLoaded = true
     showSpinner.value = false
+    toast.info('Everything has been loaded, welcome!')
   }
 }
 
