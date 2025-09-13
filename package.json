@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@drustack/leaflet.resetview": "^1.9.2",
+    "@popperjs/core": "^2.11.8",
     "@tailwindcss/vite": "^4.1.12",
     "@unhead/vue": "^2.0.14",
     "@vueuse/components": "^13.7.0",

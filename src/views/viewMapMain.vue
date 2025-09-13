@@ -1,15 +1,17 @@
 <!-- eslint-disable vue/block-lang -->
 <script setup>
-import { onMounted, computed, toRaw, ref } from 'vue'
+import { onMounted, computed, toRaw, ref, nextTick } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
+import { createPopper } from '@popperjs/core'
+
 import { toast } from 'vue3-toastify'
 
 const { initMap, initMapLocation } = useInitMapComposable()
-const { buildMapData } = useBuildMapdataComposable()
+const { buildMapData } = useBuildMapdataComposable({ openSomething })
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
@@ -64,9 +66,26 @@ async function fetchApi() {
 function onResizeObserver() {
   mapStore.resizeMap()
 }
+
+const tooltip_elem = ref(null)
+const popperInstance = ref(false)
+
+function openSomething(event) {
+  popperInstance.value = createPopper(event.target.getElement(), tooltip_elem.value, {
+    placement: 'bottom',
+    modifiers: [{ name: 'offset', options: { offset: [0, 8] } }],
+  })
+}
 </script>
 
 <template>
+  <div
+    ref="tooltip_elem"
+    class="'absolute z-[9999] text-white bg-primary-800 w-[220px] h-auto"
+    :class="[popperInstance !== false ? 'visible' : 'hidden']"
+  >
+    Tooltip
+  </div>
   <div id="paxmap" v-resize-observer="onResizeObserver" class="flex-1 w-full h-full"></div>
   <div
     id="mapspinner"
@@ -104,5 +123,39 @@ function onResizeObserver() {
 <style scoped>
 #paxmap {
   background-color: var(--color-neutral-700);
+}
+</style>
+
+<style>
+#paxmap {
+  background-color: var(--color-neutral-700);
+}
+
+.marker_icon {
+  border-radius: 3rem 3rem;
+  background-color: rgba(200, 200, 255, 0.2);
+  border-color: #0000ff75;
+}
+
+.marker_ownericon {
+  border-radius: 3rem 3rem;
+  background-color: rgba(221, 62, 30, 0.2);
+  border: 1px solid rgba(221, 62, 30, 0.637);
+}
+
+.marker_desc_border {
+  border: 1px solid rgb(221, 117, 30) !important;
+}
+
+#map .text-label {
+  color: rgb(255, 255, 255);
+  font-size: 2em;
+  font-weight: regular;
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
 }
 </style>

@@ -81,7 +81,7 @@ function doLogin() {
       <li>
         <router-link
           to="/map"
-          class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-gray-400 transition-all"
+          class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
           :class="{
             'border-b-4 border-white text-white': $route.path === '/map',
           }"
@@ -92,7 +92,7 @@ function doLogin() {
       <li>
         <router-link
           to="/gallery"
-          class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-gray-400 transition-all"
+          class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
           :class="{
             'border-b-4 border-white text-white': $route.path === '/gallery',
           }"

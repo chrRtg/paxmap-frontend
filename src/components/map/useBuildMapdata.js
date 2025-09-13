@@ -4,7 +4,7 @@ import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
 
 
-export function useBuildMapdataComposable() {
+export function useBuildMapdataComposable({ openSomething }) {
   const mapStore = useMapStore()
   const { pdServerCheck } = usePDServerComposable()
   const { reduceString } = useStringUtils()
@@ -90,6 +90,7 @@ export function useBuildMapdataComposable() {
    * @param {Object[]} locations - Array of location objects.
    */
   function fillMapdata(locations) {
+    //console.log(locations)
 
     locations.forEach((location) => {
       // create marker
@@ -170,7 +171,7 @@ export function useBuildMapdataComposable() {
     // if location has a description, add it to the tooltip and highlight the marker
     if (location.description) {
       tooltip_text += '<br>' + location.description;
-      marker_class += ' marker_descicon_border'
+      marker_class += ' marker_desc_border'
     }
 
     // define icon
@@ -197,6 +198,10 @@ export function useBuildMapdataComposable() {
       offset: L.point(0, 14),
       noWrap: false,
       opacity: 0.9
+    });
+
+    marker.on('click', (e) => {
+      openSomething(e);
     });
 
     return marker;

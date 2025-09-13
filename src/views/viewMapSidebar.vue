@@ -74,7 +74,6 @@ function toggleFilterAll() {
 
 <template>
   <nav class="sticky top-0 bg-neutral-800 p-4 text-white">
-    <a href="" @click.prevent="renderFilterState()" class="absolute top-4 right-4"> test</a>
     <div v-if="mapStore.filterLoaded">
       <!-- History START -->
       <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
