@@ -1,12 +1,12 @@
 <!-- eslint-disable vue/block-lang -->
 <script setup>
-import { onMounted, computed, toRaw, ref, nextTick } from 'vue'
+import { onMounted, computed, toRaw, ref } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
-import { createPopper } from '@popperjs/core'
+import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 
 import { toast } from 'vue3-toastify'
 
@@ -67,26 +67,25 @@ function onResizeObserver() {
   mapStore.resizeMap()
 }
 
-const tooltip_elem = ref(null)
-const popperInstance = ref(false)
+const marker_elem = ref(null)
+const map_elem = ref(null)
+const marker_open = ref(null)
 
 function openSomething(event) {
-  popperInstance.value = createPopper(event.target.getElement(), tooltip_elem.value, {
-    placement: 'bottom',
-    modifiers: [{ name: 'offset', options: { offset: [0, 8] } }],
-  })
+  console.log('openSomething', event)
+  marker_elem.value = event.target
+  marker_open.value++
 }
 </script>
 
 <template>
+  <MapInfoTooltip :marker="marker_elem" :mapelem="map_elem" :open="marker_open" />
   <div
-    ref="tooltip_elem"
-    class="'absolute z-[9999] text-white bg-primary-800 w-[220px] h-auto"
-    :class="[popperInstance !== false ? 'visible' : 'hidden']"
-  >
-    Tooltip
-  </div>
-  <div id="paxmap" v-resize-observer="onResizeObserver" class="flex-1 w-full h-full"></div>
+    id="paxmap"
+    ref="map_elem"
+    v-resize-observer="onResizeObserver"
+    class="flex-1 w-full h-full"
+  ></div>
   <div
     id="mapspinner"
     v-if="showSpinner"
