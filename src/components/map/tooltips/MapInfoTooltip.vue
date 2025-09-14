@@ -18,6 +18,9 @@ const tooltipEl = ref<HTMLElement | null>(null)
 let popper: Instance | null = null
 let eventsMounted = false
 
+/**
+ * Show the mapInfo tooltip and create Popper instance
+ */
 function showTooltip() {
   tooltipVisible.value = true
   nextTick(() => {
@@ -32,13 +35,13 @@ function showTooltip() {
             options: {
               fallbackPlacements: ['top-end', 'bottom-end', 'right-start'],
               removeOnDestroy: true,
-              boundary: props.mapelem,
+              boundary: props.mapelem, // keep tooltip inside map element
             },
           },
           {
             name: 'offset',
             options: {
-              offset: [10, 10],
+              offset: [14, 2],
             },
           },
         ],
@@ -47,16 +50,26 @@ function showTooltip() {
   })
 }
 
+/**
+ * Hide the tooltip and destroy Popper instance
+ */
 function hideTooltip() {
   tooltipVisible.value = false
   popper?.destroy()
   popper = null
 }
 
+/**
+ * Update the tooltip position
+ */
 function updateTooltip() {
   popper?.update()
 }
 
+/*
+ * Watch for changes in the open prop to show/hide the tooltip
+ * each time a marker is clicked, the open prop increments by 1, easiest trigger using reactivity
+ */
 watch(
   () => props.open,
   () => {

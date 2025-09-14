@@ -14,6 +14,7 @@ export const useMapStore = defineStore('map', {
     mapname: '', // Name of the current map
     basemaps: shallowRef([]), // basemap data object
     mapData: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
+    mapDataChanged: ref(0), // if data has changed (add/remove marker or selected a server) increment this to trigger updates
     mapCategories: ([]), // hierachical categories of map data
     mapCategoriesLookup: shallowRef([]), // flat
     pdServerList: shallowRef([]), // list of available map servers
@@ -61,6 +62,7 @@ export const useMapStore = defineStore('map', {
     getZoom: (state) => state.currentZoom,
     getMapname: (state) => state.mapname,
     isMapLoaded: (state) => state.loaded,
+    getMapDataChanged: (state) => state.mapDataChanged,
     getMapCategories: (state) => state.mapCategories,
     getMapCategoriesLookup: (state) => state.mapCategoriesLookup,
     getFilterState: (state) => state.filterstate,

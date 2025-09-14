@@ -1,25 +1,39 @@
 import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
 import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
+import { watch } from 'vue'
 
 
 export function useBuildMapdataComposable({ openSomething }) {
   const mapStore = useMapStore()
+  const userStore = useUserStore()
   const { pdServerCheck } = usePDServerComposable()
   const { reduceString } = useStringUtils()
+
+  let locationFromApiCache = null;
 
   function buildMapData(
     categoriesFromApi = null,
     locationFromApi = null,
     serversFromApi = null,
   ) {
+    locationFromApiCache = locationFromApi // we need this later for rebuilds
     mapStore.pdServerList = serversFromApi
     pdServerCheck()
     CreateMapCategorystorage(categoriesFromApi)
-    fillMapdata(locationFromApi)
+    fillMapdata(locationFromApiCache)
   }
 
+  watch(() => userStore.server, (newServer, oldServer) => {
+    if (newServer.id !== oldServer.id) {
+      // server has changed, rebuild map data
+      clearMapData()
+      fillMapdata(locationFromApiCache)
+      mapStore.mapDataChanged++  // trigger filter update
+    }
+  });
 
   /**
    * Creates a structured object we finally keep all map-layers, markers and text, build from API categories and the basemaps object.
@@ -109,7 +123,7 @@ export function useBuildMapdataComposable({ openSomething }) {
     const cSlug = reduceString(location.cat_slug);
 
     // if categorytype of location is specific to a server check if current location matches current selected server
-    if (location.cattype_mapspec != 0 && mapStore.currentServer != location.pdserver_id) {
+    if (location.cattype_mapspec != 0 && userStore.server.id != location.pdserver_id) {
       // no match, skip, don't show the location
       return;
     }
@@ -150,6 +164,21 @@ export function useBuildMapdataComposable({ openSomething }) {
     }   // if marker is in new state, add it to the new marker list}
   }
 
+  /**
+   * Clear all map data layers,
+   * also clears the layers of the map itself
+   * used when switching servers
+   */
+  function clearMapData() {
+    for (let mapname in mapStore.mapData) {
+      for (let ct_slug in mapStore.mapData[mapname]['mapdatalayer']) {
+        for (let c_slug in mapStore.mapData[mapname]['mapdatalayer'][ct_slug]) {
+          mapStore.map.removeLayer(mapStore.mapData[mapname]['mapdatalayer'][ct_slug][c_slug]) // remove layerGroup with all markers from map
+          mapStore.mapData[mapname]['mapdatalayer'][ct_slug][c_slug] = L.layerGroup(); // reset layerGroup
+        }
+      }
+    }
+  }
 
   /**
    * Creates a location-marker for a location and binds a tooltip to it.

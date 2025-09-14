@@ -2,6 +2,8 @@ import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
 import { useStringUtils } from '@/composables/useStringUtils'
+import { watch } from 'vue'
+import { map } from 'leaflet'
 
 
 export function useMapFilterComposable() {
@@ -19,6 +21,11 @@ export function useMapFilterComposable() {
     // })
 
   }
+
+  watch(() => mapStore.mapDataChanged, (newVal, oldVal) => {
+    console.log('Map data changed, re-render filter state', newVal, oldVal, mapStore.mapDataChanged)
+    renderFilterState()
+  })
 
   /**
    * If a filterstate is stored in localstorage, use it. Otherwise create a new one.

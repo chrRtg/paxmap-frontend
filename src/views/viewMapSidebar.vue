@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/block-lang -->
 // eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
 <script setup>
-import { ref, watch, onActivated } from 'vue'
+import { ref, watch, onActivated, computed } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
@@ -69,7 +69,44 @@ function toggleFilterAll() {
     }
   }
   renderFilterState()
+  console.log(mapStore.mapCategories)
 }
+
+/**
+ * Check if a category group is map specific and if the user has selected a server
+ * If no server is selected, hide map specific categories
+ * @param mapspec - mapspec of a category group
+ */
+function checkMapSpec(mapspec) {
+  if (mapspec) {
+    if (userStore.server.id > 0) {
+      return true
+    } else {
+      return false
+    }
+  } else {
+    return true
+  }
+}
+
+/*
+ *  Computed property to filter categories based on mapspec and user server selection
+ */
+const filteredCategories = computed(() => {
+  // Guard: mapStore.mapCategories must be an object
+  if (
+    !mapStore.mapCategories ||
+    typeof mapStore.mapCategories !== 'object' ||
+    Array.isArray(mapStore.mapCategories)
+  )
+    return []
+
+  // Guard: userStore.server must be set up
+  if (!userStore.server || typeof userStore.server.id !== 'number') return []
+
+  // Convert object to array and filter by checkMapSpec
+  return Object.values(mapStore.mapCategories).filter((group) => checkMapSpec(group.mapspec))
+})
 </script>
 
 <template>
@@ -108,7 +145,7 @@ function toggleFilterAll() {
         </button>
       </div>
       <ul>
-        <li v-for="group in mapStore.mapCategories" :key="group.tid" class="mt-2">
+        <li v-for="group in filteredCategories" :key="group.tid" class="mt-2">
           <div class="flex items-center gap-1 text-neutral-300">
             <button
               @click="toggleFilterCategoryVisibility(group.tid)"
