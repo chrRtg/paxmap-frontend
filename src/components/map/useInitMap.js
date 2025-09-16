@@ -5,17 +5,18 @@ import { useStringUtils } from '@/composables/useStringUtils'
 import { useEventListener } from '@vueuse/core'
 import { useMapFilterComposable } from '@/components/map/useMapFilter'
 import { useUserStore } from '@/stores/userstore'
+import { toast } from 'vue3-toastify'
 
 import * as L from 'leaflet'
 import 'leaflet.fullscreen'
-import 'leaflet-switch-basemap'
+import '@chrRtg/L.switchBasemap/src/L.switchBasemap.js'
 import 'leaflet-control-resetview'
 
 export function useInitMapComposable() {
   const { reduceString } = useStringUtils()
   const mapStore = useMapStore()
   const userStore = useUserStore()
-  const { hideMap, renderFilterState } = useMapFilterComposable()
+  const { hideMap, renderFilterState, trueFilterstate } = useMapFilterComposable()
 
   function findBasemapByTechname(techname, basemaps) {
     return basemaps.find((basemap) => basemap.techname === techname)
@@ -239,8 +240,63 @@ export function useInitMapComposable() {
     persistMapState()
   }
 
+
+  function reqestMapLocation(locid) {
+    if (!locid || Number.isInteger(Number(locid)) === false) {
+      return
+    }
+
+    const location = mapStore.mapDataFlat[locid]
+    if (!location) {
+      toast.warning(`Location ID ${locid} not found`)
+      return
+    }
+
+    if (mapStore.mapname !== location.mapname) {
+      switchMap(location.mapname)
+    }
+    mapStore.map.setView([location.lat, location.lon], 6)
+
+    trueFilterstate(location.cattype_slug, location.cat_slug)
+  }
+
+
+  /**
+ * External trigger to trigger click event  L.switchBasemap to change the map in a compatible manner
+ *
+ * requires patched L.switchBasemap with ID for the element the click event is attached to
+ *
+ * @param {E} name
+ */
+  function switchMap(name) {
+    const myElement = document.getElementById('LSwitchBasemap-' + name);
+    if (myElement) {
+      triggerEvent(myElement, 'click');
+      myElement.classList.remove('hidden'); // show the current map element
+    }
+  }
+
+  /**
+ * Event Dispatcher
+ *
+ * Anwendung:
+ *   const myElement = document.getElementById('my-element');
+ *   myElement.addEventListener('click', e => console.log(e.detail));
+ *   triggerEvent(myElement, 'click', { username: 'bob' });
+ *
+ * Credits: https://www.30secondsofcode.org/js/s/trigger-event/
+ *
+ * @param {*} el
+ * @param {*} eventType
+ * @param {*} detail
+ * @returns
+ */
+  const triggerEvent = (el, eventType, detail) =>
+    el.dispatchEvent(new CustomEvent(eventType, { detail }));
+  ;
   return {
     initMap,
     initMapLocation,
+    reqestMapLocation,
   }
 }

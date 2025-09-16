@@ -1,16 +1,13 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
-import { useStringUtils } from '@/composables/useStringUtils'
 import { watch } from 'vue'
-import { map } from 'leaflet'
 
 
 export function useMapFilterComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const { addMapHistoryEntry } = useMapHistoryComposable()
-  const { reduceString } = useStringUtils()
 
   function initMapFilter() {
     setupFilterstate()

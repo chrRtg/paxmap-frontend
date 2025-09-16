@@ -6,21 +6,23 @@ import { useMapStore } from '@/stores/mapstore'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { useMultiFetch } from '@/composables/useMultiFetch'
+import { useRoute } from 'vue-router'
+import { toast } from 'vue3-toastify'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 
-import { toast } from 'vue3-toastify'
-
-const { initMap, initMapLocation } = useInitMapComposable()
+const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable({ openSomething })
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
-import 'leaflet-switch-basemap/src/L.switchBasemap.css'
+import '@chrRtg/L.switchBasemap/src/L.switchBasemap.css'
 import 'leaflet-control-resetview/src/L.Control.ResetView.css'
 
 const mapStore = useMapStore() // pinia store for map state management
-
 const showSpinner = ref(true)
+
+const route = useRoute()
+const routeparam_id = route.params.id
 
 const urls = [
   import.meta.env.VITE_API_URL + 'categories',
@@ -53,6 +55,10 @@ async function fetchApi() {
     initMapLocation()
     initMap()
     buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
+    // if (routeparam_id) {
+    //   // if map route contaions a location id, show that location / map / server
+    //   reqestMapLocation(routeparam_id)
+    // }
     mapStore.mapDataLoaded = true
     mapStore.mapLoaded = true
     showSpinner.value = false
