@@ -162,6 +162,8 @@ export function useBuildMapdataComposable({ openSomething }) {
       //   show_marker['marker'] = marker;
       // }
     }   // if marker is in new state, add it to the new marker list}
+
+    mapStore.mapDataFlat[location.pd_id] = location // add to flat lookup table
   }
 
   /**

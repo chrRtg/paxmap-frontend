@@ -1,21 +1,27 @@
-<script setup lang="ts">
+<!-- eslint-disable vue/block-lang -->
+// eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
+<script setup>
 import { ref, watch, nextTick } from 'vue'
-import { createPopper, type Instance } from '@popperjs/core'
+import { createPopper } from '@popperjs/core'
 import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
+import { Icon } from '@iconify/vue'
+import { toast } from 'vue3-toastify'
 
-const props = defineProps<{
+const props = defineProps({
   // Required: The marker instance from Leaflet
-  marker: L.Marker | null
-  open: number | null
-  mapelem: HTMLElement | null
-}>()
+  marker: Object,
+  open: Number, // increments each time a marker is clicked
+  mapelem: HTMLElement, // the map element to keep tooltip inside
+})
 
 const mapStore = useMapStore()
 
 const tooltipVisible = ref(false)
-const tooltipEl = ref<HTMLElement | null>(null)
-let popper: Instance | null = null
+const tooltipEl = ref(null)
+const BASE_URL = import.meta.env.VITE_BASE_URL
+let currentLocation = [] // current location data for the tooltip
+let popper = null
 let eventsMounted = false
 
 /**
@@ -23,6 +29,7 @@ let eventsMounted = false
  */
 function showTooltip() {
   tooltipVisible.value = true
+  currentLocation = getLocation(props.marker?.options.myCustomId)
   nextTick(() => {
     // wait until DOM has updated
     const markerEl = props.marker?.getElement() || null
@@ -95,18 +102,63 @@ function mountEvents() {
   }
   eventsMounted = true
 }
+
+/**
+ * Get location data from location ID
+ * store it in ref() currentLocation
+ * @param locid Location ID
+ * @returns location data object
+ */
+function getLocation(locid) {
+  return mapStore.mapDataFlat[locid]
+}
+
+/**
+ * Copy text to clipboard
+ *
+ * @param {*} text
+ */
+function copyToClipboard(text) {
+  if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        toast.success('Location copied to clipboard')
+      })
+      .catch((err) => {
+        toast.error('Could not copy text: ', err)
+      })
+  } else {
+    toast.error('Clipboard API not supported')
+  }
+  hideTooltip()
+}
 </script>
 
 <template>
   <div
     v-if="tooltipVisible"
     ref="tooltipEl"
-    class="absolute z-[9999] text-white bg-[#272b30] text-[0.8rem] w-[220px] h-auto opacity-100 visible p-3 pointer-events-none"
+    class="absolute z-[9999] text-white bg-neutral-800 w-[210px] h-auto opacity-100 visible p-2"
   >
     <div>
-      <div class="font-semibold mb-1">Marker position</div>
-      <div class="text-xs">
-        OPtItons: <span class="font-mono">{{ props.marker.options.myCustomId }}</span>
+      <div
+        class="absolute top-1 right-1 cursor-pointer text-neutral-400 hover:text-white"
+        @click="hideTooltip"
+      >
+        <Icon icon="mdi:close" width="18" height="18" />
+      </div>
+      <div class="font-semibold text-sm mb-1">{{ currentLocation.cat_name }}</div>
+      <div v-if="currentLocation.description" class="text-sm bg-primary-900 p-1 mb-1">
+        {{ currentLocation.description }}
+      </div>
+      <div
+        class="flex items-center justify-start text-xs text-neutral-300 bg-neutral-700 hover:bg-neutral-500"
+        title="Copy location shortlink to clipboard"
+        @click="copyToClipboard(`${BASE_URL}map/${currentLocation.pd_id}`)"
+      >
+        <Icon icon="oui:copy-clipboard" width="16" height="16" class="m-1 color-primary-500" />
+        Copy Shortlink&nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
       </div>
     </div>
   </div>

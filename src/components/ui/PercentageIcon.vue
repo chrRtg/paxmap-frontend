@@ -1,3 +1,5 @@
+<!-- eslint-disable vue/block-lang -->
+// eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
 <script setup>
 /**
  * Circular Icon to show a percentage. For 0 a circle is shown, for 100 a filled circle.

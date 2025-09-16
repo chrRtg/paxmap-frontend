@@ -1,3 +1,5 @@
+<!-- eslint-disable vue/block-lang -->
+// eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
 <script setup>
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
 import { useMapStore } from '@/stores/mapstore'
