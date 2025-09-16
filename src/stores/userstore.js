@@ -35,7 +35,6 @@ export const useUserStore = defineStore('userStore', {
     },
     setMapHistory(maphistory) {
       this.maphistory = maphistory
-      console.log('Set maphistory to', this.maphistory)
     },
     setMapHistoryCurrentMapname(lastmap) {
       this.maphistory.name = lastmap

@@ -257,7 +257,10 @@ export function useInitMapComposable() {
     }
     mapStore.map.setView([location.lat, location.lon], 6)
 
-    trueFilterstate(location.cattype_slug, location.cat_slug)
+    // ### let the marker blink or some other bg anmation
+
+    // let the filter knnow we want to see this location type
+    mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
   }
 
 

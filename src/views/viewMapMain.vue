@@ -55,10 +55,10 @@ async function fetchApi() {
     initMapLocation()
     initMap()
     buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
-    // if (routeparam_id) {
-    //   // if map route contaions a location id, show that location / map / server
-    //   reqestMapLocation(routeparam_id)
-    // }
+    if (routeparam_id) {
+      // if map route contaions a location id, show that location / map / server
+      reqestMapLocation(routeparam_id)
+    }
     mapStore.mapDataLoaded = true
     mapStore.mapLoaded = true
     showSpinner.value = false

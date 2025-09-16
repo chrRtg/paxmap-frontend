@@ -1,28 +1,43 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
+import { useStringUtils } from '@/composables/useStringUtils'
 import { watch } from 'vue'
 
 
 export function useMapFilterComposable() {
+  let filterSetupDone = false
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const { addMapHistoryEntry } = useMapHistoryComposable()
+  const { reduceString } = useStringUtils()
 
   function initMapFilter() {
     setupFilterstate()
+    filterForceShowChanged() // in case we have a forced category to show but we received the watch event too early
     renderFilterState()
-
-    // watch(mapStore.filterstate, (newVal, oldVal) => {
-    //   console.log("filterstate changed from", oldVal, newVal)
-    // })
-
   }
 
   watch(() => mapStore.mapDataChanged, (newVal, oldVal) => {
-    console.log('Map data changed, re-render filter state', newVal, oldVal, mapStore.mapDataChanged)
     renderFilterState()
   })
+
+  watch(() => mapStore.filterForceShow, (newVal, oldVal) => {
+    filterForceShowChanged()
+  })
+
+  function filterForceShowChanged() {
+    if (!filterSetupDone) {
+      return
+    }
+    if (mapStore.filterForceShow.group) {
+      if (mapStore.filterForceShow.category) {
+        trueFilterstate(reduceString(mapStore.filterForceShow.group), reduceString(mapStore.filterForceShow.category))
+      } else {
+        toggleFilterCategorySelection(mapStore.filterForceShow.group)
+      }
+    }
+  }
 
   /**
    * If a filterstate is stored in localstorage, use it. Otherwise create a new one.
@@ -33,6 +48,7 @@ export function useMapFilterComposable() {
     } else {
       mapStore.setFilterState(buildMapFilterstate())
     }
+    filterSetupDone = true
   }
 
   /**
@@ -83,6 +99,7 @@ export function useMapFilterComposable() {
    * @categorySlug  String  CatgegoryType
    */
   function toggleCategory(groupSlug, categorySlug) {
+    console.log("toggleCategory", groupSlug, categorySlug)
     // toggle value
     mapStore.filterstate[groupSlug][categorySlug] = !mapStore.filterstate[groupSlug][categorySlug]
     showOrHideCategory(groupSlug, categorySlug, true)
@@ -149,7 +166,10 @@ export function useMapFilterComposable() {
    * @param categorySlug
    */
   function trueFilterstate(groupSlug, categorySlug) {
-    mapStore.filterstate[groupSlug][categorySlug] = true
+    if (mapStore.filterstate[groupSlug] !== undefined && mapStore.filterstate[groupSlug][categorySlug] !== undefined) {
+      mapStore.filterstate[groupSlug][categorySlug] = true
+    }
+
     showOrHideCategory(groupSlug, categorySlug)
   }
 

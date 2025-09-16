@@ -1,4 +1,4 @@
-// src/stores/useMapStore.ts
+// src/stores/useMapStore.js
 import { shallowRef, ref, nextTick } from 'vue'
 import { defineStore } from 'pinia'
 
@@ -23,6 +23,7 @@ export const useMapStore = defineStore('map', {
     mapLoaded: ref(false), // whether the map data has been loaded
     mapDataLoaded: ref(false), // whether the map data has been loaded
     filterstate: ref({}), // state of the map filters
+    filterForceShow: ref({ group: null, category: null, cnt: 1 }), //  force to show a category or the whole group
   }),
   actions: {
     setMap(mapInstance) {
@@ -49,6 +50,9 @@ export const useMapStore = defineStore('map', {
     },
     setFilterState(filterstate) {
       this.filterstate = filterstate
+    },
+    setFilterForceShow(group, category) {
+      this.filterForceShow = { group: group, category: category, cnt: this.filterForceShow.cnt++ }
     },
     resetMap() {
       this.map = null
