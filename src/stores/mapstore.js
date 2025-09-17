@@ -22,6 +22,7 @@ export const useMapStore = defineStore('map', {
     // lookup table for categories by slug
     mapLoaded: ref(false), // whether the map data has been loaded
     mapDataLoaded: ref(false), // whether the map data has been loaded
+    highlightLocationId: ref(null), // location id to highlight
     filterstate: ref({}), // state of the map filters
     filterForceShow: ref({ group: null, category: null, cnt: 1 }), //  force to show a category or the whole group
   }),
@@ -53,6 +54,9 @@ export const useMapStore = defineStore('map', {
     },
     setFilterForceShow(group, category) {
       this.filterForceShow = { group: group, category: category, cnt: this.filterForceShow.cnt++ }
+    },
+    setHighlightLocationId(locid) {
+      this.highlightLocationId = locid
     },
     resetMap() {
       this.map = null

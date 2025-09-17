@@ -1,4 +1,3 @@
-import { ref } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
 import { useModal } from 'vue-final-modal'

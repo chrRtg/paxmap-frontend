@@ -1,4 +1,4 @@
-import { toRaw, nextTick } from 'vue'
+import { toRaw, nextTick, watch } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
@@ -18,11 +18,27 @@ export function useInitMapComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const { pdServerSet } = usePDServerComposable()
-  const { hideMap, renderFilterState, trueFilterstate } = useMapFilterComposable()
+  const { hideMap, renderFilterState } = useMapFilterComposable()
 
-  function findBasemapByTechname(techname, basemaps) {
-    return basemaps.find((basemap) => basemap.techname === techname)
-  }
+  /**
+   * Make the marker with the given location ID briefly "ripple" to highlight it
+   *
+   * @param {number} newLocId - The location ID to highlight
+   */
+  watch(() => mapStore.highlightLocationId, (newLocId) => {
+    if (newLocId) {
+      nextTick(() => {
+        const elements = document.getElementsByClassName(`lid-${newLocId}`);
+        for (let i = 0; i < elements.length; i++) {
+          elements[i].classList.add('marker_ripple');
+          setTimeout(() => {
+            elements[i].classList.remove('marker_ripple');
+          }, 5000); // remove highlight after 5 seconds
+        }
+      });
+    }
+  })
+
 
   /**
    * Initialize the map location and zoom based on user history
@@ -242,7 +258,17 @@ export function useInitMapComposable() {
     persistMapState()
   }
 
-
+  /**
+   * Jump to a specific location on a map/server by location ID
+   *
+   * - if the location is server specific and not the current server, switch the server
+   * - if the location is on a different map, switch the map
+   * - set the map view to the location coordinates
+   * - ensure the location's category is visible in the filter
+   *
+   * @param {*} locid
+   * @returns
+   */
   function reqestMapLocation(locid) {
     if (!locid || Number.isInteger(Number(locid)) === false) {
       return
@@ -270,9 +296,10 @@ export function useInitMapComposable() {
       }
       mapStore.map.setView([location.lat, location.lon], 6)
 
-      // ### let the marker blink or some other bg anmation
+      // let the marker blink or some other bg anmation, fire the watcher
+      mapStore.setHighlightLocationId(locid)
 
-      // let the filter knnow we want to see this location type
+      // let the filter know we want to see this location type
       mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
     })
 
@@ -292,6 +319,18 @@ export function useInitMapComposable() {
       triggerEvent(myElement, 'click');
       myElement.classList.remove('hidden'); // show the current map element
     }
+  }
+
+  /**
+   * find a basemap by its techname
+   * Utility function
+   *
+   * @param {*} techname
+   * @param {*} basemaps
+   * @returns
+   */
+  function findBasemapByTechname(techname, basemaps) {
+    return basemaps.find((basemap) => basemap.techname === techname)
   }
 
   /**

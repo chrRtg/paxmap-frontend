@@ -168,4 +168,20 @@ function openSomething(event) {
     -1px 1px 0 #000,
     1px 1px 0 #000;
 }
+
+.marker_ripple {
+  animation: ripple-effect 1s linear 0s infinite;
+}
+
+@keyframes ripple-effect {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 123, 0, 0.9);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(255, 123, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 123, 0, 0);
+  }
+}
 </style>
