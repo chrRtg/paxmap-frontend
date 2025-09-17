@@ -16,6 +16,8 @@ const userStore = useUserStore()
 
 const { initMapFilter, toggleFilterCategorySelection, renderFilterState } = useMapFilterComposable()
 
+const catLookup = ref(null) // data source for typeahead search
+
 // wait until the map data has been fetched from the API and processed
 watch(
   () => mapStore.mapLoaded,
@@ -23,7 +25,8 @@ watch(
     asideStore.setHasAside()
     initMapFilter()
 
-    mapStore.filterLoaded = true
+    mapStore.filterLoaded = true // inform wathchers that filter is ready
+    catLookup.value = Object.values(mapStore.getMapCategoriesLookup) // now categories are available, set lookup for typeahead as array
   },
 )
 
@@ -89,6 +92,25 @@ function checkMapSpec(mapspec) {
   }
 }
 
+const typeAhead = ref(null)
+
+function selectItemTypeAhead(item) {
+  console.log('selectItemTypeAhead-item', item)
+}
+function onInputTypeAhead(event) {
+  console.log('onInputTypeAhead-input', event.input)
+  console.log('onInputTypeAhead-items', event.items)
+}
+function submitTypeAhead(event) {
+  console.log('submitTypeAhead-input', event.input)
+  console.log('submitTypeAhead-items', event.items)
+  console.log('submitTypeAhead-event', event)
+}
+// clear typeeahead input on focus
+function onFocusTypeAhead(event) {
+  typeAhead.value.clearInput()
+}
+
 /*
  *  Computed property to filter categories based on mapspec and user server selection
  */
@@ -112,6 +134,26 @@ const filteredCategories = computed(() => {
 <template>
   <nav class="sticky top-0 bg-neutral-800 p-4 text-white">
     <div v-if="mapStore.filterLoaded">
+      <div class="mb-5">
+        <vue3-simple-typeahead
+          ref="typeAhead"
+          @keyup.enter="submitTypeAhead"
+          id="typeahead_id"
+          placeholder="Item or location ID"
+          :items="catLookup"
+          @selectItem="selectItemTypeAhead"
+          @onInput="onInputTypeAhead"
+          @onFocus="onFocusTypeAhead"
+          :minInputLength="1"
+          :itemProjection="
+            (item) => {
+              return item.name
+            }
+          "
+          class="w-full px-2 py-1 text-white bg-neutral-700 focus:outline-none focus:ring-1 focus:ring-secondary-500"
+        >
+        </vue3-simple-typeahead>
+      </div>
       <!-- History START -->
       <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
         <Icon icon="tabler:history" color="var(--color-secondary-500)" class="size-6" />
@@ -201,3 +243,21 @@ const filteredCategories = computed(() => {
     <!-- Filter END -->
   </nav>
 </template>
+
+<style>
+.simple-typeahead .simple-typeahead-list {
+  border: 1px solid var(--color-secondary-500) !important;
+}
+
+.simple-typeahead-list-item {
+  background-color: var(--color-stone-800) !important;
+  border: none !important;
+  padding: 0.25rem 0.5rem !important;
+}
+
+.simple-typeahead-list-item-active {
+  background-color: var(--color-secondary-800) !important;
+  border: 1px solid var(--color-secondary-500) !important;
+  border: none !important;
+}
+</style>

@@ -7,6 +7,9 @@ import VueSidePanel from 'vue3-side-panel'
 import 'vue3-side-panel/dist/vue3-side-panel.css'
 import Vue3Toastify, { toast, type ToastContainerOptions } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
+// @ts-expect-error No types available
+import SimpleTypeahead from 'vue3-simple-typeahead'
+import 'vue3-simple-typeahead/dist/vue3-simple-typeahead.css' //Optional default CSS
 
 import App from './App.vue'
 import router from './router'
@@ -21,6 +24,7 @@ const vfm = createVfm()
 app.use(router)
 app.use(vfm)
 app.use(VueSidePanel)
+app.use(SimpleTypeahead)
 app.use(head)
 app.use(Vue3Toastify, {
   autoClose: 3000,

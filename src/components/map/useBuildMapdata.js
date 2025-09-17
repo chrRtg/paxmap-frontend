@@ -210,8 +210,6 @@ export function useBuildMapdataComposable({ openSomething }) {
 
     marker_class += ` lid-${location.pd_id}`; // add a class with the location id for later access with getElementsByClassName
 
-    console.log(mapStore.highlightLocationId)
-
     // define icon
     var pdIcon = L.icon({
       iconUrl: mapStore.mapCategoriesLookup[cSlug].icon,
