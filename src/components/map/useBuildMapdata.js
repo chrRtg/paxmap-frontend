@@ -18,10 +18,13 @@ export function useBuildMapdataComposable({ openSomething }) {
     categoriesFromApi = null,
     locationFromApi = null,
     serversFromApi = null,
+    skipServerCheck = false
   ) {
     locationFromApiCache = locationFromApi // we need this later for rebuilds
     mapStore.pdServerList = serversFromApi
-    pdServerCheck()
+    if (skipServerCheck === false) {
+      pdServerCheck()
+    }
     CreateMapCategorystorage(categoriesFromApi)
     fillMapdata(locationFromApiCache)
   }
@@ -122,6 +125,8 @@ export function useBuildMapdataComposable({ openSomething }) {
     const ctSlug = reduceString(location.cattype_slug);
     const cSlug = reduceString(location.cat_slug);
 
+    mapStore.mapDataFlat[location.pd_id] = location // add to flat lookup table, even if differnt server
+
     // if categorytype of location is specific to a server check if current location matches current selected server
     if (location.cattype_mapspec != 0 && userStore.server.id != location.pdserver_id) {
       // no match, skip, don't show the location
@@ -162,8 +167,6 @@ export function useBuildMapdataComposable({ openSomething }) {
       //   show_marker['marker'] = marker;
       // }
     }   // if marker is in new state, add it to the new marker list}
-
-    mapStore.mapDataFlat[location.pd_id] = location // add to flat lookup table
   }
 
   /**

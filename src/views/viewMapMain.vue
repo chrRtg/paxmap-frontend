@@ -54,7 +54,12 @@ async function fetchApi() {
   if (allSuccessful) {
     initMapLocation()
     initMap()
-    buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), toRaw(allData.value[2]))
+    buildMapData(
+      toRaw(allData.value[0]),
+      toRaw(allData.value[1]),
+      toRaw(allData.value[2]),
+      routeparam_id ? true : false,
+    )
     if (routeparam_id) {
       // if map route contaions a location id, show that location / map / server
       reqestMapLocation(routeparam_id)

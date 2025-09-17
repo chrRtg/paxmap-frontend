@@ -15,15 +15,22 @@ export function usePDServerComposable() {
     attrs: {
       serverlist: {},
       onSelectedserver(sid) {
-        const found = serverlist.filter(serverlist => serverlist.id === sid);
-        userStore.server = {
-          id: sid,
-          name: `${found[0].name} - ${found[0].region}`,
-        }
+        pdServerSet(sid)
         close()
       },
     },
   })
+
+  function pdServerSet(id) {
+    serverlist = mapStore.pdServerList
+    const found = serverlist.filter(serverlist => serverlist.id === id);
+    if (found.length !== 0) {
+      userStore.server = {
+        id: id,
+        name: `${found[0].name} - ${found[0].region}`,
+      }
+    }
+  }
 
   function pdServerCheck() {
     if (userStore.server === null || userStore.server.id === 0) {
@@ -33,11 +40,12 @@ export function usePDServerComposable() {
 
   function pdServerSelect() {
     patchOptions({ attrs: { serverlist: mapStore.pdServerList } })
-    serverlist = mapStore.pdServerList
     open()
   }
 
   return {
-    pdServerCheck, pdServerSelect
+    pdServerCheck,
+    pdServerSelect,
+    pdServerSet,
   }
 }

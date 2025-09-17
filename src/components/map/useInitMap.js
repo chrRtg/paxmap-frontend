@@ -1,9 +1,10 @@
-import { toRaw } from 'vue'
+import { toRaw, nextTick } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { useEventListener } from '@vueuse/core'
 import { useMapFilterComposable } from '@/components/map/useMapFilter'
+import { usePDServerComposable } from '@/components/map/usePDServer.js'
 import { useUserStore } from '@/stores/userstore'
 import { toast } from 'vue3-toastify'
 
@@ -16,6 +17,7 @@ export function useInitMapComposable() {
   const { reduceString } = useStringUtils()
   const mapStore = useMapStore()
   const userStore = useUserStore()
+  const { pdServerSet } = usePDServerComposable()
   const { hideMap, renderFilterState, trueFilterstate } = useMapFilterComposable()
 
   function findBasemapByTechname(techname, basemaps) {
@@ -252,15 +254,28 @@ export function useInitMapComposable() {
       return
     }
 
-    if (mapStore.mapname !== location.mapname) {
-      switchMap(location.mapname)
-    }
-    mapStore.map.setView([location.lat, location.lon], 6)
+    nextTick(() => {
+      // This code runs after the DOM has updated to avoid conflcits with other updates and data sources
+      // if location is specific to a server and not the current selected server, switch the server
+      if (location.pdserver_id && userStore.server.id !== location.pdserver_id) {
+        pdServerSet(location.pdserver_id)
+        toast.info(`Server switched to ${userStore.server.name} to show requested server specific location`, {
+          "autoClose": 10000
+        })
+      }
 
-    // ### let the marker blink or some other bg anmation
 
-    // let the filter knnow we want to see this location type
-    mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
+      if (mapStore.mapname !== location.mapname) {
+        switchMap(location.mapname)
+      }
+      mapStore.map.setView([location.lat, location.lon], 6)
+
+      // ### let the marker blink or some other bg anmation
+
+      // let the filter knnow we want to see this location type
+      mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
+    })
+
   }
 
 
