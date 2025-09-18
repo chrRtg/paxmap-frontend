@@ -7,6 +7,8 @@ import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { Icon } from '@iconify/vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
+import { useInitMapComposable } from '@/components/map/useInitMap.js'
+import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
 import PercentageIcon from '@/components/ui/PercentageIcon.vue'
 import FilterItem from '@/components/ui/FilterItem.vue'
 
@@ -15,6 +17,8 @@ const asideStore = useAsideStore()
 const userStore = useUserStore()
 
 const { initMapFilter, toggleFilterCategorySelection, renderFilterState } = useMapFilterComposable()
+const { reqestMapLocation } = useInitMapComposable()
+const { addMapHistoryEntry } = useMapHistoryComposable()
 
 const catLookup = ref(null) // data source for typeahead search
 
@@ -80,7 +84,7 @@ function toggleFilterAll() {
  * If no server is selected, hide map specific categories
  * @param mapspec - mapspec of a category group
  */
-function checkMapSpec(mapspec) {
+function checkIfMapSpec(mapspec) {
   if (mapspec) {
     if (userStore.server.id > 0) {
       return true
@@ -93,27 +97,40 @@ function checkMapSpec(mapspec) {
 }
 
 const typeAhead = ref(null)
+const lastTypeAheadInput = ref('')
 
-function selectItemTypeAhead(item) {
-  console.log('selectItemTypeAhead-item', item)
-}
-function onInputTypeAhead(event) {
-  console.log('onInputTypeAhead-input', event.input)
-  console.log('onInputTypeAhead-items', event.items)
-}
-function submitTypeAhead(event) {
-  console.log('submitTypeAhead-input', event.input)
-  console.log('submitTypeAhead-items', event.items)
-  console.log('submitTypeAhead-event', event)
-}
-// clear typeeahead input on focus
-function onFocusTypeAhead(event) {
-  typeAhead.value.clearInput()
-}
-
-/*
- *  Computed property to filter categories based on mapspec and user server selection
+/**
+ *  Select item from typeahead
+ * @param item - selected item from typeahead
  */
+function selectItemTypeAhead(item) {
+  mapStore.setFilterForceShow(item.ct, item.slug)
+  addMapHistoryEntry(item.slug)
+}
+/**
+ * Input event handler for typeahead (track last input)
+ * @param event
+ */
+function onInputTypeAhead(event) {
+  lastTypeAheadInput.value = event.input
+}
+/**
+ * Keyup enter event handler for typeahead (manual submit)
+ * @param event
+ */
+function submitTypeAhead() {
+  if (/^\d{1,6}$/.test(lastTypeAheadInput.value)) {
+    reqestMapLocation(parseInt(lastTypeAheadInput.value))
+  }
+}
+
+// clear typeeahead input on focus
+function onFocusTypeAhead() {
+  typeAhead.value.clearInput()
+  lastTypeAheadInput.value = ''
+}
+
+// Computed property to filter categories based on mapspec and user server selection
 const filteredCategories = computed(() => {
   // Guard: mapStore.mapCategories must be an object
   if (
@@ -127,7 +144,7 @@ const filteredCategories = computed(() => {
   if (!userStore.server || typeof userStore.server.id !== 'number') return []
 
   // Convert object to array and filter by checkMapSpec
-  return Object.values(mapStore.mapCategories).filter((group) => checkMapSpec(group.mapspec))
+  return Object.values(mapStore.mapCategories).filter((group) => checkIfMapSpec(group.mapspec))
 })
 </script>
 

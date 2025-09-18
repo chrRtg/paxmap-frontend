@@ -86,6 +86,7 @@ export function useBuildMapdataComposable({ openSomething }) {
           id: categories[key].cat_id,
           type: categories[key].loc_type,
           name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
+          slug: c_slug,
           ct: ct_slug,
           icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
         };

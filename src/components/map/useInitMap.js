@@ -1,11 +1,12 @@
 import { toRaw, nextTick, watch } from 'vue'
-import { useMapStore } from '@/stores/mapstore'
 import { MAP_CONSTANTS } from '@/constants/constants.ts'
+import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { useEventListener } from '@vueuse/core'
 import { useMapFilterComposable } from '@/components/map/useMapFilter'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
-import { useUserStore } from '@/stores/userstore'
+import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
 
 import * as L from 'leaflet'
@@ -19,6 +20,7 @@ export function useInitMapComposable() {
   const userStore = useUserStore()
   const { pdServerSet } = usePDServerComposable()
   const { hideMap, renderFilterState } = useMapFilterComposable()
+  const router = useRouter()
 
   /**
    * Make the marker with the given location ID briefly "ripple" to highlight it
@@ -294,7 +296,7 @@ export function useInitMapComposable() {
       if (mapStore.mapname !== location.mapname) {
         switchMap(location.mapname)
       }
-      mapStore.map.setView([location.lat, location.lon], 6)
+      mapStore.map.setView([location.lat, location.lon], 4)
 
       // let the marker blink or some other bg anmation, fire the watcher
       mapStore.setHighlightLocationId(locid)
@@ -302,6 +304,9 @@ export function useInitMapComposable() {
       // let the filter know we want to see this location type
       mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
     })
+
+    // Remove the id from the URL, staying on the same route/component
+    router.replace({ path: '/map' }) // does not reload the page
 
   }
 
