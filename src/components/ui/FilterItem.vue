@@ -27,7 +27,7 @@ defineProps({
 <template>
   <div class="flex items-center gap-1 py-1">
     <div
-      :class="showBorder(groupSlug, categorySlug) ? 'border border-primary-700' : ''"
+      :class="showBorder(groupSlug, categorySlug) ? 'border border-primary-500/75' : ''"
       class="w-[24px] h-[24px] flex items-center justify-center transition-transform hover:delay-500 hover:duration-200 duration-100 ease-in-out hover:scale-400 hover:bg-neutral-700 cursor-pointer"
     >
       <img :src="icon" class="w-[22px] h-[22px]" @click="toggleCategory(groupSlug, categorySlug)" />

@@ -11,6 +11,7 @@ import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
 import PercentageIcon from '@/components/ui/PercentageIcon.vue'
 import FilterItem from '@/components/ui/FilterItem.vue'
+import PresetItem from '@/components/ui/PresetItem.vue'
 
 const mapStore = useMapStore() // pinia store for map state management
 const asideStore = useAsideStore()
@@ -76,7 +77,6 @@ function toggleFilterAll() {
     }
   }
   renderFilterState()
-  console.log(mapStore.mapCategories)
 }
 
 /**
@@ -122,6 +122,7 @@ function submitTypeAhead() {
   if (/^\d{1,6}$/.test(lastTypeAheadInput.value)) {
     reqestMapLocation(parseInt(lastTypeAheadInput.value))
   }
+  onFocusTypeAhead()
 }
 
 // clear typeeahead input on focus
@@ -149,8 +150,9 @@ const filteredCategories = computed(() => {
 </script>
 
 <template>
-  <nav class="sticky top-0 bg-neutral-800 p-4 text-white">
+  <nav class="sticky top-0 bg-neutral-800 p-3 text-white">
     <div v-if="mapStore.filterLoaded">
+      <!--   Search bar Start -->
       <div class="mb-5">
         <vue3-simple-typeahead
           ref="typeAhead"
@@ -171,6 +173,7 @@ const filteredCategories = computed(() => {
         >
         </vue3-simple-typeahead>
       </div>
+      <!--   Search bar End -->
       <!-- History START -->
       <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
         <Icon icon="tabler:history" color="var(--color-secondary-500)" class="size-6" />
@@ -187,9 +190,19 @@ const filteredCategories = computed(() => {
         </li>
       </ul>
       <!-- History END -->
+      <!-- Preset START -->
+      <div class="flex items-center gap-1 text-neutral-300 mt-2">
+        <Icon icon="tabler:filter-star" color="var(--color-secondary-500)" class="size-6" />
+        <h2 class="text-lg font-bold text-neutral-300">Presets</h2>
+      </div>
+      <div>
+        <PresetItem itemnum="1" />
+        <PresetItem itemnum="2" />
+        <PresetItem itemnum="3" />
+      </div>
       <!-- Filter START -->
       <div
-        class="flex items-center gap-1 text-neutral-300 mt-7"
+        class="flex items-center gap-1 text-neutral-300 mt-2"
         @click="toggleFilterAll()"
         aria-label="Toggle category group list"
       >
@@ -229,7 +242,7 @@ const filteredCategories = computed(() => {
             >
               <PercentageIcon
                 :percent="mapStore.filterstate[group.slug]._state"
-                class="inline ml-2 size-5 align-[-15%]"
+                class="inline ml-2 size-5 align-[-15%] brightness-75"
                 color="var(--color-primary-600)"
               />
             </button>
