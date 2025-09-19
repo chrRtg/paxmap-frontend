@@ -99,7 +99,6 @@ export function useMapFilterComposable() {
    * @categorySlug  String  CatgegoryType
    */
   function toggleCategory(groupSlug, categorySlug) {
-    console.log("toggleCategory", groupSlug, categorySlug)
     // toggle value
     mapStore.filterstate[groupSlug][categorySlug] = !mapStore.filterstate[groupSlug][categorySlug]
     showOrHideCategory(groupSlug, categorySlug, true)

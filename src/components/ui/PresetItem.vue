@@ -1,13 +1,11 @@
 <!-- eslint-disable vue/block-lang -->
 // eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
 <script setup>
-import { ref, computed, onMounted, toRaw, nextTick, useTemplateRef } from 'vue'
-import { useUserStore } from '@/stores/userstore'
+import { ref, computed, onMounted, nextTick, useTemplateRef, toRaw } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { onClickOutside } from '@vueuse/core'
 import { Icon } from '@iconify/vue'
 
-const userStore = useUserStore()
 const mapStore = useMapStore()
 
 // Prop for the state percentage
@@ -31,15 +29,34 @@ onMounted(() => {
 const hovered = ref(false)
 const iconColor = computed(() => (hovered.value ? '#a47db8' : 'oklch(37.1% 0 0)'))
 
+// Save data to localStorage (not reactive)
+function saveToLocalStorage(num, preset) {
+  const data = localStorage.getItem('filterpreset') // pull array of all presets
+  const storedPresets = data ? JSON.parse(data) : []
+  storedPresets[num] = preset // update the preset at the correct index
+  localStorage.setItem('filterpreset', JSON.stringify(storedPresets))
+}
+
+// Get data from localStorage (not reactive)
+function loadPresetFromLocalStorage(num) {
+  const data = localStorage.getItem('filterpreset')
+  const preset = JSON.parse(data)
+
+  if (preset && preset[num]) {
+    return preset[num]
+  }
+  return null
+}
+
 /**
  * Initialize the preset by checking if it exists in the user store
  * also calles if the preset is saved or deleted to update the viusal state
  */
 function initPreset() {
-  const preset = userStore.getFilterPreset[props.itemnum]
-  if (preset && preset.presetID) {
+  const preset = loadPresetFromLocalStorage(props.itemnum)
+  if (preset && preset.data) {
     presetName.value = preset.presetName
-    loadedPreset = toRaw(preset.data)
+    loadedPreset = preset.data
     hasPreset.value = true
   } else {
     presetName.value = `Preset ${props.itemnum}`
@@ -51,13 +68,14 @@ function initPreset() {
  * Save the current filter state as a preset in the user store
  */
 function savePreset(useLoaded = false) {
-  const preset = {
-    presetID: props.itemnum,
-    presetName: presetName.value,
-    data: useLoaded ? loadedPreset : userStore.getFilterState,
-  }
-  userStore.setFilterPreset(props.itemnum, preset)
-  loadedPreset = toRaw(userStore.getFilterState) // update filter preset bound to this component
+  nextTick(() => {
+    const preset = {
+      presetID: props.itemnum,
+      presetName: presetName.value,
+      data: useLoaded ? toRaw(mapStore.filterstate) : loadedPreset,
+    }
+    saveToLocalStorage(props.itemnum, preset)
+  })
   nextTick(() => {
     initPreset()
   })
@@ -67,7 +85,7 @@ function savePreset(useLoaded = false) {
  * Delete the preset from the user store
  */
 function deletePreset() {
-  userStore.setFilterPreset(props.itemnum, {})
+  saveToLocalStorage(props.itemnum, {})
   nextTick(() => {
     initPreset()
   })
@@ -77,8 +95,9 @@ function deletePreset() {
  * Activate the preset by applying its filter state to the map store
  */
 function activatePreset() {
-  if (loadedPreset) {
-    mapStore.setFilterState(loadedPreset)
+  const preset = loadPresetFromLocalStorage(props.itemnum)
+  if (preset && preset.data) {
+    mapStore.setFilterState(preset.data)
     mapStore.mapDataChanged++ // trigger filter update
   }
 }
@@ -107,7 +126,6 @@ function activateEditMode() {
  */
 function cancelEditMode() {
   editMode.value = false
-  console.log('cancel edit mode')
 }
 
 function saveEditMode() {

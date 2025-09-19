@@ -4,7 +4,6 @@ import { useStorage } from '@vueuse/core'
 export const useUserStore = defineStore('userStore', {
   state: () => ({
     filterstate: useStorage('filterstate', []),
-    filterpreset: useStorage('filterpreset', {}),
     history: useStorage('history', []),
     server: useStorage('server', {
       id: 0,
@@ -24,9 +23,6 @@ export const useUserStore = defineStore('userStore', {
   actions: {
     setFilterState(filterstate) {
       this.filterstate = filterstate
-    },
-    setFilterPreset(num, filterpreset) {
-      this.filterpreset[num] = filterpreset
     },
     setHistory(history) {
       this.history = history
@@ -64,7 +60,6 @@ export const useUserStore = defineStore('userStore', {
   },
   getters: {
     getFilterState: (state) => state.filterstate,
-    getFilterPreset: (state) => state.filterpreset,
     getHistory: (state) => state.history,
     getServer: (state) => state.server,
     getLanguage: (state) => state.language,
