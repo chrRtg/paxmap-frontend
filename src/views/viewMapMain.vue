@@ -9,9 +9,10 @@ import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
+import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
-const { buildMapData } = useBuildMapdataComposable({ openSomething })
+const { buildMapData } = useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD })
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
@@ -78,19 +79,32 @@ function onResizeObserver() {
   mapStore.resizeMap()
 }
 
-const marker_elem = ref(null)
-const map_elem = ref(null)
-const marker_open = ref(null)
+const marker_elem = ref(null) // the currently selected marker element
+const map_elem = ref(null) // the map container element
+const infoMarker_open = ref(0) // marker info tooltip open state
+const editMarker_open = ref(0) // marker edit tooltip open state
 
-function openSomething(event) {
-  console.log('openSomething', event)
+/**
+ * Handle marker info display.
+ * invoked from useBuildMapdataComposable when a marker is clicked
+ * @param event the marker click event
+ */
+function openMarkerInfo(event) {
   marker_elem.value = event.target
-  marker_open.value++
+  infoMarker_open.value++
+  editMarker_open.value--
+}
+
+function openMarkerCRUD(event) {
+  marker_elem.value = event.target
+  editMarker_open.value++
+  infoMarker_open.value--
 }
 </script>
 
 <template>
-  <MapInfoTooltip :marker="marker_elem" :mapelem="map_elem" :open="marker_open" />
+  <MapInfoTooltip :marker="marker_elem" :mapelem="map_elem" :open="infoMarker_open" />
+  <MapEditTooltip :marker="marker_elem" :mapelem="map_elem" :open="editMarker_open" />
   <div
     id="paxmap"
     ref="map_elem"

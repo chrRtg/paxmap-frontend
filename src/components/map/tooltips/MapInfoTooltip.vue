@@ -75,13 +75,18 @@ function updateTooltip() {
 
 /*
  * Watch for changes in the open prop to show/hide the tooltip
- * each time a marker is clicked, the open prop increments by 1, easiest trigger using reactivity
+ * each time a marker is clicked, the open prop increments by 1,
+ * to close the tooltip, the open prop must be decremented in the parent component
  */
 watch(
   () => props.open,
-  () => {
-    mountEvents() // is run only once after component has been mounted
-    showTooltip()
+  (newVal, oldVal) => {
+    if (newVal > oldVal) {
+      mountEvents() // is run only once after component has been mounted
+      showTooltip()
+    } else {
+      hideTooltip()
+    }
   },
 )
 
@@ -143,7 +148,7 @@ function copyToClipboard(text) {
   >
     <div>
       <div
-        class="absolute top-1 right-1 cursor-pointer text-neutral-400 hover:text-white"
+        class="absolute top-0 right-0 text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-0.5 m-1 ml-auto inline-flex items-center"
         @click="hideTooltip"
       >
         <Icon icon="mdi:close" width="18" height="18" />

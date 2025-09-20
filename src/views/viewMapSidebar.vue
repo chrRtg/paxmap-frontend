@@ -169,7 +169,7 @@ const filteredCategories = computed(() => {
               return item.name
             }
           "
-          class="w-full px-2 py-1 text-white bg-neutral-700 focus:outline-none focus:ring-1 focus:ring-secondary-500"
+          class="w-full px-2 py-1 text-white bg-secondary-900/60 focus:outline-none focus:ring-1 focus:ring-secondary-500"
         >
         </vue3-simple-typeahead>
       </div>
@@ -186,6 +186,7 @@ const filteredCategories = computed(() => {
             :categorySlug="item"
             :name="mapStore.mapCategoriesLookup[item].name"
             :icon="mapStore.mapCategoriesLookup[item].icon"
+            :ltype="mapStore.mapCategoriesLookup[item].type"
           />
         </li>
       </ul>
@@ -263,6 +264,7 @@ const filteredCategories = computed(() => {
                   :categorySlug="cat.slug"
                   :name="cat.name"
                   :icon="cat.icon"
+                  :ltype="cat.type"
                 />
               </li>
             </ul>

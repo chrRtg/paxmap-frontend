@@ -1,16 +1,18 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
-import { usePDServerComposable } from '@/components/map/usePDServer.js'
+import { usePDServerComposable } from '@/components/map/usePDServer'
 import { useStringUtils } from '@/composables/useStringUtils'
+import { useMapCRUDComposable } from '@/components/map/useMapCRUD'
 import * as L from 'leaflet'
 import { watch } from 'vue'
 
 
-export function useBuildMapdataComposable({ openSomething }) {
+export function useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD }) {
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const { pdServerCheck } = usePDServerComposable()
   const { reduceString } = useStringUtils()
+  const { editLocation } = useMapCRUDComposable()
 
   let locationFromApiCache = null;
 
@@ -238,7 +240,7 @@ export function useBuildMapdataComposable({ openSomething }) {
     });
 
     marker.on('click', (e) => {
-      openSomething(e);
+      onMarkerClick(e);
     });
 
     return marker;
@@ -270,6 +272,29 @@ export function useBuildMapdataComposable({ openSomething }) {
     return marker;
   }
 
+  /**
+ * Click and DoubleClick Event Listener for Marker Events.
+ *
+ * Depending on if a click or doubleClick is detected the respective event handlers are called.
+ * @param {*} e Marker-Event
+ */
+  let eventMarkerClickCount = 0;
+  let eventMarkerClickTimer;
+
+  function onMarkerClick(e) {
+    eventMarkerClickCount++;
+
+    if (eventMarkerClickCount === 1) {
+      eventMarkerClickTimer = setTimeout(function () {
+        eventMarkerClickCount = 0;
+        openMarkerInfo(e);
+      }, 300);
+    } else if (eventMarkerClickCount === 2) {
+      clearTimeout(eventMarkerClickTimer);
+      eventMarkerClickCount = 0;
+      openMarkerCRUD(e)
+    }
+  }
 
   return {
     buildMapData
