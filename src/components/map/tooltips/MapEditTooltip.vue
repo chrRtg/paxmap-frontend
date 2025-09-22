@@ -6,7 +6,7 @@ import { createPopper } from '@popperjs/core'
 import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
 import { Icon } from '@iconify/vue'
-import { toast } from 'vue3-toastify'
+import { map } from 'leaflet'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -19,9 +19,9 @@ const mapStore = useMapStore()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
-const BASE_URL = import.meta.env.VITE_BASE_URL
 let currentLocation = [] // current location data for the tooltip
 let popper = null
+let markerIcon = null
 let eventsMounted = false
 
 /**
@@ -34,6 +34,7 @@ function showTooltip() {
     // wait until DOM has updated
     const markerEl = props.marker?.getElement() || null
     if (markerEl && tooltipEl.value) {
+      markerIcon = markerEl
       popper = createPopper(markerEl, tooltipEl.value, {
         placement: 'left-start',
         modifiers: [
@@ -53,6 +54,7 @@ function showTooltip() {
           },
         ],
       })
+      enableMarkerEditable()
     }
   })
 }
@@ -62,6 +64,7 @@ function showTooltip() {
  */
 function hideTooltip() {
   tooltipVisible.value = false
+  disableMarkerEditable(true)
   popper?.destroy()
   popper = null
 }
@@ -71,6 +74,42 @@ function hideTooltip() {
  */
 function updateTooltip() {
   popper?.update()
+}
+
+function enableMarkerEditable() {
+  if (markerIcon) {
+    markerIcon.src = './img/crosshair.png'
+    markerIcon.style.cursor = 'move'
+    markerIcon.classList.add('marker_ripple')
+
+    props.marker.dragging.enable()
+    props.marker.addEventListener('dragstart', onDragStart)
+    props.marker.addEventListener('dragend', onDragEnd)
+  }
+}
+
+function disableMarkerEditable(restorePosition = false) {
+  if (markerIcon) {
+    markerIcon.src = mapStore.mapCategoriesLookup[currentLocation.cat_slug].icon
+    markerIcon.style.cursor = ''
+    markerIcon.classList.remove('marker_ripple')
+    props.marker.dragging.disable()
+
+    if (restorePosition) {
+      props.marker.setLatLng([currentLocation.lat, currentLocation.lon])
+    }
+
+    props.marker.removeEventListener('dragstart', onDragStart)
+    props.marker.removeEventListener('dragend', onDragEnd)
+  }
+}
+
+function onDragStart(event) {
+  tooltipEl.value.style.display = 'none'
+}
+function onDragEnd(event) {
+  tooltipEl.value.style.display = 'block'
+  updateTooltip()
 }
 
 /*
@@ -141,7 +180,7 @@ function getLocation(locid) {
       />
       <div class="flex items-center">
         <button
-          class="flex items-center text-sm text-center text-neutral-200 bg-neutral-600 hover:bg-neutral-700 hover:text-white focus:outline-none rounded-lg px-2 m-1"
+          class="flex items-center text-sm text-center text-neutral-200 bg-red-900 hover:bg-neutral-700 hover:text-white focus:outline-none rounded-lg px-2 m-1"
         >
           <Icon
             icon="material-symbols:delete-forever-outline"

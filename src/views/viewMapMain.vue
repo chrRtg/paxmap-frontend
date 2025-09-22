@@ -10,9 +10,11 @@ import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
+import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD })
+const { hasPermission, isOwnerOfLocation } = useUserPermissionsComposable()
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
@@ -96,9 +98,17 @@ function openMarkerInfo(event) {
 }
 
 function openMarkerCRUD(event) {
-  marker_elem.value = event.target
-  editMarker_open.value++
-  infoMarker_open.value--
+  // guard: only open the edit tooltip if the user is the owner of the location
+  // or has the permission to update or delete any location
+  if (
+    isOwnerOfLocation(event.target.options.myCustomId) ||
+    hasPermission('update_pdlocation') ||
+    hasPermission('delete_any_pdlocation')
+  ) {
+    marker_elem.value = event.target
+    editMarker_open.value++
+    infoMarker_open.value--
+  }
 }
 </script>
 
@@ -158,17 +168,18 @@ function openMarkerCRUD(event) {
 .marker_icon {
   border-radius: 3rem 3rem;
   background-color: rgba(200, 200, 255, 0.2);
-  border-color: #0000ff75;
+  border: 1px solid #0000ff75;
 }
 
 .marker_ownericon {
   border-radius: 3rem 3rem;
-  background-color: rgba(221, 62, 30, 0.2);
   border: 1px solid rgba(221, 62, 30, 0.637);
+  /* Outer border effect */
+  box-shadow: 0 0 0 2px rgba(64, 255, 0, 0.4);
 }
 
 .marker_desc_border {
-  border: 1px solid rgb(221, 117, 30) !important;
+  border: 2px solid rgba(221, 117, 30, 1) !important;
 }
 
 #map .text-label {
