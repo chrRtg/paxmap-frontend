@@ -33,8 +33,38 @@ export function useUserPermissionsComposable() {
     return false
   }
 
+  /**
+   *  Check if location is a marker location
+   * @param locationId ID of the location to check
+   * @returns
+   */
+  function isMarkerLocation(locationId: number): boolean {
+    type Location = { loc_type?: string }
+    const location = mapStore.mapDataFlat[locationId] as Location | undefined
+    if (location && location.loc_type === 'location') {
+      return true
+    }
+    return false
+  }
+
+  /**
+   *  Check if location is a text location (e.g. Region Name)
+   * @param locationId ID of the location to check
+   * @returns
+   */
+  function isTextLocation(locationId: number): boolean {
+    type Location = { loc_type?: string }
+    const location = mapStore.mapDataFlat[locationId] as Location | undefined
+    if (location && location.loc_type === 'text') {
+      return true
+    }
+    return false
+  }
+
   return {
     hasPermission,
     isOwnerOfLocation,
+    isMarkerLocation,
+    isTextLocation,
   }
 }

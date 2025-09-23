@@ -23,16 +23,23 @@ const BASE_URL = import.meta.env.VITE_BASE_URL
 let currentLocation = [] // current location data for the tooltip
 let popper = null
 let eventsMounted = false
+let propsCopy = null // copy of props to have access to props, even if next marker is double-clicked
 
 /**
  * Show the mapInfo tooltip and create Popper instance
  */
 function showTooltip() {
+  if (popper) {
+    hideTooltip()
+  }
+  propsCopy = { ...props }
+
   tooltipVisible.value = true
   currentLocation = getLocation(props.marker?.options.myCustomId)
   nextTick(() => {
     // wait until DOM has updated
     const markerEl = props.marker?.getElement() || null
+
     if (markerEl && tooltipEl.value) {
       popper = createPopper(markerEl, tooltipEl.value, {
         placement: 'left-start',
@@ -53,6 +60,7 @@ function showTooltip() {
           },
         ],
       })
+      props.marker._tooltip._container.classList.add('hidden')
     }
   })
 }
@@ -61,7 +69,9 @@ function showTooltip() {
  * Hide the tooltip and destroy Popper instance
  */
 function hideTooltip() {
+  if (!popper) return
   tooltipVisible.value = false
+  propsCopy.marker._tooltip._container.classList.remove('hidden')
   popper?.destroy()
   popper = null
 }

@@ -14,7 +14,8 @@ import { useUserPermissionsComposable } from '@/components/user/useUserPermissio
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD })
-const { hasPermission, isOwnerOfLocation } = useUserPermissionsComposable()
+const { hasPermission, isOwnerOfLocation, isMarkerLocation, isTextLocation } =
+  useUserPermissionsComposable()
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
@@ -92,17 +93,20 @@ const editMarker_open = ref(0) // marker edit tooltip open state
  * @param event the marker click event
  */
 function openMarkerInfo(event) {
-  marker_elem.value = event.target
-  infoMarker_open.value++
-  editMarker_open.value--
+  if (isMarkerLocation(event.target.options.myCustomId)) {
+    marker_elem.value = event.target
+    infoMarker_open.value++
+    editMarker_open.value--
+  }
 }
 
 function openMarkerCRUD(event) {
-  // guard: only open the edit tooltip if the user is the owner of the location
-  // or has the permission to update or delete any location
+  // guard: only open the edit tooltip for a location the user is the owner of
+  // OR
+  // the permission to  delete any location (which includes editing of any kind of location)
   if (
-    isOwnerOfLocation(event.target.options.myCustomId) ||
-    hasPermission('update_pdlocation') ||
+    (isMarkerLocation(event.target.options.myCustomId) &&
+      (isOwnerOfLocation(event.target.options.myCustomId) || hasPermission('update_pdlocation'))) ||
     hasPermission('delete_any_pdlocation')
   ) {
     marker_elem.value = event.target

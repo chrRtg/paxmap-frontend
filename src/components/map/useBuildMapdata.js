@@ -269,6 +269,11 @@ export function useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD }) {
       c_slug: cSlug,
     });
 
+
+    marker.on('click', (e) => {
+      onMarkerClick(e);
+    });
+
     return marker;
   }
 

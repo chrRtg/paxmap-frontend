@@ -6,7 +6,7 @@ import { createPopper } from '@popperjs/core'
 import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
 import { Icon } from '@iconify/vue'
-import { map } from 'leaflet'
+import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -16,20 +16,31 @@ const props = defineProps({
 })
 
 const mapStore = useMapStore()
+const { isMarkerLocation } = useUserPermissionsComposable()
 
-const tooltipVisible = ref(false)
-const tooltipEl = ref(null)
+const tooltipVisible = ref(false) // tooltip visibility state
+const tooltipEl = ref(null) // tooltip element ref
 let currentLocation = [] // current location data for the tooltip
-let popper = null
-let markerIcon = null
-let eventsMounted = false
+let popper = null // Popper instance
+let markerIcon = null // marker icon element
+let propsCopy = null // copy of props to have access to props, even if next marker is double-clicked
+let markerIsLocation = false // true if the marker represents a location (and has a icon)
+let eventsMounted = false // map events are mounted only once
 
 /**
  * Show the mapInfo tooltip and create Popper instance
  */
 function showTooltip() {
+  if (popper) {
+    hideTooltip()
+    return
+  }
+  propsCopy = { ...props }
+
   tooltipVisible.value = true
   currentLocation = getLocation(props.marker?.options.myCustomId)
+  markerIsLocation = isMarkerLocation(props.marker?.options.myCustomId)
+  console.log('isMarkerLocation', currentLocation, markerIsLocation)
   nextTick(() => {
     // wait until DOM has updated
     const markerEl = props.marker?.getElement() || null
@@ -63,6 +74,7 @@ function showTooltip() {
  * Hide the tooltip and destroy Popper instance
  */
 function hideTooltip() {
+  if (!popper) return
   tooltipVisible.value = false
   disableMarkerEditable(true)
   popper?.destroy()
@@ -78,8 +90,11 @@ function updateTooltip() {
 
 function enableMarkerEditable() {
   if (markerIcon) {
-    markerIcon.src = './img/crosshair.png'
-    markerIcon.style.cursor = 'move'
+    if (markerIsLocation) {
+      markerIcon.src = './img/crosshair.png'
+      markerIcon.style.cursor = 'move'
+      props.marker._tooltip._container.classList.add('hidden')
+    }
     markerIcon.classList.add('marker_ripple')
 
     props.marker.dragging.enable()
@@ -88,25 +103,43 @@ function enableMarkerEditable() {
   }
 }
 
+/**
+ * Disable marker editing
+ * We use a shallow copy of props to have access to the marker instance even if
+ * the user clicks on another marker while editing the current one
+ * @param restorePosition boolean if true, restore marker to original position
+ */
 function disableMarkerEditable(restorePosition = false) {
   if (markerIcon) {
-    markerIcon.src = mapStore.mapCategoriesLookup[currentLocation.cat_slug].icon
-    markerIcon.style.cursor = ''
+    if (markerIsLocation) {
+      markerIcon.src = mapStore.mapCategoriesLookup[currentLocation.cat_slug]?.icon
+      markerIcon.style.cursor = ''
+      props.marker._tooltip._container.classList.remove('hidden')
+    }
     markerIcon.classList.remove('marker_ripple')
-    props.marker.dragging.disable()
+    propsCopy.marker.dragging.disable()
 
     if (restorePosition) {
-      props.marker.setLatLng([currentLocation.lat, currentLocation.lon])
+      propsCopy.marker.setLatLng([currentLocation.lat, currentLocation.lon])
     }
 
-    props.marker.removeEventListener('dragstart', onDragStart)
-    props.marker.removeEventListener('dragend', onDragEnd)
+    propsCopy.marker.removeEventListener('dragstart', onDragStart)
+    propsCopy.marker.removeEventListener('dragend', onDragEnd)
   }
 }
 
+/**
+ * Marker onDragStart event handlers
+ * @param event Drag event
+ */
 function onDragStart(event) {
   tooltipEl.value.style.display = 'none'
 }
+/**
+ * Marker onDragEnd event handlers
+ *
+ * @param event Drag event
+ */
 function onDragEnd(event) {
   tooltipEl.value.style.display = 'block'
   updateTooltip()
