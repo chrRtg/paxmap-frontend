@@ -25,6 +25,7 @@
     "@unhead/vue": "^2.0.14",
     "@vueuse/components": "^13.7.0",
     "@vueuse/core": "^13.7.0",
+    "@vueuse/integrations": "^13.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",

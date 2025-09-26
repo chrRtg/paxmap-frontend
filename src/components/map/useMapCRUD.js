@@ -1,6 +1,6 @@
-import { watch } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
+import { toast } from 'vue3-toastify'
 
 
 export function useMapCRUDComposable() {
@@ -11,17 +11,68 @@ export function useMapCRUDComposable() {
     console.log('createLocation', groupSlug, categorySlug)
   }
 
-  function editLocation(evt) {
-    console.log('editLocation', evt.target.options)
+  /**
+     * Update location data
+     *
+     * @param {*} location Location data object
+     * @param {*} latlng {lat: number, lng: number}
+     * @param {*} description string
+     * @returns {void} This function does not return a value directly; it performs a fetch request and handles the response asynchronously.
+     * @throws Will show a toast error if the HTTP request fails or if there is a network error.
+     */
+  async function updateLocation(location, latlng, description) {
+    const raw = JSON.stringify({
+      "lon": latlng.lng.toFixed(3),
+      "lat": latlng.lat.toFixed(3),
+      "description": description
+    });
+
+    const requestOptions = {
+      method: "PUT",
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${userStore.atok}`,
+        'Accept': 'application/json',
+      },
+      body: raw,
+      redirect: "follow"
+    };
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
+      if (!response.ok) {
+        toast.error(`HTTP error! Status: ${response.status}`, { "autoClose": 10000 })
+      }
+      const result = await response.text();
+      updateLocationCallback(result);
+    } catch (error) {
+      toast.error(`Error while saving your updated marker &raquo;${error.message}&laquo;`, { "autoClose": 10000 });
+    }
   }
 
-  function deleteLocation() {
-    console.log('deleteLocation')
+  /**
+     Callback function to handle the result of the updateLocation fetch request.
+   * @param {*} result The response text from the fetch request, expected to be a JSON string containing the updated location data.
+   */
+  function updateLocationCallback(result) {
+    // Optionally parse result if it's JSON
+    const data = JSON.parse(result);
+    if (data.id) {
+      toast.success('Location updated successfully!')
+      // update the map store data
+      mapStore.mapDataFlat[data.id].description = data.description
+      mapStore.mapDataFlat[data.id].lat = data.lat
+      mapStore.mapDataFlat[data.id].lon = data.lon
+    }
+  }
+
+  function deleteLocation(location) {
+    console.log('deleteLocation', location)
   }
 
   return {
     createLocation,
-    editLocation,
+    updateLocation,
     deleteLocation,
   }
 }

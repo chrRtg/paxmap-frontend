@@ -7,6 +7,7 @@ import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
 import { Icon } from '@iconify/vue'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
+import { useMapCRUDComposable } from '@/components/map/useMapCRUD'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -17,9 +18,11 @@ const props = defineProps({
 
 const mapStore = useMapStore()
 const { isMarkerLocation } = useUserPermissionsComposable()
+const { updateLocation, deleteLocation } = useMapCRUDComposable()
 
 const tooltipVisible = ref(false) // tooltip visibility state
 const tooltipEl = ref(null) // tooltip element ref
+
 let currentLocation = [] // current location data for the tooltip
 let popper = null // Popper instance
 let markerIcon = null // marker icon element
@@ -40,7 +43,6 @@ function showTooltip() {
   tooltipVisible.value = true
   currentLocation = getLocation(props.marker?.options.myCustomId)
   markerIsLocation = isMarkerLocation(props.marker?.options.myCustomId)
-  console.log('isMarkerLocation', currentLocation, markerIsLocation)
   nextTick(() => {
     // wait until DOM has updated
     const markerEl = props.marker?.getElement() || null
@@ -73,10 +75,10 @@ function showTooltip() {
 /**
  * Hide the tooltip and destroy Popper instance
  */
-function hideTooltip() {
+function hideTooltip(restorePosition = true) {
   if (!popper) return
   tooltipVisible.value = false
-  disableMarkerEditable(true)
+  disableMarkerEditable(restorePosition)
   popper?.destroy()
   popper = null
 }
@@ -143,6 +145,16 @@ function onDragStart(event) {
 function onDragEnd(event) {
   tooltipEl.value.style.display = 'block'
   updateTooltip()
+}
+
+function saveLocation() {
+  hideTooltip(false)
+  updateLocation(currentLocation, props.marker.getLatLng(), currentLocation.description)
+}
+
+function removeLocation() {
+  hideTooltip(false)
+  deleteLocation(currentLocation)
 }
 
 /*
@@ -213,6 +225,7 @@ function getLocation(locid) {
       />
       <div class="flex items-center">
         <button
+          @click.prevent="removeLocation"
           class="flex items-center text-sm text-center text-neutral-200 bg-red-900 hover:bg-neutral-700 hover:text-white focus:outline-none rounded-lg px-2 m-1"
         >
           <Icon
@@ -223,6 +236,7 @@ function getLocation(locid) {
           />Delete
         </button>
         <button
+          @click.prevent="saveLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"
         >
           <Icon icon="material-symbols:save-outline" class="size-6" title="save location" />
@@ -230,7 +244,7 @@ function getLocation(locid) {
         </button>
       </div>
       <div class="text-xs text-neutral-300 mt-2 p-1 px-2 bg-neutral-700">
-        Drag marker to his position, if you like add some notes, then click 'save'
+        Drag marker to his position or add some notes, then click 'save'
       </div>
     </div>
   </div>

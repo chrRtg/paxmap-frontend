@@ -2,7 +2,6 @@ import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { usePDServerComposable } from '@/components/map/usePDServer'
 import { useStringUtils } from '@/composables/useStringUtils'
-import { useMapCRUDComposable } from '@/components/map/useMapCRUD'
 import * as L from 'leaflet'
 import { watch } from 'vue'
 
@@ -12,7 +11,7 @@ export function useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD }) {
   const userStore = useUserStore()
   const { pdServerCheck } = usePDServerComposable()
   const { reduceString } = useStringUtils()
-  const { editLocation } = useMapCRUDComposable()
+
 
   let locationFromApiCache = null;
 
