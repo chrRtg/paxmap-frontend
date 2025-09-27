@@ -25,6 +25,7 @@ export const useMapStore = defineStore('map', {
     highlightLocationId: ref(null), // location id to highlight
     filterstate: ref({}), // state of the map filters
     filterForceShow: ref({ group: null, category: null, cnt: 1 }), //  force to show a category or the whole group
+    locationCreateTrigger: ref({ trigger: false, group: null, category: null }), // whether to show the create location form
   }),
   actions: {
     setMap(mapInstance) {
@@ -63,6 +64,9 @@ export const useMapStore = defineStore('map', {
       this.currentLoc = [0, 0]
       this.currentZoom = 2
       this.mapname = ''
+    },
+    fireLocationCreateTrigger(group = null, category = null) {
+      this.locationCreateTrigger = { trigger: !this.locationCreateTrigger.trigger, group: group, category: category }
     },
   },
   getters: {

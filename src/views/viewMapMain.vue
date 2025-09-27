@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/block-lang -->
 <script setup>
-import { onMounted, computed, toRaw, ref } from 'vue'
+import { onMounted, computed, toRaw, ref, watch } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
@@ -10,6 +10,7 @@ import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
+import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
@@ -85,6 +86,11 @@ const marker_elem = ref(null) // the currently selected marker element
 const map_elem = ref(null) // the map container element
 const infoMarker_open = ref(0) // marker info tooltip open state
 const editMarker_open = ref(0) // marker edit tooltip open state
+const createMarker_open = ref(0) // marker create tooltip open state
+
+/**************************************************************
+ * Edit Location Marker Handling
+ */
 
 /**
  * Handle marker info display.
@@ -96,13 +102,20 @@ function openMarkerInfo(event) {
     marker_elem.value = event.target
     infoMarker_open.value++
     editMarker_open.value--
+    createMarker_open.value--
   }
 }
 
+/**
+ * Open the marker edit tooltip
+ *  has guard: only open the edit tooltip for a location the user is the owner of
+ *   OR
+ *  the permission to  delete any location (which includes editing of any kind of location)
+ * used by useBuildMapdataComposable when a marker is clicked
+ *
+ * @param event the marker click event
+ */
 function openMarkerCRUD(event) {
-  // guard: only open the edit tooltip for a location the user is the owner of
-  // OR
-  // the permission to  delete any location (which includes editing of any kind of location)
   if (
     (isMarkerLocation(event.target.options.myCustomId) &&
       (isOwnerOfLocation(event.target.options.myCustomId) || hasPermission('update_pdlocation'))) ||
@@ -111,13 +124,41 @@ function openMarkerCRUD(event) {
     marker_elem.value = event.target
     editMarker_open.value++
     infoMarker_open.value--
+    createMarker_open.value--
   }
 }
+
+/**************************************************************
+ * Create Location Marker Handling
+ */
+const create_group = ref(null)
+const create_category = ref(null)
+
+// watch if a create location event was triggered
+watch(
+  () => mapStore.locationCreateTrigger,
+  (val) => {
+    console.log('locationCreateTrigger changed:', val)
+    if (hasPermission('create_pdlocation') || hasPermission('delete_any_pdlocation')) {
+      create_group.value = val.group
+      create_category.value = val.category
+      createMarker_open.value++
+      infoMarker_open.value--
+      editMarker_open.value--
+    }
+  },
+)
 </script>
 
 <template>
   <MapInfoTooltip :marker="marker_elem" :mapelem="map_elem" :open="infoMarker_open" />
   <MapEditTooltip :marker="marker_elem" :mapelem="map_elem" :open="editMarker_open" />
+  <MapCreateTooltip
+    :group="create_group"
+    :category="create_category"
+    :mapelem="map_elem"
+    :open="createMarker_open"
+  />
   <div
     id="paxmap"
     ref="map_elem"

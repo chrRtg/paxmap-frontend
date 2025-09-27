@@ -12,7 +12,6 @@ const { toggleCategory } = useMapFilterComposable()
 
 const mapStore = useMapStore() // pinia store for map state management
 const { hasPermission } = useUserPermissionsComposable()
-const { createLocation } = useMapCRUDComposable()
 
 // take care of the icon colors on hover
 const hovered = ref(false)
@@ -62,7 +61,7 @@ defineProps({
       icon="uil:plus"
       :color="iconColor"
       class="size-6 ml-auto"
-      @click="createLocation(groupSlug, categorySlug)"
+      @click="mapStore.fireLocationCreateTrigger(groupSlug, categorySlug)"
     />
   </div>
 </template>
