@@ -1,4 +1,4 @@
-import { watch, computed } from 'vue'
+import { watch, computed, onMounted } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { toast } from 'vue3-toastify'
 
@@ -16,9 +16,18 @@ export function useUserRegisterComposable() {
     handleLoginStage()
   })
 
+  onMounted(() => {
+    // Your code here, runs when component is "loaded" (mounted)
+    if (!userStore.getAtok || userStore.getAtok.length === 0) {
+      console.log('no atok on mounted, clearing user')
+      clearUser()
+    }
+  })
+
   function handleLoginStage() {
-    if (userStore.getAtok) {
-      // fetch user profile if token exists
+    if (userStore.getAtok && userStore.getAtok.length > 0) {
+      // fetch user p
+      // rofile if token exists
       fetchUserProfile()
     } else {
       clearUser()

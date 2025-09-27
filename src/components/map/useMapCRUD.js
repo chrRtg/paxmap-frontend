@@ -7,6 +7,8 @@ export function useMapCRUDComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
 
+  let lastMarker = null
+
   function createLocation(groupSlug, categorySlug) {
     console.log('createLocation', groupSlug, categorySlug)
   }
@@ -41,7 +43,7 @@ export function useMapCRUDComposable() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
       if (!response.ok) {
-        toast.error(`HTTP error! Status: ${response.status}`, { "autoClose": 10000 })
+        toast.error(`HTTP error on update location! Status: ${response.status}`, { "autoClose": 10000 })
       }
       const result = await response.text();
       updateLocationCallback(result);
@@ -66,8 +68,48 @@ export function useMapCRUDComposable() {
     }
   }
 
-  function deleteLocation(location) {
-    console.log('deleteLocation', location)
+  /**
+   * Delete a location
+   * @param {*} location  Location data object
+   * @param {*} marker  Leaflet marker object
+   */
+  async function deleteLocation(location, marker) {
+    lastMarker = marker
+
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${userStore.atok}`,
+        'Accept': 'application/json',
+      },
+      redirect: "follow"
+    };
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
+      if (!response.ok) {
+        toast.error(`HTTP error on delete location! Status: ${response.status}`, { "autoClose": 10000 })
+      }
+      const result = await response.text();
+      deleteLocationCallback(result);
+    } catch (error) {
+      toast.error(`Error while deleting a location &raquo;${error.message}&laquo;`, { "autoClose": 10000 });
+    }
+
+  }
+
+  /**
+   * Callback function to handle the result of the deleteLocation fetch request.
+   * @param {*} result The response text from the fetch request, expected to be a JSON string containing the id of the deleted location.
+   */
+  function deleteLocationCallback(result) {
+    const data = JSON.parse(result);
+    if (data.id) {
+      toast.success('Location deleted successfully!')
+      mapStore.map.removeLayer(lastMarker);
+      delete mapStore.mapDataFlat[data.id]
+    }
   }
 
   return {

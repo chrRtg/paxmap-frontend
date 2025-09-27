@@ -14,8 +14,7 @@ import { useUserPermissionsComposable } from '@/components/user/useUserPermissio
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD })
-const { hasPermission, isOwnerOfLocation, isMarkerLocation, isTextLocation } =
-  useUserPermissionsComposable()
+const { hasPermission, isOwnerOfLocation, isMarkerLocation } = useUserPermissionsComposable()
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'

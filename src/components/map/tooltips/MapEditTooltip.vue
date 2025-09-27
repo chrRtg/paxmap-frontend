@@ -154,7 +154,7 @@ function saveLocation() {
 
 function removeLocation() {
   hideTooltip(false)
-  deleteLocation(currentLocation)
+  deleteLocation(currentLocation, props.marker)
 }
 
 /*
@@ -224,9 +224,10 @@ function getLocation(locid) {
         rows="3"
       />
       <div class="flex items-center">
-        <button
+        <a
+          href="#"
           @click.prevent="removeLocation"
-          class="flex items-center text-sm text-center text-neutral-200 bg-red-900 hover:bg-neutral-700 hover:text-white focus:outline-none rounded-lg px-2 m-1"
+          class="flex items-center text-sm text-center text-neutral-400 underline hover:text-neutral-200"
         >
           <Icon
             icon="material-symbols:delete-forever-outline"
@@ -234,7 +235,7 @@ function getLocation(locid) {
             title="delete location"
             color="var(--color-red-400)"
           />Delete
-        </button>
+        </a>
         <button
           @click.prevent="saveLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"
