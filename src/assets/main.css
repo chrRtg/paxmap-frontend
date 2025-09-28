@@ -2,6 +2,10 @@
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 @import 'tw-animate-css';
+@plugin "@iconify/tailwind4" {
+  prefix: 'iconify';
+  scale: 1.2;
+}
 
 @custom-variant dark (&:is(.dark *));
 

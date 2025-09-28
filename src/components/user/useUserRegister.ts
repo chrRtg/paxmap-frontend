@@ -35,7 +35,7 @@ export function useUserRegisterComposable() {
   }
 
   async function login(formData: FormData) {
-    logout() // clear previous state
+    clearUser() // clear previous state
     try {
       const response = await fetch(import.meta.env.VITE_API_URL + 'login', {
         method: 'POST',
@@ -129,6 +129,7 @@ export function useUserRegisterComposable() {
 
   function logout() {
     clearUser()
+    window.location.reload() // simple reload to reset all states and map
   }
   return {
     login,

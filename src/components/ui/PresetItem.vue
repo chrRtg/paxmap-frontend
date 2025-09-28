@@ -5,6 +5,7 @@ import { ref, computed, onMounted, nextTick, useTemplateRef, toRaw } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { onClickOutside } from '@vueuse/core'
 import { Icon } from '@iconify/vue'
+import 'iconify-icon'
 
 const mapStore = useMapStore()
 
@@ -24,10 +25,6 @@ const editMode = ref(false) // true if the preset name is being edited
 onMounted(() => {
   initPreset()
 })
-
-// take care of the icon colors on hover
-const hovered = ref(false)
-const iconColor = computed(() => (hovered.value ? '#a47db8' : 'oklch(37.1% 0 0)'))
 
 // Save data to localStorage (not reactive)
 function saveToLocalStorage(num, preset) {
@@ -138,18 +135,14 @@ function saveEditMode() {
 </script>
 
 <template>
-  <div
-    v-if="!editMode"
-    @mouseenter="hovered = true"
-    @mouseleave="hovered = false"
-    class="flex items-center gap-1 py-1"
-  >
-    <Icon
+  <div v-if="!editMode" class="flex items-center group gap-1 py-1">
+    <iconify-icon
       @click.prevent="activateEditMode"
       icon="ri:edit-line"
-      :color="iconColor"
       :class="{ invisible: !hasPreset }"
-      class="size-6 ml-5"
+      width="20"
+      height="20"
+      class="ml-5 group-hover:text-primary-500"
       title="edit preset"
     />
     <div class="text-sm">
@@ -164,20 +157,23 @@ function saveEditMode() {
       <span v-else class="text-neutral-300" title="no preset stored yet">{{ presetName }}</span>
     </div>
 
-    <Icon
+    <iconify-icon
       @click.prevent="deletePreset"
       icon="material-symbols:delete-forever-outline"
       :class="{ invisible: !hasPreset }"
-      :color="iconColor"
-      class="size-6 ml-auto mr-1"
+      width="20"
+      height="20"
+      class="ml-auto mr-1 group-hover:text-primary-500"
       title="delete preset"
     />
-    <Icon
+    <iconify-icon
       @click.prevent="savePreset"
       icon="material-symbols:save-outline"
       :color="iconColor"
-      class="size-6"
-      title="save preset"
+      width="20"
+      height="20"
+      class="group-hover:text-primary-500"
+      title="save current filter setting as preset"
     />
   </div>
   <div v-else ref="preset-div" class="ml-6">
