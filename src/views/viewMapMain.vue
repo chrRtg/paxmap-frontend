@@ -138,7 +138,6 @@ const create_category = ref(null)
 watch(
   () => mapStore.locationCreateTrigger,
   (val) => {
-    console.log('locationCreateTrigger changed:', val)
     if (hasPermission('create_pdlocation') || hasPermission('delete_any_pdlocation')) {
       create_group.value = val.group
       create_category.value = val.category

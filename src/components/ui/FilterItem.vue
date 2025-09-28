@@ -5,7 +5,6 @@ import { ref, computed } from 'vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
-import { useMapCRUDComposable } from '@/components/map/useMapCRUD'
 import { Icon } from '@iconify/vue'
 
 const { toggleCategory } = useMapFilterComposable()
@@ -27,6 +26,7 @@ function showBorder(gs, cs) {
 
 // watch hasPermission('create_pdlocation') and set userCanCreate accordingly
 const userCanCreate = computed(() => hasPermission('create_pdlocation'))
+const userIsAdmin = computed(() => hasPermission('delete_any_pdlocation'))
 
 // Prop for the state percentage
 defineProps({
@@ -57,7 +57,7 @@ defineProps({
       >{{ name }}</a
     >
     <Icon
-      v-if="userCanCreate && ltype === 'location'"
+      v-if="(userCanCreate && ltype === 'location') || userIsAdmin"
       icon="uil:plus"
       :color="iconColor"
       class="size-6 ml-auto"

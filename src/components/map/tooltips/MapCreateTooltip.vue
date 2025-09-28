@@ -7,6 +7,8 @@ import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
 import { Icon } from '@iconify/vue'
 import { useMapCRUDComposable } from '@/components/map/useMapCRUD'
+import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
+import * as L from 'leaflet'
 
 const props = defineProps({
   open: Number, // increments each time a marker is clicked
@@ -22,69 +24,81 @@ const props = defineProps({
 })
 
 const mapStore = useMapStore()
-const { updateLocation, deleteLocation } = useMapCRUDComposable()
+const { createLocation } = useMapCRUDComposable()
+const { trueFilterstate } = useMapFilterComposable()
 
 const tooltipVisible = ref(false) // tooltip visibility state
-const tooltipEl = ref(null) // tooltip element ref
+const tooltipEl = ref(null) // the tooltip element ref
+
+const marker_description = ref('') // marker description
+let markerInstance = null // the leaflet marker instance
+let markerDOM = null
 
 let popper = null // Popper instance
-let markerIcon = null // marker icon element
-let propsCopy = null // copy of props to have access to props, even if next marker is double-clicked
 let eventsMounted = false // map events are mounted only once
+let categoryElem = null
 
 /**
  * Show the mapInfo tooltip and create Popper instance
  */
 function showTooltip() {
-  if (popper) {
-    hideTooltip()
-    return
+  if (popper || markerInstance) {
+    removeMarker()
   }
-  propsCopy = { ...props }
-
+  trueFilterstate(props.group, props.category) // ensure category is visible
   tooltipVisible.value = true
-
-  console.log('createTooltip for', props)
-  return
+  categoryElem = mapStore.mapCategoriesLookup[props.category]
+  createEditableMarker(props.category, props.group)
 
   nextTick(() => {
     // wait until DOM has updated
-    const markerEl = props.marker?.getElement() || null
-    if (markerEl && tooltipEl.value) {
-      markerIcon = markerEl
-      popper = createPopper(markerEl, tooltipEl.value, {
-        placement: 'left-start',
-        modifiers: [
-          {
-            name: 'flip',
-            options: {
-              fallbackPlacements: ['top-end', 'bottom-end', 'right-start'],
-              removeOnDestroy: true,
-              boundary: props.mapelem, // keep tooltip inside map element
-            },
+    popper = createPopper(markerDOM, tooltipEl.value, {
+      placement: 'left-start',
+      modifiers: [
+        {
+          name: 'flip',
+          options: {
+            fallbackPlacements: ['top-end', 'bottom-end', 'right-start'],
+            removeOnDestroy: true,
+            boundary: props.mapelem, // keep tooltip inside map element
           },
-          {
-            name: 'offset',
-            options: {
-              offset: [14, 2],
-            },
+        },
+        {
+          name: 'offset',
+          options: {
+            offset: [14, 2],
           },
-        ],
-      })
-      enableMarkerEditable()
-    }
+        },
+      ],
+    })
   })
 }
 
 /**
  * Hide the tooltip and destroy Popper instance
  */
-function hideTooltip(restorePosition = true) {
-  if (!popper) return
+function hideTooltip() {
   tooltipVisible.value = false
-  disableMarkerEditable(restorePosition)
+
+  if (markerDOM) {
+    markerDOM.classList.remove('marker_ripple')
+  }
+
+  if (!popper) return
+  // destroy popper
   popper?.destroy()
   popper = null
+}
+
+/**
+ * Remove the marker from the map and hide the tooltip
+ */
+function removeMarker() {
+  if (markerInstance) {
+    mapStore.map.removeLayer(markerInstance)
+  }
+  markerInstance = null
+  hideTooltip()
 }
 
 /**
@@ -94,71 +108,61 @@ function updateTooltip() {
   popper?.update()
 }
 
-function enableMarkerEditable() {
-  if (markerIcon) {
-    if (markerIsLocation) {
-      markerIcon.src = './img/crosshair.png'
-      markerIcon.style.cursor = 'move'
-      props.marker._tooltip._container.classList.add('hidden')
-    }
-    markerIcon.classList.add('marker_ripple')
-
-    props.marker.dragging.enable()
-    props.marker.addEventListener('dragstart', onDragStart)
-    props.marker.addEventListener('dragend', onDragEnd)
-  }
-}
-
-/**
- * Disable marker editing
- * We use a shallow copy of props to have access to the marker instance even if
- * the user clicks on another marker while editing the current one
- * @param restorePosition boolean if true, restore marker to original position
- */
-function disableMarkerEditable(restorePosition = false) {
-  if (markerIcon) {
-    if (markerIsLocation) {
-      markerIcon.src = mapStore.mapCategoriesLookup[currentLocation.cat_slug]?.icon
-      markerIcon.style.cursor = ''
-      props.marker._tooltip._container.classList.remove('hidden')
-    }
-    markerIcon.classList.remove('marker_ripple')
-    propsCopy.marker.dragging.disable()
-
-    if (restorePosition) {
-      propsCopy.marker.setLatLng([currentLocation.lat, currentLocation.lon])
-    }
-
-    propsCopy.marker.removeEventListener('dragstart', onDragStart)
-    propsCopy.marker.removeEventListener('dragend', onDragEnd)
-  }
-}
-
-/**
- * Marker onDragStart event handlers
- * @param event Drag event
- */
-function onDragStart(event) {
-  tooltipEl.value.style.display = 'none'
-}
 /**
  * Marker onDragEnd event handlers
  *
  * @param event Drag event
  */
 function onDragEnd(event) {
-  tooltipEl.value.style.display = 'block'
   updateTooltip()
 }
 
-function saveLocation() {
-  hideTooltip(false)
-  updateLocation(currentLocation, props.marker.getLatLng(), currentLocation.description)
+/**
+ * Save the new location to the api
+ */
+function saveNewLocation() {
+  hideTooltip()
+  markerInstance.removeEventListener('dragend', onDragEnd)
+  markerInstance.dragging.disable()
+  createLocation(props.category, props.group, markerInstance, marker_description.value)
+  markerInstance = null
+  marker_description.value = ''
 }
 
-function removeLocation() {
-  hideTooltip(false)
-  deleteLocation(currentLocation, props.marker)
+/**
+ * Create a new editable marker at the center of the map
+ * @param cSlug  Location category slug
+ * @param ctSlug  Location group slug
+ */
+function createEditableMarker(cSlug, ctSlug) {
+  // define icon
+  const pdIcon = L.icon({
+    iconUrl: './img/crosshair.png',
+    iconSize: [32, 32], // size of the icon
+    iconAnchor: [16, 16], // point of the icon which will correspond to marker's location
+    shadowAnchor: [32, 16],
+    className: 'marker_icon lid-newlocation',
+  })
+
+  // Create a new marker
+  markerInstance = new L.Marker(mapStore.map.getCenter(), {
+    draggable: true,
+    myCustomId: 'newlocation',
+    ct_slug: ctSlug,
+    c_slug: cSlug,
+    icon: pdIcon,
+  })
+
+  mapStore.mapData[mapStore.mapname]['mapdatalayer'][props.group][props.category].addLayer(
+    markerInstance,
+  )
+
+  nextTick(() => {
+    markerDOM = markerInstance.getElement()
+    markerDOM.classList.add('marker_ripple')
+
+    markerInstance.addEventListener('dragend', onDragEnd)
+  })
 }
 
 /*
@@ -170,10 +174,10 @@ watch(
   () => props.open,
   (newVal, oldVal) => {
     if (newVal > oldVal) {
-      mountEvents() // is run only once after component has been mounted
       showTooltip()
+      mountEvents()
     } else {
-      hideTooltip()
+      removeMarker()
     }
   },
 )
@@ -184,7 +188,7 @@ watch(
 function mountEvents() {
   if (!eventsMounted) {
     useEventListener(mapStore.map, 'click', () => {
-      hideTooltip()
+      removeMarker()
     })
     useEventListener(mapStore.map, 'zoomend', () => {
       updateTooltip()
@@ -206,32 +210,20 @@ function mountEvents() {
     <div>
       <div
         class="absolute top-0 right-0 text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-0.5 m-1 ml-auto inline-flex items-center"
-        @click="hideTooltip"
+        @click="removeMarker"
       >
         <Icon icon="mdi:close" width="18" height="18" />
       </div>
-      <div class="font-semibold text-sm mb-1">{{ currentLocation.cat_name }}</div>
+      <div class="font-semibold text-sm mb-1">New &raquo;{{ categoryElem.name }}&laquo;</div>
       <textarea
-        v-model="currentLocation.description"
+        v-model="marker_description"
         placeholder="details..."
         class="w-full text-sm p-1 text-white bg-secondary-900/60 focus:outline-none focus:ring-1 focus:ring-secondary-500"
         rows="3"
       />
       <div class="flex items-center">
-        <a
-          href="#"
-          @click.prevent="removeLocation"
-          class="flex items-center text-sm text-center text-neutral-400 underline hover:text-neutral-200"
-        >
-          <Icon
-            icon="material-symbols:delete-forever-outline"
-            class="size-6"
-            title="delete location"
-            color="var(--color-red-400)"
-          />Delete
-        </a>
         <button
-          @click.prevent="saveLocation"
+          @click.prevent="saveNewLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"
         >
           <Icon icon="material-symbols:save-outline" class="size-6" title="save location" />
@@ -239,7 +231,7 @@ function mountEvents() {
         </button>
       </div>
       <div class="text-xs text-neutral-300 mt-2 p-1 px-2 bg-neutral-700">
-        Drag marker to his position or add some notes, then click 'save'
+        <span>Drag marker to his position or add some notes, then click 'save'</span>
       </div>
     </div>
   </div>

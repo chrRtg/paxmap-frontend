@@ -9,8 +9,8 @@ export function useMapCRUDComposable() {
 
   let lastMarker = null
 
-  function createLocation(groupSlug, categorySlug) {
-    console.log('createLocation', groupSlug, categorySlug)
+  function createLocation(groupSlug, categorySlug, markerInstance, description) {
+    console.log('createLocation', groupSlug, categorySlug, markerInstance, description)
   }
 
   /**
