@@ -113,7 +113,16 @@ function updateTooltip() {
  *
  * @param event Drag event
  */
+function onDragStart(event) {
+  tooltipEl.value.style.display = 'none'
+}
+/**
+ * Marker onDragEnd event handlers
+ *
+ * @param event Drag event
+ */
 function onDragEnd(event) {
+  tooltipEl.value.style.display = 'block'
   updateTooltip()
 }
 
@@ -121,11 +130,16 @@ function onDragEnd(event) {
  * Save the new location to the api
  */
 function saveNewLocation() {
-  hideTooltip()
-  markerInstance.removeEventListener('dragend', onDragEnd)
-  markerInstance.dragging.disable()
-  createLocation(props.category, props.group, markerInstance, marker_description.value)
-  markerInstance = null
+  const locData = {
+    lat: markerInstance.getLatLng().lat,
+    lng: markerInstance.getLatLng().lng,
+    description: marker_description.value,
+    c_slug: props.category,
+    ct_slug: props.group,
+  }
+
+  createLocation(locData)
+  removeMarker()
   marker_description.value = ''
 }
 
@@ -162,6 +176,7 @@ function createEditableMarker(cSlug, ctSlug) {
     markerDOM.classList.add('marker_ripple')
 
     markerInstance.addEventListener('dragend', onDragEnd)
+    markerInstance.addEventListener('dragstart', onDragStart)
   })
 }
 
@@ -187,9 +202,9 @@ watch(
  */
 function mountEvents() {
   if (!eventsMounted) {
-    useEventListener(mapStore.map, 'click', () => {
-      removeMarker()
-    })
+    // useEventListener(mapStore.map, 'click', () => {
+    //   removeMarker()
+    // })
     useEventListener(mapStore.map, 'zoomend', () => {
       updateTooltip()
     })
@@ -210,7 +225,7 @@ function mountEvents() {
     <div>
       <div
         class="absolute top-0 right-0 text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-0.5 m-1 ml-auto inline-flex items-center"
-        @click="removeMarker"
+        @click.prevent="removeMarker"
       >
         <Icon icon="mdi:close" width="18" height="18" />
       </div>
@@ -222,6 +237,18 @@ function mountEvents() {
         rows="3"
       />
       <div class="flex items-center">
+        <a
+          href="#"
+          @click.prevent="removeMarker"
+          class="flex items-center text-sm text-center text-neutral-400 underline hover:text-neutral-200"
+        >
+          <Icon
+            icon="mdi:close"
+            class="size-6"
+            title="delete location"
+            color="var(--color-neutral-400)"
+          />cancel
+        </a>
         <button
           @click.prevent="saveNewLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"

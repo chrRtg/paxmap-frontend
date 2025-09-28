@@ -1,17 +1,72 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
+import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { toast } from 'vue3-toastify'
 
 
 export function useMapCRUDComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
+  const { addMarkerToMap } = useBuildMapdataComposable()
 
   let lastMarker = null
 
-  function createLocation(groupSlug, categorySlug, markerInstance, description) {
-    console.log('createLocation', groupSlug, categorySlug, markerInstance, description)
+  /**
+   * Create a new location
+   *
+   * @param {*} locData Location data object
+   * @returns {void} This function does not return a value directly; it performs a fetch request and handles the response asynchronously.
+   * @throws Will show a toast error if the HTTP request fails or if there is a network error.
+   */
+  async function createLocation(locData) {
+    const raw = JSON.stringify({
+      "lon": locData.lng.toFixed(3),
+      "lat": locData.lat.toFixed(3),
+      "description": locData.description,
+      "categorie_id": mapStore.mapCategoriesLookup[locData.c_slug].id,
+      "map_id": getMapIdByTechname(mapStore.mapname),
+      "pdserver_id": userStore.getServer.id,
+      //        "clan_id": currentclan_id,
+    })
+
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${userStore.atok}`,
+        'Accept': 'application/json',
+      },
+      body: raw,
+      redirect: "follow"
+    };
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations`, requestOptions);
+      if (!response.ok) {
+        toast.error(`HTTP error on create location! Status: ${response.status}`, { "autoClose": 10000 })
+      }
+      const result = await response.text();
+      createLocationCallback(result);
+    } catch (error) {
+      toast.error(`Error while saving your new marker &raquo;${error.message}&laquo;`, { "autoClose": 10000 });
+    }
   }
+
+
+  /**
+   *  Callback function to handle the result of the createLocation fetch request.
+   *
+   * @param {*} result  The response text from the fetch request, expected to be a JSON string containing the created location data.
+   */
+  function createLocationCallback(result) {
+    // Optionally parse result if it's JSON
+    const data = JSON.parse(result);
+    if (data.location) {
+      toast.success('Location created successfully!')
+      addMarkerToMap(data.location)
+    }
+  }
+
 
   /**
      * Update location data
@@ -53,7 +108,8 @@ export function useMapCRUDComposable() {
   }
 
   /**
-     Callback function to handle the result of the updateLocation fetch request.
+   * Callback function to handle the result of the updateLocation fetch request.
+   *
    * @param {*} result The response text from the fetch request, expected to be a JSON string containing the updated location data.
    */
   function updateLocationCallback(result) {
@@ -110,6 +166,11 @@ export function useMapCRUDComposable() {
       mapStore.map.removeLayer(lastMarker);
       delete mapStore.mapDataFlat[data.id]
     }
+  }
+
+  function getMapIdByTechname(techname) {
+    const found = mapStore.basemaps.find(b => b.techname === techname)
+    return found ? found.mapid : null
   }
 
   return {

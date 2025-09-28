@@ -3,8 +3,8 @@
 import { onMounted, computed, toRaw, ref, watch } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
-import { useInitMapComposable } from '@/components/map/useInitMap.js'
-import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
+import { useInitMapComposable } from '@/components/map/useInitMap'
+import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
@@ -14,7 +14,7 @@ import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
-const { buildMapData } = useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD })
+const { buildMapData } = useBuildMapdataComposable()
 const { hasPermission, isOwnerOfLocation, isMarkerLocation } = useUserPermissionsComposable()
 
 import 'leaflet/dist/leaflet.css'
@@ -97,14 +97,17 @@ const createMarker_open = ref(0) // marker create tooltip open state
  * invoked from useBuildMapdataComposable when a marker is clicked
  * @param event the marker click event
  */
-function openMarkerInfo(event) {
-  if (isMarkerLocation(event.target.options.myCustomId)) {
-    marker_elem.value = event.target
-    infoMarker_open.value++
-    editMarker_open.value--
-    createMarker_open.value--
-  }
-}
+watch(
+  () => mapStore.openMarkerInfoTrigger,
+  (data) => {
+    if (isMarkerLocation(data.e.target.options.myCustomId)) {
+      marker_elem.value = data.e.target
+      infoMarker_open.value++
+      editMarker_open.value--
+      createMarker_open.value--
+    }
+  },
+)
 
 /**
  * Open the marker edit tooltip
@@ -115,18 +118,22 @@ function openMarkerInfo(event) {
  *
  * @param event the marker click event
  */
-function openMarkerCRUD(event) {
-  if (
-    (isMarkerLocation(event.target.options.myCustomId) &&
-      (isOwnerOfLocation(event.target.options.myCustomId) || hasPermission('update_pdlocation'))) ||
-    hasPermission('delete_any_pdlocation')
-  ) {
-    marker_elem.value = event.target
-    editMarker_open.value++
-    infoMarker_open.value--
-    createMarker_open.value--
-  }
-}
+watch(
+  () => mapStore.openMarkerCRUDTrigger,
+  (data) => {
+    if (
+      (isMarkerLocation(data.e.target.options.myCustomId) &&
+        (isOwnerOfLocation(data.e.target.options.myCustomId) ||
+          hasPermission('update_pdlocation'))) ||
+      hasPermission('delete_any_pdlocation')
+    ) {
+      marker_elem.value = data.e.target
+      editMarker_open.value++
+      infoMarker_open.value--
+      createMarker_open.value--
+    }
+  },
+)
 
 /**************************************************************
  * Create Location Marker Handling

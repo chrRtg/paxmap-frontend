@@ -6,7 +6,7 @@ import * as L from 'leaflet'
 import { watch } from 'vue'
 
 
-export function useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD }) {
+export function useBuildMapdataComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const { pdServerCheck } = usePDServerComposable()
@@ -153,21 +153,10 @@ export function useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD }) {
     }
 
     if (marker) {
-      // the Handler detects and distinguished between single and doubleclick
-      // ### tbd
-      // marker.on('click', (e) => {
-      //   onEventMarkerClick(e);
-      // });
-
       // Add marker to map data layer
       if (location.mapname && mapStore.mapData[location.mapname]) {
         mapStore.mapData[location.mapname]['mapdatalayer'][ctSlug][cSlug].addLayer(marker);
       }
-
-      // ### tbd maybe needed later for editing?
-      // if (show_marker && show_marker['location_id'] == location.pd_id) {
-      //   show_marker['marker'] = marker;
-      // }
     }   // if marker is in new state, add it to the new marker list}
   }
 
@@ -291,16 +280,19 @@ export function useBuildMapdataComposable({ openMarkerInfo, openMarkerCRUD }) {
     if (eventMarkerClickCount === 1) {
       eventMarkerClickTimer = setTimeout(function () {
         eventMarkerClickCount = 0;
-        openMarkerInfo(e);
+        //openMarkerInfo(e);
+        mapStore.fireOpenMarkerInfoTrigger(e);
       }, 300);
     } else if (eventMarkerClickCount === 2) {
       clearTimeout(eventMarkerClickTimer);
       eventMarkerClickCount = 0;
-      openMarkerCRUD(e)
+      //openMarkerCRUD(e);
+      mapStore.fireOpenMarkerCRUDTrigger(e);
     }
   }
 
   return {
-    buildMapData
+    buildMapData,
+    addMarkerToMap,
   }
 }

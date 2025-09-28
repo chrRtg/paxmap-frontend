@@ -26,6 +26,8 @@ export const useMapStore = defineStore('map', {
     filterstate: ref({}), // state of the map filters
     filterForceShow: ref({ group: null, category: null, cnt: 1 }), //  force to show a category or the whole group
     locationCreateTrigger: ref({ trigger: false, group: null, category: null }), // whether to show the create location form
+    openMarkerInfoTrigger: ref({ trigger: false, e: null }), // whether to show the marker info form
+    openMarkerCRUDTrigger: ref({ trigger: false, e: null }), // whether to show the marker CRUD form
   }),
   actions: {
     setMap(mapInstance) {
@@ -68,6 +70,12 @@ export const useMapStore = defineStore('map', {
     fireLocationCreateTrigger(group = null, category = null) {
       this.locationCreateTrigger = { trigger: !this.locationCreateTrigger.trigger, group: group, category: category }
     },
+    fireOpenMarkerInfoTrigger(e = null) {
+      this.openMarkerInfoTrigger = { trigger: !this.openMarkerInfoTrigger.trigger, e: e }
+    },
+    fireOpenMarkerCRUDTrigger(e = null) {
+      this.openMarkerCRUDTrigger = { trigger: !this.openMarkerCRUDTrigger.trigger, e: e }
+    }
   },
   getters: {
     getMap: (state) => state.map,
