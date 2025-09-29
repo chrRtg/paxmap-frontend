@@ -142,7 +142,7 @@ function saveEditMode() {
       :class="{ invisible: !hasPreset }"
       width="20"
       height="20"
-      class="ml-5 group-hover:text-primary-500"
+      class="ml-5 text-stone-700 group-hover:text-secondary-500"
       title="edit preset"
     />
     <div class="text-sm">
@@ -163,16 +163,15 @@ function saveEditMode() {
       :class="{ invisible: !hasPreset }"
       width="20"
       height="20"
-      class="ml-auto mr-1 group-hover:text-primary-500"
+      class="ml-auto mr-1 text-stone-700 group-hover:text-secondary-500"
       title="delete preset"
     />
     <iconify-icon
       @click.prevent="savePreset"
       icon="material-symbols:save-outline"
-      :color="iconColor"
       width="20"
       height="20"
-      class="group-hover:text-primary-500"
+      class="text-stone-700 group-hover:text-secondary-500"
       title="save current filter setting as preset"
     />
   </div>

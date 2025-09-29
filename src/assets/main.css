@@ -7,6 +7,10 @@
   scale: 1.2;
 }
 
+html {
+  font-size: 14px; /* or 110%, etc. */
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
