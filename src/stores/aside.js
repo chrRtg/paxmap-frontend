@@ -1,47 +1,42 @@
 // stores/aside.ts
 // This file defines a Pinia store for managing the state of the off-canvas sidebar (aside)
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
 
-export const useAsideStore = defineStore('aside', () => {
-  const isAsideOpen = ref(false)
-  const isMobile = ref(false)
-  const hasAside = ref(false)
-
-  function open() {
-    isAsideOpen.value = hasAside.value ? true : false
-  }
-  function close() {
-    isAsideOpen.value = false
-  }
-  function toggle() {
-    if (hasAside.value) {
-      isAsideOpen.value = hasAside.value ? !isAsideOpen.value : isAsideOpen.value
-    } else {
-      isAsideOpen.value = false
-    }
-  }
-  function setIsMobile(val) {
-    isMobile.value = val
-  }
-  function setHasAside() {
-    hasAside.value = true
-    open()
-  }
-  function setHasNoAside() {
-    close()
-    hasAside.value = false
-  }
-
-  return {
-    isAsideOpen,
-    isMobile,
-    open,
-    close,
-    toggle,
-    setIsMobile,
-    setHasAside,
-    setHasNoAside,
-    hasAside,
-  }
+export const useAsideStore = defineStore('aside', {
+  state: () => ({
+    isAsideOpen: false,
+    isMobile: false,
+    hasAside: false,
+  }),
+  getters: {
+    asideOpen: (state) => state.isAsideOpen,
+    mobile: (state) => state.isMobile,
+    asideAvailable: (state) => state.hasAside,
+  },
+  actions: {
+    open() {
+      this.isAsideOpen = this.hasAside ? true : false
+    },
+    close() {
+      this.isAsideOpen = false
+    },
+    toggle() {
+      if (this.hasAside) {
+        this.isAsideOpen = this.hasAside ? !this.isAsideOpen : this.isAsideOpen
+      } else {
+        this.isAsideOpen = false
+      }
+    },
+    setIsMobile(val) {
+      this.isMobile = val
+    },
+    setHasAside() {
+      this.hasAside = true
+      this.open()
+    },
+    setHasNoAside() {
+      this.close()
+      this.hasAside = false
+    },
+  },
 })

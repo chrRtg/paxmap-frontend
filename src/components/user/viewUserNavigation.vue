@@ -106,7 +106,7 @@ function doLogin() {
   <div
     v-if="hasUser"
     @click="toggleSidePanel"
-    class="flex items-center justify-start p-1 pr-3 m-1 bg-primary-600 rounded-lg hover:bg-primary-700"
+    class="flex items-center justify-start p-1 pr-3 m-1 mt-2 mr-2 bg-primary-600 rounded-lg hover:bg-primary-700"
   >
     <div class="h-9 w-9 mr-3">
       <img

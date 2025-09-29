@@ -2,7 +2,20 @@
 <script setup>
 import { onActivated } from 'vue'
 import { useAsideStore } from '@/stores/aside'
+import { useHead } from '@unhead/vue'
+
 const asideStore = useAsideStore()
+
+useHead({
+  title: 'PaxmaP Gallery - Interactive Gallery for Pax Dei MMO',
+  meta: [
+    {
+      name: 'description',
+      content:
+        'PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.',
+    },
+  ],
+})
 
 onActivated(() => {
   asideStore.setHasNoAside()

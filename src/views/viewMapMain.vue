@@ -8,6 +8,7 @@ import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
+import { useHead } from '@unhead/vue'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
 import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
@@ -36,6 +37,33 @@ const urls = [
 
 const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
+
+console.log(window.location.origin + route.path)
+
+const pageTitle = 'PaxmaP - Interactive Map for Pax Dei MMO'
+const pageDescription =
+  'PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.'
+useHead({
+  title: pageTitle,
+  meta: [
+    { name: 'description', content: pageDescription },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:title', content: pageTitle },
+    { property: 'og:description', content: pageDescription },
+    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.png` },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:alt', content: pageTitle },
+    { property: 'og:url', content: `${window.location.origin}${route.path}` },
+    { name: 'twitter:title', content: pageTitle },
+    { name: 'twitter:description', content: pageDescription },
+    { name: 'twitter:image', content: `${window.location.origin}/socialimage.png` },
+    { name: 'twitter:image:alt', content: pageTitle },
+    { name: 'twitter:image:width', content: '1200' },
+    { name: 'twitter:image:height', content: '630' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ],
+})
 
 onMounted(() => {
   fetchApi()

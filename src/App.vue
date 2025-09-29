@@ -54,7 +54,7 @@ onUnmounted(() => {
     <!-- Main Component -->
     <div class="flex flex-col min-h-screen w-full overflow-hidden">
       <!-- Navbar -->
-      <nav class="bg-primary-500 min-h-[52px] flex items-center">
+      <nav class="bg-primary-500 min-h-[45px] flex items-center">
         <div class="container-fluid px-0 flex items-center justify-between w-full">
           <div class="flex items-center">
             <!-- Sidebar Toggle Button -->
