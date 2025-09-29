@@ -153,23 +153,45 @@ function doLogin() {
   </div>
   <!-- SidePanel-->
   <VueSidePanel v-model="isOpened" width="300px" panel-color="var(--color-neutral-800)">
-    <div class="text-white p-5 pt-20">
-      <h2>lot of functionality</h2>
+    <div class="text-white p-5 pt-25">
+      <h2>configure your Pax Dei experience</h2>
       <hr class="py-2 mt-2 border-t border-t-stone-400" />
+
+      <button
+        @click="() => doServerSelect()"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-2"
+      >
+        <Icon
+          icon="streamline-plump:world"
+          color="var(--color-stone-200)"
+          class="size-6 mr-2"
+        />PaxDei Server you use
+      </button>
+
       <button
         @click="() => doServerSelect()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
       >
         <Icon
-          icon="icon-park-outline:bye"
+          icon="solar:shield-bold-duotone"
           color="var(--color-stone-200)"
           class="size-6 mr-2"
-        />Select PaxDei Server
+        />your Guild
       </button>
+
+      <button
+        @click="() => doServerSelect()"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+      >
+        <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />Your Language
+      </button>
+
+      <hr class="py-2 mt-5 border-t border-t-stone-400" />
+
       <button
         v-if="hasUser"
         @click="() => doLogout()"
-        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 border border-solid border-primary-500 hover:bg-secondary-900 hover:border-primary-100 focus:outline-none w-full rounded-lg mt-5"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 border border-solid border-primary-500 hover:bg-secondary-900 hover:border-primary-100 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon
           icon="icon-park-outline:bye"
@@ -180,7 +202,7 @@ function doLogin() {
       <button
         v-if="!hasUser"
         @click="() => doLogin()"
-        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 border border-solid border-primary-500 hover:bg-secondary-900 hover:border-primary-100 focus:outline-none w-full rounded-lg mt-5"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 border border-solid border-primary-500 hover:bg-secondary-900 hover:border-primary-100 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon
           icon="icon-park-outline:bye"

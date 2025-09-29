@@ -12,6 +12,7 @@ export const useMapStore = defineStore('map', {
     currentZoom: 13, // typical Leaflet default zoom
     /** @type {string} */
     mapname: '', // Name of the current map
+    currentLanguage: ref('de'), // current language
     basemaps: shallowRef([]), // basemap data object
     mapData: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
     mapDataFlat: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
