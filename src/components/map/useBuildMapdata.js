@@ -117,6 +117,15 @@ export function useBuildMapdataComposable() {
     });
   }
 
+
+  watch(
+    () => mapStore.markerCreateTrigger,
+    (data) => {
+      addMarkerToMap(data.marker);
+    },
+
+  )
+
   /**
    * Put a location marker to the map.
    * @param {*} location

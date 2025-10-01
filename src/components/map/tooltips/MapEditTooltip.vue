@@ -93,7 +93,7 @@ function updateTooltip() {
 function enableMarkerEditable() {
   if (markerIcon) {
     if (markerIsLocation) {
-      markerIcon.src = './img/crosshair.png'
+      markerIcon.src = '/img/crosshair.png'
       markerIcon.style.cursor = 'move'
       props.marker._tooltip._container.classList.add('hidden')
     }

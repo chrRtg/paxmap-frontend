@@ -13,6 +13,7 @@ import { useMapStore } from '@/stores/mapstore'
 const routes = [
   // Redirect root to /map
   { path: '/', redirect: '/en/map' },
+  { path: '/map', redirect: '/en/map' },
 
   {
     path: '/:lang(de|en|fr)/map/:id(\\d+)?',

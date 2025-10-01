@@ -1,13 +1,11 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
-import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata.js'
 import { toast } from 'vue3-toastify'
 
 
 export function useMapCRUDComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
-  const { addMarkerToMap } = useBuildMapdataComposable()
 
   let lastMarker = null
 
@@ -63,7 +61,7 @@ export function useMapCRUDComposable() {
     const data = JSON.parse(result);
     if (data.location) {
       toast.success('Location created successfully!')
-      addMarkerToMap(data.location)
+      mapStore.fireMarkerCreateTrigger(data.location)
     }
   }
 

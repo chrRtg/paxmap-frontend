@@ -151,7 +151,7 @@ function saveNewLocation() {
 function createEditableMarker(cSlug, ctSlug) {
   // define icon
   const pdIcon = L.icon({
-    iconUrl: './img/crosshair.png',
+    iconUrl: '/img/crosshair.png',
     iconSize: [32, 32], // size of the icon
     iconAnchor: [16, 16], // point of the icon which will correspond to marker's location
     shadowAnchor: [32, 16],

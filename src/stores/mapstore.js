@@ -26,6 +26,7 @@ export const useMapStore = defineStore('map', {
     highlightLocationId: ref(null), // location id to highlight
     filterstate: ref({}), // state of the map filters
     filterForceShow: ref({ group: null, category: null, cnt: 1 }), //  force to show a category or the whole group
+    markerCreateTrigger: ref({ trigger: false, marker: null }), // create a marker on the map
     locationCreateTrigger: ref({ trigger: false, group: null, category: null }), // whether to show the create location form
     openMarkerInfoTrigger: ref({ trigger: false, e: null }), // whether to show the marker info form
     openMarkerCRUDTrigger: ref({ trigger: false, e: null }), // whether to show the marker CRUD form
@@ -76,6 +77,9 @@ export const useMapStore = defineStore('map', {
     },
     fireOpenMarkerCRUDTrigger(e = null) {
       this.openMarkerCRUDTrigger = { trigger: !this.openMarkerCRUDTrigger.trigger, e: e }
+    },
+    fireMarkerCreateTrigger(marker = null) {
+      this.markerCreateTrigger = { trigger: !this.markerCreateTrigger.trigger, marker: marker }
     },
     setLang(lang) {
       this.currentLanguage = lang
