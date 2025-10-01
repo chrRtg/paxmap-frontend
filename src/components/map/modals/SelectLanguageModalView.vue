@@ -38,6 +38,12 @@ const props = defineProps<{
               @click="emit('selectedlanguage', language.id)"
               class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
             >
+              <iconify-icon
+                :icon="`flagpack:${language.flag}`"
+                width="20"
+                height="20"
+                class="mr-2"
+              />
               <strong>{{ language.name }}</strong>
             </button>
           </li>

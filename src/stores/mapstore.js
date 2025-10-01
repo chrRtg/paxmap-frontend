@@ -95,6 +95,6 @@ export const useMapStore = defineStore('map', {
     getMapCategories: (state) => state.mapCategories,
     getMapCategoriesLookup: (state) => state.mapCategoriesLookup,
     getFilterState: (state) => state.filterstate,
-    getLang(state) { return state.currentLanguage },
+    getLang: (state) => state.currentLanguage,
   },
 })

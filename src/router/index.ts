@@ -13,10 +13,17 @@ import { useMapStore } from '@/stores/mapstore'
 const routes = [
   // Redirect root to /map
   { path: '/', redirect: '/en/map' },
-  { path: '/map', redirect: '/en/map' },
+  {
+    path: '/map',
+    redirect: (to) => {
+      const mapStore = useMapStore()
+      const clang = mapStore.getLang ? mapStore.getLang : 'en'
+      return `/${clang}/map`
+    },
+  },
 
   {
-    path: '/:lang(de|en|fr)/map/:id(\\d+)?',
+    path: '/:lang(en|fr|de)/map/:id(\\d+)?',
     name: 'Map',
     components: {
       default: MapMain,
@@ -41,9 +48,9 @@ const routes = [
       next({ name: 'Map' }) // or path: '/target'
     },
   },
-  { path: '/:lang(de|en|fr)/gallery', name: 'Gallery', component: Gallery },
-  { path: '/:lang(de|en|fr)/imprint', name: 'Imprint', component: Imprint },
-  { path: '/:lang(de|en|fr)/help', name: 'Help', component: Help },
+  { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
+  { path: '/:lang(en|fr|de)/imprint', name: 'Imprint', component: Imprint },
+  { path: '/:lang(en|fr|de)/help', name: 'Help', component: Help },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]
 

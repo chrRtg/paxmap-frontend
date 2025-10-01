@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useUserStore } from '@/stores/userstore'
+import { useMapStore } from '@/stores/mapstore'
 import { useModal } from 'vue-final-modal'
 import LoginModalView from '@/components/user/modals/LoginModalView.vue'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
@@ -15,6 +16,7 @@ const { pdServerSelect } = usePDServerComposable()
 const { langSelect } = useLanguageComposable()
 
 const userStore = useUserStore()
+const mapStore = useMapStore()
 
 const isOpened = ref(false)
 function toggleSidePanel() {
@@ -87,7 +89,7 @@ function doLogin() {
     <ul class="flex space-x-8 px-4">
       <li>
         <router-link
-          to="/map"
+          :to="{ name: 'Map', params: { lang: mapStore.getLang } }"
           class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
           :class="{
             'border-b-4 border-white text-white': $route.path === '/map',
@@ -98,7 +100,7 @@ function doLogin() {
       </li>
       <li>
         <router-link
-          to="/gallery"
+          :to="{ name: 'Gallery', params: { lang: mapStore.getLang } }"
           class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
           :class="{
             'border-b-4 border-white text-white': $route.path === '/gallery',
