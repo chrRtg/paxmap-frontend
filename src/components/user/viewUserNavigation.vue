@@ -4,6 +4,7 @@ import { useUserStore } from '@/stores/userstore'
 import { useModal } from 'vue-final-modal'
 import LoginModalView from '@/components/user/modals/LoginModalView.vue'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
+import { useLanguageComposable } from '@/components/map/useLanguage.js'
 import { useUserRegisterComposable } from '@/components/user/useUserRegister'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { Icon } from '@iconify/vue'
@@ -11,6 +12,7 @@ import { Icon } from '@iconify/vue'
 const { getFirstAndNextCapital } = useStringUtils()
 const { login, logout } = useUserRegisterComposable()
 const { pdServerSelect } = usePDServerComposable()
+const { langSelect } = useLanguageComposable()
 
 const userStore = useUserStore()
 
@@ -62,6 +64,11 @@ const { open, close } = useModal({
 function doServerSelect() {
   isOpened.value = false
   pdServerSelect()
+}
+
+function doLanguageSelect() {
+  isOpened.value = false
+  langSelect()
 }
 
 function doLogout() {
@@ -180,7 +187,7 @@ function doLogin() {
       </button>
 
       <button
-        @click="() => doServerSelect()"
+        @click="() => doLanguageSelect()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
       >
         <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />Your Language

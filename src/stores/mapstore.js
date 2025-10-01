@@ -76,7 +76,10 @@ export const useMapStore = defineStore('map', {
     },
     fireOpenMarkerCRUDTrigger(e = null) {
       this.openMarkerCRUDTrigger = { trigger: !this.openMarkerCRUDTrigger.trigger, e: e }
-    }
+    },
+    setLang(lang) {
+      this.currentLanguage = lang
+    },
   },
   getters: {
     getMap: (state) => state.map,
@@ -88,5 +91,6 @@ export const useMapStore = defineStore('map', {
     getMapCategories: (state) => state.mapCategories,
     getMapCategoriesLookup: (state) => state.mapCategoriesLookup,
     getFilterState: (state) => state.filterstate,
+    getLang(state) { return state.currentLanguage },
   },
 })

@@ -8,13 +8,14 @@ import Help from '@/views/viewHelp.vue'
 import NotFound from '@/views/viewNotFound.vue'
 import { useUserStore } from '@/stores/userstore'
 import { useStringUtils } from '@/composables/useStringUtils'
+import { useMapStore } from '@/stores/mapstore'
 
 const routes = [
   // Redirect root to /map
-  { path: '/', redirect: '/map' },
+  { path: '/', redirect: '/en/map' },
 
   {
-    path: '/map/:id(\\d+)?',
+    path: '/:lang(de|en|fr)/map/:id(\\d+)?',
     name: 'Map',
     components: {
       default: MapMain,
@@ -39,9 +40,9 @@ const routes = [
       next({ name: 'Map' }) // or path: '/target'
     },
   },
-  { path: '/gallery', name: 'Gallery', component: Gallery },
-  { path: '/imprint', name: 'Imprint', component: Imprint },
-  { path: '/help', name: 'Help', component: Help },
+  { path: '/:lang(de|en|fr)/gallery', name: 'Gallery', component: Gallery },
+  { path: '/:lang(de|en|fr)/imprint', name: 'Imprint', component: Imprint },
+  { path: '/:lang(de|en|fr)/help', name: 'Help', component: Help },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]
 
@@ -61,6 +62,14 @@ router.beforeEach((to, from, next) => {
 
   // Enforce lowercase
   const normalized = path.toLowerCase()
+
+  // set language from route in store
+  const mapStore = useMapStore()
+  const lang = to.params.lang
+  if (lang) {
+    mapStore.setLang(lang)
+    // i18n.global.locale.value = lang;
+  }
 
   if (normalized !== to.path) {
     next({ path: normalized, query: to.query, hash: to.hash })
