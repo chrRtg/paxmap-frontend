@@ -38,8 +38,6 @@ const urls = [
 const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
 
-console.log(window.location.origin + route.path)
-
 const pageTitle = 'PaxmaP - Interactive Map for Pax Dei MMO'
 const pageDescription =
   'PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.'

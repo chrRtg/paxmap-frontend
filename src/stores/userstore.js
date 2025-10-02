@@ -19,6 +19,10 @@ export const useUserStore = defineStore('userStore', {
     user: useStorage('user', {}),
     permissions: useStorage('permissions', {}),
     roles: useStorage('rights', []),
+    guild: useStorage('guild', {
+      id: 0,
+      name: '',
+    }),
   }),
   actions: {
     setFilterState(filterstate) {
@@ -57,6 +61,9 @@ export const useUserStore = defineStore('userStore', {
     setRoles(roles) {
       this.roles = roles
     },
+    setGuild(guild) {
+      this.guild = guild
+    }
   },
   getters: {
     getFilterState: (state) => state.filterstate,
@@ -97,7 +104,23 @@ export const useUserStore = defineStore('userStore', {
       } else {
         return false
       }
-    }
+    },
+    getGuildName: (state) => {
+      if (state.guild && state.guild.name) {
+        return state.guild.name
+      } else {
+        return null
+      }
+    },
+    hasGuild: (state) => {
+      if (state.guild && state.guild.id === 0) {
+        return false
+      } else if (!state.guild) {
+        return false
+      } else {
+        return true
+      }
+    },
   },
 })
 

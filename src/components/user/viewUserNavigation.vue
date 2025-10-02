@@ -7,6 +7,7 @@ import LoginModalView from '@/components/user/modals/LoginModalView.vue'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
 import { useLanguageComposable } from '@/components/map/useLanguage.js'
 import { useUserRegisterComposable } from '@/components/user/useUserRegister'
+import { useGuildComposable } from '@/components/map/useGuild'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { Icon } from '@iconify/vue'
 
@@ -14,6 +15,7 @@ const { getFirstAndNextCapital } = useStringUtils()
 const { login, logout } = useUserRegisterComposable()
 const { pdServerSelect } = usePDServerComposable()
 const { langSelect } = useLanguageComposable()
+const { guildSelect } = useGuildComposable()
 
 const userStore = useUserStore()
 const mapStore = useMapStore()
@@ -71,6 +73,11 @@ function doServerSelect() {
 function doLanguageSelect() {
   isOpened.value = false
   langSelect()
+}
+
+function doGuildSelect() {
+  isOpened.value = false
+  guildSelect()
 }
 
 function doLogout() {
@@ -178,22 +185,82 @@ function doLogin() {
       </button>
 
       <button
-        @click="() => doServerSelect()"
-        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
-      >
-        <Icon
-          icon="solar:shield-bold-duotone"
-          color="var(--color-stone-200)"
-          class="size-6 mr-2"
-        />your Guild
-      </button>
-
-      <button
         @click="() => doLanguageSelect()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
       >
         <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />Your Language
       </button>
+
+      <span v-if="hasUser">
+        <h2 class="mt-7">Private- and Guild-Marker</h2>
+        <hr class="mt-2 py-1 border-t border-t-stone-400" />
+        <div class="text-xs text-neutral-400 p-1 px-2">
+          If you want to discover Pax Dei on your own or with your guild, you can hide all markers
+          that are not created by you or your guild.
+        </div>
+        <form class="mt-2 px-4 text-neutral-300">
+          <!-- form with radio buttons to select between "Public Markers", "Private Markers", "Guild Markers" -->
+          <div class="flex flex-col space-y-2 mt-3">
+            <label class="flex items-center">
+              <input
+                type="radio"
+                name="markerType"
+                value="public"
+                checked
+                v-model="mapStore.markerVisibility"
+                class="relative float-left -ms-[1.5rem] me-1 ml-0 mt-0.5 h-5 w-5 appearance-none rounded-full border-2 border-solid border-secondary-500 before:pointer-events-none before:absolute before:h-4 before:w-4 before:scale-0 before:rounded-full before:bg-transparent before:opacity-0 before:shadow-checkbox before:shadow-transparent before:content-[''] after:absolute after:z-[1] after:block after:h-4 after:w-4 after:rounded-full after:content-[''] checked:border-primary checked:before:opacity-[0.16] checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:h-[0.625rem] checked:after:w-[0.625rem] checked:after:rounded-full checked:after:border-primary checked:after:bg-primary checked:after:content-[''] checked:after:[transform:translate(-50%,-50%)] hover:cursor-pointer hover:before:opacity-[0.04] hover:before:shadow-black/60 focus:shadow-none focus:outline-none focus:ring-0 focus:before:scale-100 focus:before:opacity-[0.12] focus:before:shadow-black/60 focus:before:transition-[box-shadow_0.2s,transform_0.2s] checked:focus:border-primary checked:focus:before:scale-100 checked:focus:before:shadow-checkbox checked:focus:before:transition-[box-shadow_0.2s,transform_0.2s] rtl:float-right dark:border-neutral-400 dark:checked:border-secondary"
+              />
+              <span class="ml-2">show all</span>
+            </label>
+            <label class="flex items-center">
+              <input
+                type="radio"
+                name="markerType"
+                value="private"
+                v-model="mapStore.markerVisibility"
+                class="relative float-left -ms-[1.5rem] me-1 ml-0 mt-0.5 h-5 w-5 appearance-none rounded-full border-2 border-solid border-secondary-500 before:pointer-events-none before:absolute before:h-4 before:w-4 before:scale-0 before:rounded-full before:bg-transparent before:opacity-0 before:shadow-checkbox before:shadow-transparent before:content-[''] after:absolute after:z-[1] after:block after:h-4 after:w-4 after:rounded-full after:content-[''] checked:border-primary checked:before:opacity-[0.16] checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:h-[0.625rem] checked:after:w-[0.625rem] checked:after:rounded-full checked:after:border-primary checked:after:bg-primary checked:after:content-[''] checked:after:[transform:translate(-50%,-50%)] hover:cursor-pointer hover:before:opacity-[0.04] hover:before:shadow-black/60 focus:shadow-none focus:outline-none focus:ring-0 focus:before:scale-100 focus:before:opacity-[0.12] focus:before:shadow-black/60 focus:before:transition-[box-shadow_0.2s,transform_0.2s] checked:focus:border-primary checked:focus:before:scale-100 checked:focus:before:shadow-checkbox checked:focus:before:transition-[box-shadow_0.2s,transform_0.2s] rtl:float-right dark:border-neutral-400 dark:checked:border-secondary"
+              />
+              <span class="ml-2">show only mine</span>
+            </label>
+            <label v-if="userStore.getGuildName" class="flex items-center">
+              <input
+                type="radio"
+                name="markerType"
+                value="guild"
+                v-model="mapStore.markerVisibility"
+                class="relative float-left -ms-[1.5rem] me-1 ml-0 mt-0.5 h-5 w-5 appearance-none rounded-full border-2 border-solid border-secondary-500 before:pointer-events-none before:absolute before:h-4 before:w-4 before:scale-0 before:rounded-full before:bg-transparent before:opacity-0 before:shadow-checkbox before:shadow-transparent before:content-[''] after:absolute after:z-[1] after:block after:h-4 after:w-4 after:rounded-full after:content-[''] checked:border-primary checked:before:opacity-[0.16] checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:h-[0.625rem] checked:after:w-[0.625rem] checked:after:rounded-full checked:after:border-primary checked:after:bg-primary checked:after:content-[''] checked:after:[transform:translate(-50%,-50%)] hover:cursor-pointer hover:before:opacity-[0.04] hover:before:shadow-black/60 focus:shadow-none focus:outline-none focus:ring-0 focus:before:scale-100 focus:before:opacity-[0.12] focus:before:shadow-black/60 focus:before:transition-[box-shadow_0.2s,transform_0.2s] checked:focus:border-primary checked:focus:before:scale-100 checked:focus:before:shadow-checkbox checked:focus:before:transition-[box-shadow_0.2s,transform_0.2s] rtl:float-right dark:border-neutral-400 dark:checked:border-secondary"
+              />
+
+              <span class="ml-2">show mine and my guild's</span>
+            </label>
+          </div>
+        </form>
+
+        <button
+          v-if="!userStore.hasGuild"
+          @click="() => doGuildSelect()"
+          class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+        >
+          <Icon
+            icon="solar:shield-bold-duotone"
+            color="var(--color-stone-200)"
+            class="size-6 mr-2"
+          />
+          Select your Guild
+        </button>
+        <a
+          v-else
+          @click="() => doGuildSelect()"
+          class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-800 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+        >
+          <Icon
+            icon="solar:shield-bold-duotone"
+            color="var(--color-stone-200)"
+            class="size-6 mr-2"
+          />
+          {{ userStore.getGuildName }}
+        </a>
+      </span>
 
       <hr class="py-2 mt-5 border-t border-t-stone-400" />
 

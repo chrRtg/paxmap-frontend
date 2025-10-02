@@ -26,8 +26,7 @@ export function useUserRegisterComposable() {
 
   function handleLoginStage() {
     if (userStore.getAtok && userStore.getAtok.length > 0) {
-      // fetch user p
-      // rofile if token exists
+      // fetch user profile if token exists
       fetchUserProfile()
     } else {
       clearUser()

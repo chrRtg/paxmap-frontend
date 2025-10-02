@@ -15,7 +15,7 @@ const routes = [
   { path: '/', redirect: '/en/map' },
   {
     path: '/map',
-    redirect: (to) => {
+    redirect: () => {
       const mapStore = useMapStore()
       const clang = mapStore.getLang ? mapStore.getLang : 'en'
       return `/${clang}/map`
@@ -45,7 +45,9 @@ const routes = [
       if (atok) {
         userStore.setAtok(rot13(atok))
       }
-      next({ name: 'Map' }) // or path: '/target'
+      const mapStore = useMapStore()
+      const clang = mapStore.getLang ? mapStore.getLang : 'en'
+      next({ name: 'Map', params: { lang: clang } }) // or path: '/target'
     },
   },
   { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
