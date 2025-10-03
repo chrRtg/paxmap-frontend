@@ -95,11 +95,19 @@ onUnmounted(() => {
       <ModalsContainer />
 
       <!-- Footer -->
-      <footer class="bg-stone-800 text-gray-300 p-2 text-xs">
+      <footer class="bg-stone-800 text-gray-300 p-2 text-sm sticky top-[100vh]">
         <p class="mb-0">
           <small>
-            <strong>&copy; 2025 by RtgQuack</strong> - All intellectual property and assets related
-            to
+            <router-link
+              :to="{ name: 'Imprint' }"
+              class="inline-block py-1 px-1 mr-6 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
+            >
+              Imprint & Privacy Policy
+            </router-link>
+
+            <strong>&copy; 2025 by RtgQuack</strong>
+
+            - All intellectual property and assets related to
             <a
               href="https://playpaxdei.com/en-us"
               target="_blank"

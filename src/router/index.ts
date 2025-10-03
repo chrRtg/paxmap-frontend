@@ -49,7 +49,7 @@ const routes = [
     },
   },
   { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
-  { path: '/:lang(en|fr|de)/imprint', name: 'Imprint', component: Imprint },
+  { path: '/imprint', name: 'Imprint', component: Imprint },
   { path: '/:lang(en|fr|de)/help', name: 'Help', component: Help },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]

@@ -45,11 +45,14 @@ onActivated(() => {
 
 <template>
   <div class="overflow-auto p-5">
-    <p class="mb-3 text-lg">
-      Explore the rich world of <strong>Pax Dei</strong> with PaxmaP – your essential interactive
-      map. Discover minables, plants, animals, bridges, hidden backdoors, and other secrets across
-      the regions of Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.
-    </p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <h1>PaxmaP - Help</h1>
+      <p class="mb-3 text-lg">
+        Explore the rich world of <strong>Pax Dei</strong> with PaxmaP – your essential interactive
+        map. Discover minables, plants, animals, bridges, hidden backdoors, and other secrets across
+        the regions of Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.
+      </p>
+</div>
     <hr class="my-6 border-t border-primary-600"></hr>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <article class="prose">
@@ -209,7 +212,8 @@ onActivated(() => {
 
 <style lang="css" scoped>
 h1 {
-  font-size: 1.6rem;
+  font-size: 3rem;
+  font-weight: bold;
   color: rgb(221, 117, 30);
 }
 

@@ -32,7 +32,9 @@ export const useAsideStore = defineStore('aside', {
     },
     setHasAside() {
       this.hasAside = true
-      this.open()
+      if (window.innerWidth >= 1024) {
+        this.open()
+      }
     },
     setHasNoAside() {
       this.close()
