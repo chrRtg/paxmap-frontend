@@ -1,6 +1,17 @@
 ﻿<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 <url>
-<loc>https://map.paxtools.info/index.php</loc>
-<lastmod>2025-06-08T13:46:54+00:00</lastmod>
+<loc>https://map.paxtools.info/en/map</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/fr/map</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/de/map</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/en/help</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/imprint</loc>
 </url>
 </urlset>

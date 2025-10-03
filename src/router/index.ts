@@ -11,12 +11,17 @@ import { useStringUtils } from '@/composables/useStringUtils'
 
 const routes = [
   // Redirect root to /map
-  { path: '/', redirect: '/en/map' },
+  {
+    path: '/',
+    redirect: () => {
+      const userStore = useUserStore()
+      return `/${userStore.getLanguage}/map`
+    },
+  },
   {
     path: '/map',
     redirect: () => {
       const userStore = useUserStore()
-      console.log('redirect to /' + userStore.getLanguage + '/map')
       return `/${userStore.getLanguage}/map`
     },
   },

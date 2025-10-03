@@ -112,7 +112,7 @@ watch(
           Map
         </router-link>
       </li>
-      <li>
+      <!-- <li>
         <router-link
           :to="{ name: 'Gallery', params: { lang: userStore.getLanguage } }"
           class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
@@ -122,7 +122,7 @@ watch(
         >
           Gallery
         </router-link>
-      </li>
+      </li> -->
       <li>
         <router-link
           :to="{ name: 'Help', params: { lang: userStore.getLanguage } }"
