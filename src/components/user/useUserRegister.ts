@@ -106,7 +106,7 @@ export function useUserRegisterComposable() {
       // handle success (store token, redirect, etc.)
       handleProfileResponse(profileResponse)
       toast.success("Welcome, you're logged in!")
-      //handleSuccesfulLogin(loginData)
+      visibilityToast()
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : String(err)
       toast.error('Fetch Profile failed: ' + errorMsg)
@@ -130,6 +130,27 @@ export function useUserRegisterComposable() {
     clearUser()
     window.location.reload() // simple reload to reset all states and map
   }
+
+  function visibilityToast() {
+    let msg = ''
+    switch (userStore.markervisibility) {
+      case 'me':
+        msg = 'You see only your own markers.'
+        break
+      case 'clan':
+        msg = 'You see markers from you and your clan members.'
+        break
+      case 'all':
+        msg = 'You see all markers, you selected no restrictions.'
+        break
+      default:
+        msg = 'Your marker visibility setting is unknown.'
+    }
+    toast.info(msg + ' You can change this in the user menu (top right).', {
+      autoClose: 10000,
+    })
+  }
+
   return {
     login,
     logout,

@@ -116,6 +116,13 @@ export const useUserStore = defineStore('userStore', {
         return null
       }
     },
+    getGuildId: (state) => {
+      if (state.guild && state.guild.id) {
+        return state.guild.id
+      } else {
+        return null
+      }
+    },
     hasGuild: (state) => {
       if (state.guild && state.guild.id === 0) {
         return false

@@ -3,6 +3,7 @@
 import { onMounted, computed, toRaw, ref, watch } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { useInitMapComposable } from '@/components/map/useInitMap'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata'
 import { useMultiFetch } from '@/composables/useMultiFetch'
@@ -24,14 +25,21 @@ import '@chrRtg/L.switchBasemap/src/L.switchBasemap.css'
 import 'leaflet-control-resetview/src/L.Control.ResetView.css'
 
 const mapStore = useMapStore() // pinia store for map state management
+const userStore = useUserStore() // pinia store for user state management
 const showSpinner = ref(true)
 
 const route = useRoute()
 const routeparam_id = route.params.id
 
+// prepare the parameters for the location fetch based on user marker visibility settings
+const getloc_params = new URLSearchParams({
+  scope: userStore.markervisibility,
+  clan_id: userStore.getGuildId ? userStore.getGuildId : null,
+})
+
 const urls = [
   import.meta.env.VITE_API_URL + 'categories',
-  import.meta.env.VITE_API_URL + 'pdlocations',
+  import.meta.env.VITE_API_URL + `pdlocations?${getloc_params}`,
   import.meta.env.VITE_API_URL + 'pdservers',
 ]
 
