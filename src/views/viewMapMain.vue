@@ -72,6 +72,7 @@ useHead({
 })
 
 onMounted(() => {
+  checkOldPaxMapVersion()
   fetchApi()
 })
 
@@ -188,6 +189,27 @@ watch(
     }
   },
 )
+
+/**
+ * Check for old paxmap version data in localStorage and clear it if found.
+ * This prevents conflicts with the new version of PaxmaP.
+ * Also deletes cookies used in the old version.
+ */
+function checkOldPaxMapVersion() {
+  if (localStorage.getItem('pdlang') || localStorage.getItem('paxmap')) {
+    localStorage.clear()
+    deleteCookie('atok')
+    deleteCookie('useravatar')
+    deleteCookie('username')
+  }
+}
+/**
+ * Delete a cookie by setting its expiration date to a past date.
+ * @param name the cookie name
+ */
+function deleteCookie(name) {
+  document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'
+}
 </script>
 
 <template>
