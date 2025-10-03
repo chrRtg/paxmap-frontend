@@ -51,6 +51,9 @@ const pageDescription =
   'PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.'
 useHead({
   title: pageTitle,
+  htmlAttrs: {
+    lang: userStore.getLanguage, // <html lang="en"> (or whatever value is in lang)
+  },
   meta: [
     { name: 'description', content: pageDescription },
     { property: 'og:type', content: 'website' },
@@ -63,7 +66,7 @@ useHead({
     { property: 'og:url', content: `${window.location.origin}${route.path}` },
     { name: 'twitter:title', content: pageTitle },
     { name: 'twitter:description', content: pageDescription },
-    { name: 'twitter:image', content: `${window.location.origin}/socialimage.png` },
+    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.png` },
     { name: 'twitter:image:alt', content: pageTitle },
     { name: 'twitter:image:width', content: '1200' },
     { name: 'twitter:image:height', content: '630' },

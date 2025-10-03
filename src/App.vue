@@ -9,7 +9,7 @@ import { useAsideStore } from '@/stores/aside'
 const asideStore = useAsideStore()
 
 const checkSidebarVisibility = () => {
-  if (window.innerWidth >= 768) {
+  if (window.innerWidth >= 1024) {
     asideStore.open()
   } else {
     asideStore.close()
@@ -162,6 +162,7 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
+  background-color: var(--color-stone-200);
 }
 
 #app {

@@ -99,14 +99,14 @@ watch(
 </script>
 
 <template>
-  <nav>
+  <nav class="flex justify-center items-center px-20">
     <ul class="flex space-x-8 px-4">
       <li>
         <router-link
           :to="{ name: 'Map', params: { lang: userStore.getLanguage } }"
           class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
           :class="{
-            'border-b-4 border-white text-white': $route.path === '/map',
+            '!border-secondary-300': $route.path === `/${userStore.getLanguage}/map`,
           }"
         >
           Map
@@ -117,14 +117,26 @@ watch(
           :to="{ name: 'Gallery', params: { lang: userStore.getLanguage } }"
           class="inline-block py-1 px-1 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
           :class="{
-            'border-b-4 border-white text-white': $route.path === '/gallery',
+            '!border-secondary-300': $route.path === `/${userStore.getLanguage}/gallery`,
           }"
         >
           Gallery
         </router-link>
       </li>
+      <li>
+        <router-link
+          :to="{ name: 'Help', params: { lang: userStore.getLanguage } }"
+          class="inline-block py-1 px-1 ml-5 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
+          :class="{
+            '!border-secondary-300': $route.path === `/${userStore.getLanguage}/help`,
+          }"
+        >
+          Help
+        </router-link>
+      </li>
     </ul>
   </nav>
+
   <!-- User is logged in -->
   <div
     v-if="hasUser"
@@ -154,6 +166,7 @@ watch(
       <Icon icon="material-symbols:menu-rounded" class="size-7 ml-2" color="var(--color-white)" />
     </div>
   </div>
+
   <!-- User NOT logged in -->
   <div
     v-else
