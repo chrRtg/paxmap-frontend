@@ -188,7 +188,12 @@ watch(
     </div>
   </div>
   <!-- SidePanel-->
-  <VueSidePanel v-model="isOpened" width="300px" panel-color="var(--color-neutral-800)">
+  <VueSidePanel
+    v-model="isOpened"
+    width="300px"
+    panel-color="var(--color-neutral-800)"
+    class="z-8888"
+  >
     <div class="text-white p-5 pt-25">
       <h2>configure your PaxMap experience</h2>
       <hr class="py-2 mt-2 border-t border-t-stone-400" />

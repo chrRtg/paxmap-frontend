@@ -3,8 +3,6 @@ import * as vueRouter from 'vue-router'
 import MapMain from '@/views/viewMapMain.vue'
 import MapSidebar from '@/views/viewMapSidebar.vue'
 import Gallery from '@/views/viewGallery.vue'
-import Imprint from '@/views/viewImprint.vue'
-import Help from '@/views/viewHelp.vue'
 import NotFound from '@/views/viewNotFound.vue'
 import { useUserStore } from '@/stores/userstore'
 import { useStringUtils } from '@/composables/useStringUtils'
@@ -54,8 +52,8 @@ const routes = [
     },
   },
   { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
-  { path: '/imprint', name: 'Imprint', component: Imprint },
-  { path: '/:lang(en|fr|de)/help', name: 'Help', component: Help },
+  { path: '/imprint', name: 'Imprint', component: () => import('@/views/viewImprint.vue') },
+  { path: '/:lang(en|fr|de)/help', name: 'Help', component: () => import('@/views/viewHelp.vue') },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]
 

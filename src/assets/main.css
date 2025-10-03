@@ -8,7 +8,7 @@
 }
 
 html {
-  font-size: 14px; /* or 110%, etc. */
+  font-size: 15px; /* or 110%, etc. */
 }
 
 @custom-variant dark (&:is(.dark *));
