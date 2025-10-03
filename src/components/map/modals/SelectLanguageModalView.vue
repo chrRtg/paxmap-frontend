@@ -8,7 +8,7 @@ const emit = defineEmits<{
 }>()
 
 const props = defineProps<{
-  languagelist: { id: string; name: string }[]
+  languagelist: { id: string; name: string; flag: string }[]
 }>()
 </script>
 

@@ -1,9 +1,9 @@
-import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { useModal } from 'vue-final-modal'
 import LanguageModalView from '@/components/map/modals/SelectLanguageModalView.vue'
 
 export function useLanguageComposable() {
-  const mapStore = useMapStore()
+  const userStore = useUserStore()
 
   let PDLanguages = [
     { id: 'en', name: 'English', flag: 'gb-ukm' },
@@ -16,7 +16,7 @@ export function useLanguageComposable() {
     attrs: {
       languagelist: PDLanguages,
       onSelectedlanguage(sid) {
-        mapStore.setLang(sid)
+        userStore.setLanguage(sid)
         window.location.href = import.meta.env.VITE_BASE_URL + sid + '/map'
         close()
       },

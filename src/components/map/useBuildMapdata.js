@@ -57,7 +57,7 @@ export function useBuildMapdataComposable() {
         mapCategories[ct_slug] = {
           tid: categories[key].cattype_id,
           slug: ct_slug,
-          name: categories[key]['cattype_name_' + mapStore.currentLanguage] ? categories[key]['cattype_name_' + mapStore.currentLanguage] : categories[key]['cattype_name'],
+          name: categories[key]['cattype_name_' + userStore.language] ? categories[key]['cattype_name_' + userStore.language] : categories[key]['cattype_name'],
           mapspec: categories[key].cattype_mapspec
         };
         mapCategories[ct_slug]['categories'] = new Object();
@@ -80,13 +80,13 @@ export function useBuildMapdataComposable() {
           id: categories[key].cat_id,
           type: categories[key].loc_type,
           slug: c_slug,
-          name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
+          name: categories[key]['cat_name_' + userStore.language] ? categories[key]['cat_name_' + userStore.language] : categories[key]['cat_name'],
           icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
         };
         mapStore.mapCategoriesLookup[c_slug] = {
           id: categories[key].cat_id,
           type: categories[key].loc_type,
-          name: categories[key]['cat_name_' + mapStore.currentLanguage] ? categories[key]['cat_name_' + mapStore.currentLanguage] : categories[key]['cat_name'],
+          name: categories[key]['cat_name_' + userStore.language] ? categories[key]['cat_name_' + userStore.language] : categories[key]['cat_name'],
           slug: c_slug,
           ct: ct_slug,
           icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),

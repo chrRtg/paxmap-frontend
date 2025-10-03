@@ -12,7 +12,6 @@ export const useMapStore = defineStore('map', {
     currentZoom: 13, // typical Leaflet default zoom
     /** @type {string} */
     mapname: '', // Name of the current map
-    currentLanguage: ref('de'), // current language
     basemaps: shallowRef([]), // basemap data object
     mapData: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
     mapDataFlat: shallowRef([]), // all data to be displayed on the map (markers, layers, etc.)
@@ -81,9 +80,6 @@ export const useMapStore = defineStore('map', {
     fireMarkerCreateTrigger(marker = null) {
       this.markerCreateTrigger = { trigger: !this.markerCreateTrigger.trigger, marker: marker }
     },
-    setLang(lang) {
-      this.currentLanguage = lang
-    },
   },
   getters: {
     getMap: (state) => state.map,
@@ -95,6 +91,5 @@ export const useMapStore = defineStore('map', {
     getMapCategories: (state) => state.mapCategories,
     getMapCategoriesLookup: (state) => state.mapCategoriesLookup,
     getFilterState: (state) => state.filterstate,
-    getLang: (state) => state.currentLanguage,
   },
 })

@@ -23,6 +23,7 @@ export const useUserStore = defineStore('userStore', {
       id: 0,
       name: '',
     }),
+    markervisibility: useStorage('markervisibility', 'public'), // public, guild, private
   }),
   actions: {
     setFilterState(filterstate) {
@@ -63,7 +64,10 @@ export const useUserStore = defineStore('userStore', {
     },
     setGuild(guild) {
       this.guild = guild
-    }
+    },
+    setMarkervisibility(markervisibility) {
+      this.markervisibility = markervisibility
+    },
   },
   getters: {
     getFilterState: (state) => state.filterstate,
@@ -121,6 +125,7 @@ export const useUserStore = defineStore('userStore', {
         return true
       }
     },
+    getMarkervisibility: (state) => state.markervisibility, // public, guild, private
   },
 })
 

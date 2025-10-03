@@ -8,7 +8,6 @@ import Help from '@/views/viewHelp.vue'
 import NotFound from '@/views/viewNotFound.vue'
 import { useUserStore } from '@/stores/userstore'
 import { useStringUtils } from '@/composables/useStringUtils'
-import { useMapStore } from '@/stores/mapstore'
 
 const routes = [
   // Redirect root to /map
@@ -16,9 +15,9 @@ const routes = [
   {
     path: '/map',
     redirect: () => {
-      const mapStore = useMapStore()
-      const clang = mapStore.getLang ? mapStore.getLang : 'en'
-      return `/${clang}/map`
+      const userStore = useUserStore()
+      console.log('redirect to /' + userStore.getLanguage + '/map')
+      return `/${userStore.getLanguage}/map`
     },
   },
 
@@ -45,9 +44,8 @@ const routes = [
       if (atok) {
         userStore.setAtok(rot13(atok))
       }
-      const mapStore = useMapStore()
-      const clang = mapStore.getLang ? mapStore.getLang : 'en'
-      next({ name: 'Map', params: { lang: clang } }) // or path: '/target'
+      console.log('dclogin, redirect to /' + userStore.getLanguage + '/map')
+      next({ name: 'Map', params: { lang: userStore.getLanguage } }) // or path: '/target'
     },
   },
   { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
@@ -74,10 +72,10 @@ router.beforeEach((to, from, next) => {
   const normalized = path.toLowerCase()
 
   // set language from route in store
-  const mapStore = useMapStore()
+  const userStore = useUserStore()
   const lang = to.params.lang
   if (lang) {
-    mapStore.setLang(lang)
+    userStore.setLanguage(lang)
     // i18n.global.locale.value = lang;
   }
 
