@@ -258,7 +258,12 @@ const filteredCategories = computed(() => {
             leave-to-class="max-h-0 opacity-0 overflow-hidden"
           >
             <ul v-if="expanded.has(group.tid)" class="ml-6 mt-1 text-sm">
-              <li v-for="cat in Object.values(group.categories)" :key="cat.id">
+              <li
+                v-for="cat in Object.values(group.categories).sort((a, b) =>
+                  a.name.localeCompare(b.name),
+                )"
+                :key="cat.id"
+              >
                 <FilterItem
                   :groupSlug="group.slug"
                   :categorySlug="cat.slug"
