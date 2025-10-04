@@ -44,8 +44,6 @@ export function useInitMapComposable() {
 
   /**
    * Initialize the map location and zoom based on user history
-   * ### tbd later we can inject here other location from external parameters
-   * ### tbd Laster to be enhanced by the selected server's default map
    */
   function initMapLocation() {
     const mapname = userStore.getMapHistoryCurrentMapname

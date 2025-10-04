@@ -24,7 +24,7 @@ export function useMapCRUDComposable() {
       "categorie_id": mapStore.mapCategoriesLookup[locData.c_slug].id,
       "map_id": getMapIdByTechname(mapStore.mapname),
       "pdserver_id": userStore.getServer.id,
-      //        "clan_id": currentclan_id,
+      "clan_id": userStore.getGuildId,
     })
 
     const requestOptions = {
