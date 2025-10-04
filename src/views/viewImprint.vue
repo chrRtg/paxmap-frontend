@@ -18,6 +18,12 @@ useHead({
   htmlAttrs: {
     lang: userStore.getLanguage, // <html lang="en"> (or whatever value is in lang)
   },
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://map.paxtools.info/${userStore.getLanguage}/imprint`,
+    },
+  ],
   meta: [
     { name: 'description', content: pageDescription },
     { property: 'og:type', content: 'website' },

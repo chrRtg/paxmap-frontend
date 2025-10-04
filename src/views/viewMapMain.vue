@@ -54,6 +54,27 @@ useHead({
   htmlAttrs: {
     lang: userStore.getLanguage, // <html lang="en"> (or whatever value is in lang)
   },
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://map.paxtools.info/${userStore.getLanguage}/map`,
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'en-US',
+      href: 'https://map.paxtools.info/en/map',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'de',
+      href: 'https://map.paxtools.info/de/map',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'fr',
+      href: 'https://map.paxtools.info/fr/map',
+    },
+  ],
   meta: [
     { name: 'description', content: pageDescription },
     { property: 'og:type', content: 'website' },

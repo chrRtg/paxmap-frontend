@@ -12,12 +12,33 @@ const route = useRoute()
 
 const pageTitle = 'PaxmaP - Help'
 const pageDescription =
-  'PaxmaP for Pax Dei. How to use the interactive map of Pax Dei. Find out how to navigate, filter, and share locations on PaxmaP.'
+  'PaxmaP for Pax De :: Help. How to use the interactive map of Pax Dei. Find out how to navigate, filter, and share locations on PaxmaP.'
 useHead({
   title: pageTitle,
   htmlAttrs: {
     lang: userStore.getLanguage, // <html lang="en"> (or whatever value is in lang)
   },
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://map.paxtools.info/${userStore.getLanguage}/help`,
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'en-US',
+      href: 'https://map.paxtools.info/en/help',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'de',
+      href: 'https://map.paxtools.info/de/help',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'fr',
+      href: 'https://map.paxtools.info/fr/help',
+    },
+  ],
   meta: [
     { name: 'description', content: pageDescription },
     { property: 'og:type', content: 'website' },
