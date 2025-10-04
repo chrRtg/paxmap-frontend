@@ -1,11 +1,13 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
+import { useMapHistoryComposable } from '@/components/map/useMapHistory'
 import { toast } from 'vue3-toastify'
 
 
 export function useMapCRUDComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
+  const mapHistory = useMapHistoryComposable()
 
   let lastMarker = null
 
@@ -17,6 +19,9 @@ export function useMapCRUDComposable() {
    * @throws Will show a toast error if the HTTP request fails or if there is a network error.
    */
   async function createLocation(locData) {
+    // Add anything we add also  to the history, It's very likely the user will want to add more locations of the same category
+    mapHistory.addMapHistoryEntry(locData.c_slug)
+
     const raw = JSON.stringify({
       "lon": locData.lng.toFixed(3),
       "lat": locData.lat.toFixed(3),
