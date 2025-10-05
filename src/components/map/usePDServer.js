@@ -33,6 +33,10 @@ export function usePDServerComposable() {
     }
   }
 
+  /**
+   * Check if a server is selected, if not open the server select modal
+   * (not for prerender.io)
+   */
   function pdServerCheck() {
     if ((userStore.server === null || userStore.server.id === 0) && !isPrerender) {
       pdServerSelect()
