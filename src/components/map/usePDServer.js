@@ -7,6 +7,8 @@ export function usePDServerComposable() {
   const userStore = useUserStore()
   const mapStore = useMapStore()
 
+  const isPrerender = window.navigator.userAgent.includes('Prerender') // for prerender.io expand all categories for SEO
+
   let serverlist = {}
 
   const { open, close, patchOptions } = useModal({
@@ -32,7 +34,7 @@ export function usePDServerComposable() {
   }
 
   function pdServerCheck() {
-    if (userStore.server === null || userStore.server.id === 0) {
+    if ((userStore.server === null || userStore.server.id === 0) && !isPrerender) {
       pdServerSelect()
     }
   }

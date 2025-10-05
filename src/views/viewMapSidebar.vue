@@ -22,6 +22,7 @@ const { reqestMapLocation } = useInitMapComposable()
 const { addMapHistoryEntry } = useMapHistoryComposable()
 
 const catLookup = ref(null) // data source for typeahead search
+const isPrerender = window.navigator.userAgent.includes('Prerender') // for prerender.io expand all categories for SEO
 
 // wait until the map data has been fetched from the API and processed
 watch(
@@ -257,7 +258,7 @@ const filteredCategories = computed(() => {
             leave-from-class="max-h-screen opacity-100 overflow-visible"
             leave-to-class="max-h-0 opacity-0 overflow-hidden"
           >
-            <ul v-if="expanded.has(group.tid)" class="ml-6 mt-1 text-sm">
+            <ul v-if="expanded.has(group.tid) || isPrerender" class="ml-6 mt-1 text-sm">
               <li
                 v-for="cat in Object.values(group.categories).sort((a, b) =>
                   a.name.localeCompare(b.name),
