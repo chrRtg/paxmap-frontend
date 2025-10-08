@@ -109,7 +109,7 @@ watch(
             '!border-secondary-300': $route.path === `/${userStore.getLanguage}/map`,
           }"
         >
-          Map
+          {{ $t('nav.map') }}
         </router-link>
       </li>
       <!-- <li>
@@ -131,7 +131,7 @@ watch(
             '!border-secondary-300': $route.path === `/${userStore.getLanguage}/help`,
           }"
         >
-          Help
+          {{ $t('nav.help') }}
         </router-link>
       </li>
     </ul>

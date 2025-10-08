@@ -159,7 +159,7 @@ const filteredCategories = computed(() => {
           ref="typeAhead"
           @keyup.enter="submitTypeAhead"
           id="typeahead_id"
-          placeholder="Item or location ID"
+          :placeholder="$t('mapfilter.searchtext')"
           :items="catLookup"
           @selectItem="selectItemTypeAhead"
           @onInput="onInputTypeAhead"
@@ -178,7 +178,7 @@ const filteredCategories = computed(() => {
       <!-- History START -->
       <div class="flex items-center gap-1 text-neutral-300" aria-label="Toggle category group list">
         <Icon icon="tabler:history" color="var(--color-secondary-500)" class="size-6" />
-        <h2 class="text-lg font-bold text-neutral-300">History</h2>
+        <h2 class="text-lg font-bold text-neutral-300">{{ $t('mapfilter.history') }}</h2>
       </div>
       <ul class="ml-6 mt-1 text-sm">
         <li v-for="(item, index) in userStore.getHistory" :key="index">
@@ -195,7 +195,7 @@ const filteredCategories = computed(() => {
       <!-- Preset START -->
       <div class="flex items-center gap-1 text-neutral-300 mt-2">
         <Icon icon="tabler:filter-star" color="var(--color-secondary-500)" class="size-6" />
-        <h2 class="text-lg font-bold text-neutral-300">Presets</h2>
+        <h2 class="text-lg font-bold text-neutral-300">{{ $t('mapfilter.presets') }}</h2>
       </div>
       <div>
         <PresetItem itemnum="1" />
@@ -209,7 +209,7 @@ const filteredCategories = computed(() => {
         aria-label="Toggle category group list"
       >
         <Icon icon="tabler:filter-filled" color="var(--color-secondary-500)" class="size-6" />
-        <h2 class="text-lg font-bold text-neutral-300">Filters</h2>
+        <h2 class="text-lg font-bold text-neutral-300">{{ $t('mapfilter.filter') }}</h2>
         <button>
           <PercentageIcon
             :percent="allFiltersToggleP"

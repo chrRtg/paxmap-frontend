@@ -73,13 +73,15 @@ onUnmounted(() => {
             </button>
 
             <!-- Brand -->
-            <a
-              href="#"
-              @click.prevent="asideStore.toggle()"
-              class="text-white font-bold text-xl p-2 hover:text-white/90 no-underline"
-            >
-              PaxmaP
-            </a>
+            <h1>
+              <a
+                href="#"
+                @click.prevent="asideStore.toggle()"
+                class="text-white font-bold text-xl p-2 hover:text-white/90 no-underline"
+              >
+                PaxmaP
+              </a>
+            </h1>
           </div>
           <UserMenu />
         </div>
@@ -102,27 +104,29 @@ onUnmounted(() => {
               :to="{ name: 'Imprint' }"
               class="inline-block py-1 px-1 mr-6 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
             >
-              Imprint & Privacy Policy
+              {{ $t('nav.imprint') }}
             </router-link>
 
             <strong>&copy; 2025 by RtgQuack</strong>
 
-            - All intellectual property and assets related to
-            <a
-              href="https://playpaxdei.com/en-us"
-              target="_blank"
-              class="text-gray-400 hover:text-gray-100 no-underline hover:underline hover:decoration-primary-500"
-            >
-              Pax Dei game
-            </a>
-            are reserved by
-            <a
-              href="https://themainframe.com/en/"
-              target="_blank"
-              class="text-gray-400 hover:text-gray-100 no-underline hover:underline hover:decoration-primary-500"
-            >
-              MAINFRAME INDUSTRIES </a
-            >. This site is fan-made and not affiliated with Pax Dei game or MAINFRAME.
+            <i18n-t keypath="nav.footertext">
+              <template v-slot:paxlink>
+                <a
+                  href="https://playpaxdei.com/en-us"
+                  target="_blank"
+                  class="text-gray-400 hover:text-gray-100 no-underline hover:underline hover:decoration-primary-500"
+                  >Pax Dei
+                </a>
+              </template>
+              <template v-slot:mainframelink>
+                <a
+                  href="https://themainframe.com/en/"
+                  target="_blank"
+                  class="text-gray-400 hover:text-gray-100 no-underline hover:underline hover:decoration-primary-500"
+                  >MAINFRAME INDUSTRIES</a
+                >
+              </template>
+            </i18n-t>
           </small>
         </p>
       </footer>

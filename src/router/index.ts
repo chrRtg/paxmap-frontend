@@ -6,6 +6,7 @@ import Gallery from '@/views/viewGallery.vue'
 import NotFound from '@/views/viewNotFound.vue'
 import { useUserStore } from '@/stores/userstore'
 import { useStringUtils } from '@/composables/useStringUtils'
+import i18n from '@/i18n'
 
 const routes = [
   // Redirect root to /map
@@ -79,7 +80,7 @@ router.beforeEach((to, from, next) => {
   const lang = to.params.lang
   if (lang) {
     userStore.setLanguage(lang)
-    // i18n.global.locale.value = lang;
+    i18n.global.locale.value = lang
   }
 
   if (normalized !== to.path) {

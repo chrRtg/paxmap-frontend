@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "map": "Map",
+    "help": "Help",
+    "imprint": "Imprint & Privacy Policy",
+    "footertext": "All intellectual property and assets related to {paxlink} Game are reserved by {mainframelink}. This site is fan-made and not affiliated with Pax Dei game or MAINFRAME."
+  },
+  "mapfilter": {
+    "history": "History",
+    "presets": "Presets",
+    "filter": "Filter",
+    "searchtext": "Category or location ID"
+  },
+  "user": {
+    "login_failed": "Login failed",
+    "unknown_error": "Unknown error occurred",
+    "fetch_profile_failed": "Fetch Profile failed: {msg}",
+    "welcome": "Welcome, you're logged in!",
+    "markervisibility_own": "You see only your own markers.",
+    "markervisibility_clan": "You see markers from you and your clan members.",
+    "markervisibility_all": "You see all markers, you selected no restrictions.",
+    "markervisibility_change": "You can change this in the user menu (top right)."
+  }
+}

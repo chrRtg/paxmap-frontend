@@ -10,7 +10,7 @@ import 'vue3-toastify/dist/index.css'
 // @ts-expect-error No types available
 import SimpleTypeahead from 'vue3-simple-typeahead'
 import 'vue3-simple-typeahead/dist/vue3-simple-typeahead.css' //Optional default CSS
-
+import i18n from './i18n'
 import App from './App.vue'
 import router from './router'
 import './assets/main.css'
@@ -22,6 +22,7 @@ app.use(createPinia())
 const vfm = createVfm()
 
 app.use(router)
+app.use(i18n)
 app.use(vfm)
 app.use(VueSidePanel)
 app.use(SimpleTypeahead)

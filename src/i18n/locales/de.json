@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "map": "Karte",
+    "help": "Hilfe",
+    "imprint": "Impressum & Datenschutz",
+    "footertext": "Alle Rechte und Marken in Bezug auf das Spiel {paxlink} liegen bei {mainframelink}. Diese Seite ist von Fans gemacht, steht in keiner Verbindung zu Pax Dei oder MAINFRAME."
+  },
+  "mapfilter": {
+    "history": "Verlauf",
+    "presets": "Presets",
+    "filter": "Filter",
+    "searchtext": "Kategorie- oder Standort-ID"
+  },
+  "user": {
+    "unknown_error": "Es ist ein unbekannter Fehler aufgetreten",
+    "welcome": "Willkommen, du bist eingeloggt!",
+    "fetch_profile_failed": "Profil abrufen fehlgeschlagen: {msg}",
+    "markervisibility_own": "Du siehst nur deine eigenen Markierungen.",
+    "markervisibility_clan": "Du siehst Markierungen von dir und deinen Clanmitgliedern.",
+    "markervisibility_all": "Du siehst alle Markierungen, du hast keine Einschränkungen ausgewählt.",
+    "markervisibility_change": "Dies kannst du im Benutzermenü (oben rechts) ändern.",
+    "login_failed": "Fehler bei der Anmeldung"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "map": "Carte",
+    "help": "Aide",
+    "imprint": "Imprint & Privacy Policy",
+    "footertext": "Toute la propriété intellectuelle et les actifs liés au jeu {paxlink} sont réservés par {mainframelink}. \nCe site est créé par des fans et n'est pas affilié au jeu Pax Dei ou à MAINFRAME."
+  },
+  "mapfilter": {
+    "history": "Historique",
+    "presets": "Préréglages",
+    "filter": "Filtrer",
+    "searchtext": "Catégorie ou du lieu"
+  },
+  "user": {
+    "unknown_error": "Une erreur inconnue s'est produite",
+    "welcome": "Bienvenue, vous êtes connecté !",
+    "fetch_profile_failed": "Échec de la récupération du profil : {msg}",
+    "markervisibility_own": "Vous ne voyez que vos propres marqueurs.",
+    "markervisibility_clan": "Vous voyez des marqueurs de vous et des membres de votre clan.",
+    "markervisibility_all": "Vous voyez tous les marqueurs, vous n'avez sélectionné aucune restriction.",
+    "markervisibility_change": "Vous pouvez modifier cela dans le menu utilisateur (en haut à droite).",
+    "login_failed": "La connexion a échoué"
+  }
+}
