@@ -5,16 +5,16 @@ import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
-import { getCurrentInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
 const route = useRoute()
-const { proxy } = getCurrentInstance()
+const { t } = useI18n()
 
-const pageTitle = proxy.$t('pages.help.title')
+const pageTitle = t('pages.help.title')
 const pageDescription =
-  proxy.$t('pages.help.desc')
+  t('pages.help.desc')
 useHead({
   title: pageTitle,
   htmlAttrs: {

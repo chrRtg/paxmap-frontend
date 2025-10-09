@@ -5,15 +5,15 @@ import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
-import { getCurrentInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
 const route = useRoute()
-const { proxy } = getCurrentInstance()
+const { t } = useI18n()
 
-const pageTitle = proxy.$t('pages.imprint.title')
-const pageDescription = proxy.$t('pages.imprint.desc')
+const pageTitle = t('pages.imprint.title')
+const pageDescription = t('pages.imprint.desc')
 
 useHead({
   title: pageTitle,

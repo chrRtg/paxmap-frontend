@@ -8,7 +8,7 @@ import { useMapFilterComposable } from '@/components/map/useMapFilter'
 import { usePDServerComposable } from '@/components/map/usePDServer.js'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
-import { getCurrentInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import * as L from 'leaflet'
 import 'leaflet.fullscreen'
@@ -22,10 +22,10 @@ export function useInitMapComposable() {
   const { pdServerSet } = usePDServerComposable()
   const { hideMap, renderFilterState } = useMapFilterComposable()
   const router = useRouter()
-  const { proxy } = getCurrentInstance()
+  const { t } = useI18n()
 
   /**
-   * Make the marker with the given location ID briefly "ripple" to highlight it
+   * Make the marker with the given location ID briefly "ri1ple" to highlight it
    *
    * @param {number} newLocId - The location ID to highlight
    */
@@ -278,7 +278,7 @@ export function useInitMapComposable() {
 
     const location = mapStore.mapDataFlat[locid]
     if (!location) {
-      toast.warning(proxy.$t('message.info.loc_not_found', { msg: locid }))
+      toast.warning(t('message.info.loc_not_found', { msg: locid }))
       return
     }
 
@@ -287,7 +287,7 @@ export function useInitMapComposable() {
       // if location is specific to a server and not the current selected server, switch the server
       if (location.pdserver_id && userStore.server.id !== location.pdserver_id) {
         pdServerSet(location.pdserver_id)
-        toast.info(proxy.$t('message.info.loc_switched', { msg: userStore.server.name }), {
+        toast.info(t('message.info.loc_switched', { msg: userStore.server.name }), {
           "autoClose": 10000
         })
       }

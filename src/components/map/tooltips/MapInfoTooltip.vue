@@ -7,7 +7,7 @@ import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
-import { getCurrentInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -17,7 +17,7 @@ const props = defineProps({
 })
 
 const mapStore = useMapStore()
-const { proxy } = getCurrentInstance()
+const { t } = useI18n()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
@@ -140,13 +140,13 @@ function copyToClipboard(text) {
     navigator.clipboard
       .writeText(text)
       .then(() => {
-        toast.success(proxy.$t('mapedit.info.copied'))
+        toast.success(t('mapedit.info.copied'))
       })
       .catch((err) => {
-        toast.error(proxy.$t('mapedit.error.notcopy', { msg: err }))
+        toast.error(t('mapedit.error.notcopy', { msg: err }))
       })
   } else {
-    toast.error(proxy.$t('mapedit.error.notapi'))
+    toast.error(t('mapedit.error.notapi'))
   }
   hideTooltip()
 }

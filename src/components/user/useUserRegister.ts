@@ -1,7 +1,7 @@
 import { watch, computed, onMounted } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { toast } from 'vue3-toastify'
-import { getCurrentInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 export type FormData = {
   username: string
@@ -10,7 +10,7 @@ export type FormData = {
 
 export function useUserRegisterComposable() {
   const userStore = useUserStore()
-  const { proxy } = getCurrentInstance()
+  const { t } = useI18n()
 
   // if atok changes, refetch profile
   const sAtok = computed(() => userStore.atok)
@@ -49,8 +49,8 @@ export function useUserRegisterComposable() {
       if (!response.ok) {
         const errData = await response.json()
         console.error('Login failed:', errData)
-        const errorMsg = proxy.$t('user.login_failed', {
-          msg: errData.message || proxy.$t('user.unknown_error'),
+        const errorMsg = t('user.login_failed', {
+          msg: errData.message || t('user.unknown_error'),
         })
         toast.error(errorMsg)
         clearUser()
@@ -64,7 +64,7 @@ export function useUserRegisterComposable() {
     } catch (err) {
       console.error('Fetch Profile failed: ', err)
       const errorMsg = err instanceof Error ? err.message : String(err)
-      toast.error(proxy.$t('user.fetch_profile_failed', { msg: errorMsg }))
+      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }))
       clearUser()
     }
   }
@@ -102,7 +102,7 @@ export function useUserRegisterComposable() {
       })
       if (!response.ok) {
         const errData = await response.json()
-        toast.error(proxy.$t('user.fetch_profile_failed', { msg: errData.message || '' }))
+        toast.error(t('user.fetch_profile_failed', { msg: errData.message || '' }))
         console.error('Fetch Profile failed:', errData)
         clearUser()
         return
@@ -110,11 +110,11 @@ export function useUserRegisterComposable() {
       const profileResponse = await response.json()
       // handle success (store token, redirect, etc.)
       handleProfileResponse(profileResponse)
-      toast.success(proxy.$t('user.welcome'))
+      toast.success(t('user.welcome'))
       visibilityToast()
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : String(err)
-      toast.error(proxy.$t('user.fetch_profile_failed', { msg: errorMsg }))
+      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }))
       console.error(err)
       clearUser()
     }
@@ -140,15 +140,15 @@ export function useUserRegisterComposable() {
     let msg = ''
     switch (userStore.markervisibility) {
       case 'me':
-        msg = proxy.$t('user.markervisibility_own')
+        msg = t('user.markervisibility_own')
         break
       case 'clan':
-        msg = proxy.$t('user.markervisibility_clan')
+        msg = t('user.markervisibility_clan')
         break
       default:
-        msg = proxy.$t('user.markervisibility_all')
+        msg = t('user.markervisibility_all')
     }
-    toast.info(msg + ' ' + proxy.$t('user.markervisibility_change'), {
+    toast.info(msg + ' ' + t('user.markervisibility_change'), {
       autoClose: 10000,
     })
   }

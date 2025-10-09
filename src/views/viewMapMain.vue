@@ -14,7 +14,7 @@ import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
 import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
-import { getCurrentInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
@@ -27,7 +27,7 @@ import 'leaflet-control-resetview/src/L.Control.ResetView.css'
 
 const mapStore = useMapStore() // pinia store for map state management
 const userStore = useUserStore() // pinia store for user state management
-const { proxy } = getCurrentInstance()
+const { t } = useI18n()
 const showSpinner = ref(true)
 
 const route = useRoute()
@@ -48,8 +48,8 @@ const urls = [
 const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
 
-const pageTitle = proxy.$t('pages.map.title')
-const pageDescription = proxy.$t('pages.map.desc')
+const pageTitle = t('pages.map.title')
+const pageDescription = t('pages.map.desc')
 useHead({
   title: pageTitle,
   htmlAttrs: {
@@ -109,7 +109,7 @@ async function fetchApi() {
   results.value.forEach((r, i) => {
     if (!r.success) {
       console.error(`InitMap, FetchAPI Endpoint ${i + 1} failed:`, r.error)
-      toast.error(proxy.$t('mapedit.error.http_err_fetch', { cnt: i + 1, msg: r.error.message }), {
+      toast.error(t('mapedit.error.http_err_fetch', { cnt: i + 1, msg: r.error.message }), {
         autoClose: 10000,
       })
     }
