@@ -7,6 +7,7 @@ import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
+import { getCurrentInstance } from 'vue'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -16,6 +17,7 @@ const props = defineProps({
 })
 
 const mapStore = useMapStore()
+const { proxy } = getCurrentInstance()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
@@ -138,13 +140,13 @@ function copyToClipboard(text) {
     navigator.clipboard
       .writeText(text)
       .then(() => {
-        toast.success('Location copied to clipboard')
+        toast.success(proxy.$t('mapedit.info.copied'))
       })
       .catch((err) => {
-        toast.error('Could not copy text: ', err)
+        toast.error(proxy.$t('mapedit.error.notcopy', { msg: err }))
       })
   } else {
-    toast.error('Clipboard API not supported')
+    toast.error(proxy.$t('mapedit.error.notapi'))
   }
   hideTooltip()
 }
@@ -169,11 +171,12 @@ function copyToClipboard(text) {
       </div>
       <div
         class="flex items-center justify-start text-xs text-neutral-300 bg-neutral-700 hover:bg-neutral-500"
-        title="Copy location shortlink to clipboard"
+        :title="$t('mapedit.shortlink_title')"
         @click="copyToClipboard(`${BASE_URL}map/${currentLocation.pd_id}`)"
       >
         <Icon icon="oui:copy-clipboard" width="16" height="16" class="m-1 color-primary-500" />
-        Copy Shortlink&nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
+        {{ $t('mapedit.shortlink_button') }}
+        &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
       </div>
     </div>
   </div>

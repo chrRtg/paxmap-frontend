@@ -25,13 +25,15 @@ const props = defineProps<{
         @click="emit('update:modelValue', false)"
       >
         <Icon icon="material-symbols:close" width="24" height="24" />
-        <span class="sr-only">Close popup</span>
+        <span class="sr-only">{{ $t('message.close_modal') }}</span>
       </button>
 
       <div class="p-5">
         <div class="">
-          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">your Pax Dei Server</p>
-          <p>Please select your server</p>
+          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
+            {{ $t('server.title') }}
+          </p>
+          <p>{{ $t('server.select_server') }}</p>
         </div>
         <ul class="mt-5">
           <li v-for="server in props.serverlist" :key="server.id">
@@ -45,7 +47,7 @@ const props = defineProps<{
         </ul>
 
         <div class="text-xs text-neutral-300 mt-4 p-1 px-2 bg-neutral-700">
-          Your server matters — select it to unlock player made locations.
+          {{ $t('server.why_footer') }}
         </div>
       </div>
     </div>

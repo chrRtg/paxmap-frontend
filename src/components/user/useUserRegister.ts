@@ -87,6 +87,7 @@ export function useUserRegisterComposable() {
     userStore.setUser({})
     userStore.setPermissions({})
     userStore.setRoles([])
+    userStore.setGuild([])
   }
 
   async function fetchUserProfile() {

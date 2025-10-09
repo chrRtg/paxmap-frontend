@@ -14,6 +14,7 @@ import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
 import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
+import { getCurrentInstance } from 'vue'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
@@ -26,6 +27,7 @@ import 'leaflet-control-resetview/src/L.Control.ResetView.css'
 
 const mapStore = useMapStore() // pinia store for map state management
 const userStore = useUserStore() // pinia store for user state management
+const { proxy } = getCurrentInstance()
 const showSpinner = ref(true)
 
 const route = useRoute()
@@ -46,9 +48,8 @@ const urls = [
 const { results, fetchData } = useMultiFetch(urls)
 const allData = computed(() => results.value.map((r) => r.data))
 
-const pageTitle = 'PaxmaP - Interactive Map for Pax Dei MMO'
-const pageDescription =
-  'PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.'
+const pageTitle = proxy.$t('pages.map.title')
+const pageDescription = proxy.$t('pages.map.desc')
 useHead({
   title: pageTitle,
   htmlAttrs: {
@@ -108,7 +109,9 @@ async function fetchApi() {
   results.value.forEach((r, i) => {
     if (!r.success) {
       console.error(`InitMap, FetchAPI Endpoint ${i + 1} failed:`, r.error)
-      toast.error(`InitMap, FetchAPI Endpoint ${i + 1} failed: ${r.error.message}`)
+      toast.error(proxy.$t('mapedit.error.http_err_fetch', { cnt: i + 1, msg: r.error.message }), {
+        autoClose: 10000,
+      })
     }
   })
 

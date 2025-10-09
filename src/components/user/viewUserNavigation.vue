@@ -159,7 +159,7 @@ watch(
     </div>
     <div>
       <div class="text-sm font-medium text-stone-50">{{ userStore.getUserName }}</div>
-      <div v-if="!serverName" class="text-xs text-stone-300">no server selected yet</div>
+      <div v-if="!serverName" class="text-xs text-stone-300">{{ $t('server.msg_no_server') }}</div>
       <div v-else class="text-xs text-stone-300">{{ serverName }}</div>
     </div>
     <div>
@@ -179,8 +179,8 @@ watch(
       <Icon icon="line-md:login" class="size-7 mr-1" color="var(--color-slate-100)" />
     </div>
     <div @click="doLogin">
-      <div class="text-sm font-medium text-stone-50">Login</div>
-      <div v-if="!serverName" class="text-xs text-stone-300">no server selected yet</div>
+      <div class="text-sm font-medium text-stone-50">{{ $t('login.button_login') }}</div>
+      <div v-if="!serverName" class="text-xs text-stone-300">{{ $t('server.msg_no_server') }}</div>
       <div v-else class="text-xs text-stone-300">{{ serverName }}</div>
     </div>
     <div @click="toggleSidePanel">
@@ -195,33 +195,30 @@ watch(
     class="z-8888"
   >
     <div class="text-white p-5 pt-25">
-      <h2>configure your PaxMap experience</h2>
+      <h2>{{ $t('user.config_title') }}</h2>
       <hr class="py-2 mt-2 border-t border-t-stone-400" />
 
       <button
         @click="() => doServerSelect()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-2"
       >
-        <Icon
-          icon="streamline-plump:world"
-          color="var(--color-stone-200)"
-          class="size-6 mr-2"
-        />PaxDei Server you use
+        <Icon icon="streamline-plump:world" color="var(--color-stone-200)" class="size-6 mr-2" />
+        {{ $t('server.title') }}
       </button>
 
       <button
         @click="() => doLanguageSelect()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
       >
-        <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />Your Language
+        <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />
+        {{ $t('language.title') }}
       </button>
 
       <span v-if="hasUser">
-        <h2 class="mt-7">Private- and Guild-Marker</h2>
+        <h2 class="mt-7">{{ $t('guild.menu_title') }}</h2>
         <hr class="mt-2 py-1 border-t border-t-stone-400" />
         <div class="text-xs text-neutral-400 p-1 px-2">
-          If you want to discover Pax Dei on your own or with your guild, you can hide all markers
-          that are not created by you or your guild.
+          {{ $t('guild.menu_subtitle') }}
         </div>
         <form class="mt-2 px-4 text-neutral-300">
           <!-- form with radio buttons to select between "Public Markers", "Private Markers", "Guild Markers" -->
@@ -235,7 +232,7 @@ watch(
                 v-model="userStore.markervisibility"
                 class="relative float-left -ms-[1.5rem] me-1 ml-0 mt-0.5 h-5 w-5 appearance-none rounded-full border-2 border-solid border-secondary-500 before:pointer-events-none before:absolute before:h-4 before:w-4 before:scale-0 before:rounded-full before:bg-transparent before:opacity-0 before:shadow-checkbox before:shadow-transparent before:content-[''] after:absolute after:z-[1] after:block after:h-4 after:w-4 after:rounded-full after:content-[''] checked:border-primary checked:before:opacity-[0.16] checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:h-[0.625rem] checked:after:w-[0.625rem] checked:after:rounded-full checked:after:border-primary checked:after:bg-primary checked:after:content-[''] checked:after:[transform:translate(-50%,-50%)] hover:cursor-pointer hover:before:opacity-[0.04] hover:before:shadow-black/60 focus:shadow-none focus:outline-none focus:ring-0 focus:before:scale-100 focus:before:opacity-[0.12] focus:before:shadow-black/60 focus:before:transition-[box-shadow_0.2s,transform_0.2s] checked:focus:border-primary checked:focus:before:scale-100 checked:focus:before:shadow-checkbox checked:focus:before:transition-[box-shadow_0.2s,transform_0.2s] rtl:float-right dark:border-neutral-400 dark:checked:border-secondary"
               />
-              <span class="ml-2">show all</span>
+              <span class="ml-2">{{ $t('guild.view_all') }}</span>
             </label>
             <label class="flex items-center">
               <input
@@ -245,7 +242,7 @@ watch(
                 v-model="userStore.markervisibility"
                 class="relative float-left -ms-[1.5rem] me-1 ml-0 mt-0.5 h-5 w-5 appearance-none rounded-full border-2 border-solid border-secondary-500 before:pointer-events-none before:absolute before:h-4 before:w-4 before:scale-0 before:rounded-full before:bg-transparent before:opacity-0 before:shadow-checkbox before:shadow-transparent before:content-[''] after:absolute after:z-[1] after:block after:h-4 after:w-4 after:rounded-full after:content-[''] checked:border-primary checked:before:opacity-[0.16] checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:h-[0.625rem] checked:after:w-[0.625rem] checked:after:rounded-full checked:after:border-primary checked:after:bg-primary checked:after:content-[''] checked:after:[transform:translate(-50%,-50%)] hover:cursor-pointer hover:before:opacity-[0.04] hover:before:shadow-black/60 focus:shadow-none focus:outline-none focus:ring-0 focus:before:scale-100 focus:before:opacity-[0.12] focus:before:shadow-black/60 focus:before:transition-[box-shadow_0.2s,transform_0.2s] checked:focus:border-primary checked:focus:before:scale-100 checked:focus:before:shadow-checkbox checked:focus:before:transition-[box-shadow_0.2s,transform_0.2s] rtl:float-right dark:border-neutral-400 dark:checked:border-secondary"
               />
-              <span class="ml-2">show only mine</span>
+              <span class="ml-2">{{ $t('guild.view_own') }}</span>
             </label>
             <label v-if="userStore.getGuildName" class="flex items-center">
               <input
@@ -256,35 +253,38 @@ watch(
                 class="relative float-left -ms-[1.5rem] me-1 ml-0 mt-0.5 h-5 w-5 appearance-none rounded-full border-2 border-solid border-secondary-500 before:pointer-events-none before:absolute before:h-4 before:w-4 before:scale-0 before:rounded-full before:bg-transparent before:opacity-0 before:shadow-checkbox before:shadow-transparent before:content-[''] after:absolute after:z-[1] after:block after:h-4 after:w-4 after:rounded-full after:content-[''] checked:border-primary checked:before:opacity-[0.16] checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:h-[0.625rem] checked:after:w-[0.625rem] checked:after:rounded-full checked:after:border-primary checked:after:bg-primary checked:after:content-[''] checked:after:[transform:translate(-50%,-50%)] hover:cursor-pointer hover:before:opacity-[0.04] hover:before:shadow-black/60 focus:shadow-none focus:outline-none focus:ring-0 focus:before:scale-100 focus:before:opacity-[0.12] focus:before:shadow-black/60 focus:before:transition-[box-shadow_0.2s,transform_0.2s] checked:focus:border-primary checked:focus:before:scale-100 checked:focus:before:shadow-checkbox checked:focus:before:transition-[box-shadow_0.2s,transform_0.2s] rtl:float-right dark:border-neutral-400 dark:checked:border-secondary"
               />
 
-              <span class="ml-2">show mine and my guild's</span>
+              <span class="ml-2">{{ $t('guild.view_guild') }}</span>
             </label>
           </div>
         </form>
 
-        <button
-          v-if="!userStore.hasGuild"
-          @click="() => doGuildSelect()"
-          class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
-        >
-          <Icon
-            icon="solar:shield-bold-duotone"
-            color="var(--color-stone-200)"
-            class="size-6 mr-2"
-          />
-          Select your Guild
-        </button>
-        <a
-          v-else
-          @click="() => doGuildSelect()"
-          class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-800 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
-        >
-          <Icon
-            icon="solar:shield-bold-duotone"
-            color="var(--color-stone-200)"
-            class="size-6 mr-2"
-          />
-          {{ userStore.getGuildName }}
-        </a>
+        <span v-if="userStore.hasGuildsAvail">
+          <hr class="py-2 mt-5 border-t border-t-stone-400" />
+          <button
+            v-if="!userStore.hasGuild"
+            @click="() => doGuildSelect()"
+            class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+          >
+            <Icon
+              icon="solar:shield-bold-duotone"
+              color="var(--color-stone-200)"
+              class="size-6 mr-2"
+            />
+            {{ $t('guild.button') }}
+          </button>
+          <a
+            v-else
+            @click="() => doGuildSelect()"
+            class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-800 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+          >
+            <Icon
+              icon="solar:shield-bold-duotone"
+              color="var(--color-stone-200)"
+              class="size-6 mr-2"
+            />
+            {{ userStore.getGuildName }}
+          </a>
+        </span>
       </span>
 
       <hr class="py-2 mt-5 border-t border-t-stone-400" />
@@ -294,22 +294,16 @@ watch(
         @click="() => doLogout()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 border border-solid border-primary-500 hover:bg-secondary-900 hover:border-primary-100 focus:outline-none w-full rounded-lg mt-2"
       >
-        <Icon
-          icon="icon-park-outline:bye"
-          color="var(--color-stone-200)"
-          class="size-6 mr-2"
-        />Logout
+        <Icon icon="icon-park-outline:bye" color="var(--color-stone-200)" class="size-6 mr-2" />
+        {{ $t('login.button_logout') }}
       </button>
       <button
         v-if="!hasUser"
         @click="() => doLogin()"
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-800 border border-solid border-primary-500 hover:bg-secondary-900 hover:border-primary-100 focus:outline-none w-full rounded-lg mt-2"
       >
-        <Icon
-          icon="icon-park-outline:bye"
-          color="var(--color-stone-200)"
-          class="size-6 mr-2"
-        />Login
+        <Icon icon="icon-park-outline:bye" color="var(--color-stone-200)" class="size-6 mr-2" />
+        {{ $t('login.button_login') }}
       </button>
     </div>
   </VueSidePanel>

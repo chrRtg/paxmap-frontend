@@ -5,14 +5,16 @@ import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
+import { getCurrentInstance } from 'vue'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
 const route = useRoute()
+const { proxy } = getCurrentInstance()
 
-const pageTitle = 'PaxmaP - Help'
+const pageTitle = proxy.$t('pages.help.title')
 const pageDescription =
-  'PaxmaP for Pax De :: Help. How to use the interactive map of Pax Dei. Find out how to navigate, filter, and share locations on PaxmaP.'
+  proxy.$t('pages.help.desc')
 useHead({
   title: pageTitle,
   htmlAttrs: {

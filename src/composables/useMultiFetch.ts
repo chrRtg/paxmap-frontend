@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { toast } from 'vue3-toastify'
+import { getCurrentInstance } from 'vue'
 
 export interface ApiResult {
   success: boolean
@@ -13,6 +14,7 @@ export function useMultiFetch(urls: string[]) {
   const userStore = useUserStore()
   const results = ref<ApiResult[]>([])
   const loading = ref<boolean>(false)
+  const { proxy } = getCurrentInstance() as any
 
   async function fetchData() {
     loading.value = true
@@ -40,7 +42,9 @@ export function useMultiFetch(urls: string[]) {
       // this should only catch unexpected errors
       console.error('Unexpected error in composables/useMultiFetch.ts:', err)
       const errorMessage = err instanceof Error ? err.message : String(err)
-      toast.error('Unexpected error in composables/useMultiFetch.ts: ' + errorMessage)
+      toast.error(proxy.$t('mapedit.error.http_err_multifetch', { msg: errorMessage }), {
+        autoClose: 10000,
+      })
     } finally {
       loading.value = false
     }

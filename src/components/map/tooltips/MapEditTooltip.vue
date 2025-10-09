@@ -207,7 +207,7 @@ function getLocation(locid) {
   <div
     v-if="tooltipVisible"
     ref="tooltipEl"
-    class="absolute z-[9999] text-white bg-neutral-800 w-[250px] h-auto opacity-100 visible p-2"
+    class="absolute z-[9999] text-white bg-neutral-800 w-[260px] h-auto opacity-100 visible p-2"
   >
     <div>
       <div
@@ -219,7 +219,7 @@ function getLocation(locid) {
       <div class="font-semibold text-sm mb-1">{{ currentLocation.cat_name }}</div>
       <textarea
         v-model="currentLocation.description"
-        placeholder="details..."
+        :placeholder="$t('mapedit.textbox_placeholder')"
         class="w-full text-sm p-1 text-white bg-secondary-900/60 focus:outline-none focus:ring-1 focus:ring-secondary-500"
         rows="3"
       />
@@ -232,20 +232,19 @@ function getLocation(locid) {
           <Icon
             icon="material-symbols:delete-forever-outline"
             class="size-6"
-            title="delete location"
             color="var(--color-red-400)"
-          />Delete
+          />{{ $t('message.delete') }}
         </a>
         <button
           @click.prevent="saveLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"
         >
           <Icon icon="material-symbols:save-outline" class="size-6" title="save location" />
-          Save
+          {{ $t('message.save') }}
         </button>
       </div>
       <div class="text-xs text-neutral-300 mt-2 p-1 px-2 bg-neutral-700">
-        Drag marker to his position or add some notes, then click 'save'
+        {{ $t('mapedit.edit_help') }}
       </div>
     </div>
   </div>

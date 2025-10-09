@@ -25,13 +25,15 @@ const props = defineProps<{
         @click="emit('update:modelValue', false)"
       >
         <Icon icon="material-symbols:close" width="24" height="24" />
-        <span class="sr-only">Close popup</span>
+        <span class="sr-only">{{ $t('message.close_modal') }}</span>
       </button>
 
       <div class="p-5">
         <div class="">
-          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">your Pax Dei Guild</p>
-          <p>Please select your Guild</p>
+          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
+            {{ $t('guild.your_guild') }}
+          </p>
+          <p>{{ $t('guild.select_guild') }}</p>
         </div>
         <ul class="mt-5">
           <li v-for="guild in props.guildlist" :key="guild.id">
@@ -45,7 +47,7 @@ const props = defineProps<{
         </ul>
 
         <div class="text-xs text-neutral-300 mt-4 p-1 px-2 bg-neutral-700">
-          Selecting your guild unlocks to show only guild made markers.
+          {{ $t('guild.why_footer') }}
         </div>
       </div>
     </div>

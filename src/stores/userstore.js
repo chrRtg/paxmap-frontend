@@ -132,6 +132,12 @@ export const useUserStore = defineStore('userStore', {
         return true
       }
     },
+    hasGuildsAvail(state) {
+      if (state.user.guild_list !== undefined && state.user.guild_list.length > 0) {
+        return true
+      }
+      return false
+    },
     getMarkervisibility: (state) => state.markervisibility, // public, guild, private
   },
 })

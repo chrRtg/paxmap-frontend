@@ -220,7 +220,7 @@ function mountEvents() {
   <div
     v-if="tooltipVisible"
     ref="tooltipEl"
-    class="absolute z-[9999] text-white bg-neutral-800 w-[250px] h-auto opacity-100 visible p-2"
+    class="absolute z-[9999] text-white bg-neutral-800 w-[260px] h-auto opacity-100 visible p-2"
   >
     <div>
       <div
@@ -229,10 +229,12 @@ function mountEvents() {
       >
         <Icon icon="mdi:close" width="18" height="18" />
       </div>
-      <div class="font-semibold text-sm mb-1">New &raquo;{{ categoryElem.name }}&laquo;</div>
+      <div class="font-semibold text-sm mb-1">
+        {{ $t('mapedit.new_marker') }} &raquo;{{ categoryElem.name }}&laquo;
+      </div>
       <textarea
         v-model="marker_description"
-        placeholder="details..."
+        :placeholder="$t('mapedit.textbox_placeholder')"
         class="w-full text-sm p-1 text-white bg-secondary-900/60 focus:outline-none focus:ring-1 focus:ring-secondary-500"
         rows="3"
       />
@@ -242,23 +244,19 @@ function mountEvents() {
           @click.prevent="removeMarker"
           class="flex items-center text-sm text-center text-neutral-400 underline hover:text-neutral-200"
         >
-          <Icon
-            icon="mdi:close"
-            class="size-6"
-            title="delete location"
-            color="var(--color-neutral-400)"
-          />cancel
+          <Icon icon="mdi:close" class="size-6" color="var(--color-neutral-400)" />
+          {{ $t('message.cancel') }}
         </a>
         <button
           @click.prevent="saveNewLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"
         >
           <Icon icon="material-symbols:save-outline" class="size-6" title="save location" />
-          Save
+          {{ $t('message.save') }}
         </button>
       </div>
       <div class="text-xs text-neutral-300 mt-2 p-1 px-2 bg-neutral-700">
-        <span>Drag marker to his position or add some notes, then click 'save'</span>
+        <span>{{ $t('mapedit.edit_help') }}</span>
       </div>
     </div>
   </div>

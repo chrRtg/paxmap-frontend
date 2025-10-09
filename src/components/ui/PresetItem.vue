@@ -143,7 +143,7 @@ function saveEditMode() {
       width="20"
       height="20"
       class="ml-5 text-stone-700 group-hover:text-secondary-500"
-      title="edit preset"
+      :title="$t('preset.title_edit')"
     />
     <div class="text-sm">
       <a
@@ -164,7 +164,7 @@ function saveEditMode() {
       width="20"
       height="20"
       class="ml-auto mr-1 text-stone-700 group-hover:text-secondary-500"
-      title="delete preset"
+      :title="$t('preset.title_delete')"
     />
     <iconify-icon
       @click.prevent="savePreset"
@@ -172,7 +172,7 @@ function saveEditMode() {
       width="20"
       height="20"
       class="text-stone-700 group-hover:text-secondary-500"
-      title="save current filter setting as preset"
+      :title="$t('preset.title_save')"
     />
   </div>
   <div v-else ref="preset-div" class="ml-6">

@@ -3,10 +3,11 @@ import { onMounted, onUnmounted } from 'vue'
 import { ModalsContainer } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import UserMenu from '@/components/user/viewUserNavigation.vue'
-
 import { useAsideStore } from '@/stores/aside'
+import { useUserStore } from '@/stores/userstore'
 
 const asideStore = useAsideStore()
+const userStore = useUserStore() // pinia store for user state management
 
 const checkSidebarVisibility = () => {
   if (window.innerWidth >= 1024) {
@@ -101,7 +102,7 @@ onUnmounted(() => {
         <p class="mb-0">
           <small>
             <router-link
-              :to="{ name: 'Imprint' }"
+              :to="{ name: 'Imprint', params: { lang: userStore.getLanguage } }"
               class="inline-block py-1 px-1 mr-6 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
             >
               {{ $t('nav.imprint') }}

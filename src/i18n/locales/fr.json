@@ -2,23 +2,115 @@
   "nav": {
     "map": "Carte",
     "help": "Aide",
-    "imprint": "Imprint & Privacy Policy",
-    "footertext": "Toute la propriété intellectuelle et les actifs liés au jeu {paxlink} sont réservés par {mainframelink}. \nCe site est créé par des fans et n'est pas affilié au jeu Pax Dei ou à MAINFRAME."
+    "imprint": "Mentions & Vie privée",
+    "footertext": "Tous les droits et marques liés au jeu {paxlink} appartiennent à {mainframelink}. Ce site est fait par des fans et n'est pas affilié à Pax Dei ou MAINFRAME."
   },
   "mapfilter": {
     "history": "Historique",
     "presets": "Préréglages",
     "filter": "Filtrer",
-    "searchtext": "Catégorie ou du lieu"
+    "searchtext": "ID de catégorie ou de lieu"
   },
   "user": {
-    "unknown_error": "Une erreur inconnue s'est produite",
-    "welcome": "Bienvenue, vous êtes connecté !",
-    "fetch_profile_failed": "Échec de la récupération du profil : {msg}",
-    "markervisibility_own": "Vous ne voyez que vos propres marqueurs.",
-    "markervisibility_clan": "Vous voyez des marqueurs de vous et des membres de votre clan.",
-    "markervisibility_all": "Vous voyez tous les marqueurs, vous n'avez sélectionné aucune restriction.",
-    "markervisibility_change": "Vous pouvez modifier cela dans le menu utilisateur (en haut à droite).",
-    "login_failed": "La connexion a échoué"
+    "unknown_error": "Oups, une erreur inconnue est survenue",
+    "welcome": "Bienvenue, tu es connecté !",
+    "fetch_profile_failed": "Impossible de récupérer le profil : {msg}",
+    "markervisibility_own": "Tu vois seulement tes propres lieux.",
+    "markervisibility_clan": "Tu vois les lieux de toi et de ton clan.",
+    "markervisibility_all": "Tu vois tout, aucune restriction choisie.",
+    "markervisibility_change": "Tu peux changer ça dans le menu en haut à droite.",
+    "login_failed": "Erreur de connexion",
+    "config_title": "Personnalise ton expérience PaxmaP"
+  },
+  "login": {
+    "login_with_discord": "Continuer avec Discord",
+    "password": "Mot de passe",
+    "submit": "Connexion avec pseudo et mot de passe",
+    "title": "PaxmaP - Connexion",
+    "username": "Pseudo",
+    "button_login": "Entrer",
+    "button_logout": "Déco"
+  },
+  "message": {
+    "close_modal": "Fermer",
+    "cancel": "Annuler",
+    "delete": "Suppr.",
+    "save": "Sauver",
+    "error": {
+      "title": "Oups"
+    },
+    "info": {
+      "loc_not_found": "Lieu ID {msg} introuvable",
+      "loc_switched": "Serveur changé sur {msg} pour afficher le lieu demandé"
+    }
+  },
+  "guild": {
+    "select_guild": "Choisis ta guilde",
+    "why_footer": "Si tu choisis ta guilde, seuls les lieux créés par toi ou ta guilde seront affichés.",
+    "your_guild": "Ta guilde Pax Dei",
+    "button": "Choisis ta guilde",
+    "menu_subtitle": "Pour explorer Pax Dei seul ou avec ta guilde, tu peux cacher les lieux qui ne viennent pas de toi ou ta guilde.",
+    "menu_title": "Visibilité des lieux",
+    "view_all": "tout",
+    "view_guild": "moi + ma guilde",
+    "view_own": "juste moi"
+  },
+  "language": {
+    "current_language": "Langue actuelle",
+    "select": "Choisis ta langue",
+    "title": "Ta langue"
+  },
+  "mapedit": {
+    "add_marker": "Ajouter sur la carte",
+    "edit_marker": "Modifier le lieu",
+    "edit_help": "Déplace le marqueur, ajoute une note et clique sur « Sauver ».",
+    "error": {
+      "notapi": "API presse-papiers non supportée",
+      "notcopy": "Impossible de copier : {msg}",
+      "http_create_err": "Erreur HTTP en créant le lieu ! Statut : {msg}",
+      "http_create_err_unspec": "Échec de l’enregistrement du nouveau lieu &raquo;{msg}&laquo;",
+      "http_delete_err": "Erreur HTTP en supprimant le lieu ! Statut : {msg}",
+      "http_delete_err_unspec": "Échec de la suppression du lieu &raquo;{msg}&laquo;",
+      "http_err_fetch": "InitMap, échec du fetchAPI {cnt} : {msg}",
+      "http_err_multifetch": "Erreur inattendue dans composables/useMultiFetch.ts : {msg}",
+      "http_update_err": "Erreur HTTP en mettant à jour le lieu ! Statut : {msg}",
+      "http_update_err_unspec": "Échec de l’enregistrement du lieu mis à jour &raquo;{msg}&laquo;"
+    },
+    "info": {
+      "copied": "Lien court copié dans le presse-papiers",
+      "location_created": "Lieu créé avec succès !",
+      "location_deleted": "Lieu supprimé avec succès !",
+      "location_updated": "Lieu mis à jour avec succès !"
+    },
+    "shortlink_button": "Copier le lien",
+    "shortlink_title": "Copier le lien du lieu dans le presse-papiers",
+    "new_marker": "Nouveau :",
+    "textbox_placeholder": "Ajoute une note..."
+  },
+  "preset": {
+    "title_delete": "Supprimer ce préréglage",
+    "title_edit": "Modifier ce préréglage",
+    "title_save": "Sauver les filtres comme préréglage"
+  },
+  "server": {
+    "select_server": "Choisis ton serveur",
+    "title": "Ton serveur Pax Dei",
+    "why_footer": "Ton serveur est important – choisis-le pour voir les lieux créés dessus (clans, villes, lieux, ...)",
+    "menu_title": "Serveur Pax Dei utilisé",
+    "msg_no_server": "Pas encore de serveur choisi"
+  },
+  "pages": {
+    "help": {
+      "desc": "PaxmaP pour Pax Dei :: Aide. Comment utiliser la carte interactive pour Pax Dei. Découvre comment naviguer, filtrer les lieux et partager avec tes amis.",
+      "title": "PaxmaP - Aide"
+    },
+    "map": {
+      "desc": "PaxmaP est la carte interactive ultime du MMO Pax Dei. Découvre les lieux, ressources et secrets à Merrie, Kerys, Inis Gallia, Lyonesse et Ancien.",
+      "title": "PaxmaP – Carte interactive du MMO Pax Dei"
+    },
+    "imprint": {
+      "desc": "Mentions légales et politique de confidentialité pour PaxmaP. PaxmaP est la carte interactive ultime du MMO Pax Dei.",
+      "title": "PaxmaP - Mentions légales & vie privée"
+    }
   }
 }

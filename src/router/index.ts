@@ -53,7 +53,11 @@ const routes = [
     },
   },
   { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
-  { path: '/imprint', name: 'Imprint', component: () => import('@/views/viewImprint.vue') },
+  {
+    path: '/:lang(en|fr|de)/imprint',
+    name: 'Imprint',
+    component: () => import('@/views/viewImprint.vue'),
+  },
   { path: '/:lang(en|fr|de)/help', name: 'Help', component: () => import('@/views/viewHelp.vue') },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]

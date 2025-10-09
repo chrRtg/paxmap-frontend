@@ -5,11 +5,57 @@
     "imprint": "Imprint & Privacy Policy",
     "footertext": "All intellectual property and assets related to {paxlink} Game are reserved by {mainframelink}. This site is fan-made and not affiliated with Pax Dei game or MAINFRAME."
   },
+  "pages": {
+    "help": {
+      "title": "PaxmaP - Help",
+      "desc": "PaxmaP for Pax Dei :: Help. How to use the interactive map of Pax Dei. Find out how to navigate, filter, and share locations on PaxmaP."
+    },
+    "map": {
+      "title": "PaxmaP - Interactive Map for Pax Dei MMO",
+      "desc": "PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien."
+    },
+    "imprint": {
+      "title": "PaxmaP - Imprint and Privacy Policy",
+      "desc": "Imprint and Privacy Policy for PaxmaP. PaxmaP is the ultimate interactive map for the Pax Dei MMO."
+    }
+  },
   "mapfilter": {
     "history": "History",
     "presets": "Presets",
     "filter": "Filter",
     "searchtext": "Category or location ID"
+  },
+  "preset": {
+    "title_save": "save current filter setting as preset",
+    "title_delete": "Delete this preset",
+    "title_edit": "Edit this preset"
+  },
+  "mapedit": {
+    "add_marker": "Add to map",
+    "edit_marker": "Edit Marker",
+    "shortlink_button": "Copy shortlink",
+    "shortlink_title": "Copy location shortlink to clipboard",
+    "edit_help": " Drag marker to his position or some notes, then click 'save'",
+    "new_marker": "New:",
+    "textbox_placeholder": "Add some notes...",
+    "info": {
+      "copied": "Location shortlink copied to clipboard",
+      "location_created": "Location created successfully!",
+      "location_updated": "Location updated successfully!",
+      "location_deleted": "Location deleted successfully!"
+    },
+    "error": {
+      "notcopy": "Could not copy text: {msg}",
+      "notapi": "Clipboard API not supported",
+      "http_create_err": "HTTP error on create location! Status: {msg}",
+      "http_create_err_unspec": "Error while saving your new marker &raquo;{msg}&laquo;",
+      "http_update_err": "HTTP error on update location! Status: {msg}",
+      "http_update_err_unspec": "Error while saving your updated marker &raquo;{msg}&laquo;",
+      "http_delete_err": "HTTP error on delete location! Status: {msg}",
+      "http_delete_err_unspec": "Error while deleting your marker &raquo;{msg}&laquo;",
+      "http_err_multifetch": "Unexpected error in composables/useMultiFetch.ts: {msg}",
+      "http_err_fetch": "InitMap, FetchAPI Endpoint {cnt} failed: {msg}"
+    }
   },
   "user": {
     "login_failed": "Login failed",
@@ -19,6 +65,52 @@
     "markervisibility_own": "You see only your own markers.",
     "markervisibility_clan": "You see markers from you and your clan members.",
     "markervisibility_all": "You see all markers, you selected no restrictions.",
-    "markervisibility_change": "You can change this in the user menu (top right)."
+    "markervisibility_change": "You can change this in the user menu (top right).",
+    "config_title": "configure your PaxmaP experience"
+  },
+  "guild": {
+    "button": "Select your Guild",
+    "menu_title": "Private- and Guild-Marker",
+    "menu_subtitle": "If you want to discover Pax Dei on your own or with your guild, you can hide all markers that are not created by you or your guild.",
+    "view_own": "show onyl mine",
+    "view_guild": "show mine and my guild's",
+    "view_all": "show all",
+    "your_guild": "your Pax Dei Guild",
+    "select_guild": "Please select your Guild",
+    "why_footer": "Selecting your guild unlocks to show only guild made markers."
+  },
+  "server": {
+    "menu_title": "Pax Dei Server you use",
+    "title": "your Pax Dei Server",
+    "select_server": "Please select your server",
+    "why_footer": "Your server matters — select it to unlock player made locations.",
+    "msg_no_server": "No server selected yet"
+  },
+  "language": {
+    "title": "Your Language",
+    "select": "Please select your Language",
+    "current_language": "Current Language"
+  },
+  "login": {
+    "button_login": "Login",
+    "button_logout": "Logout",
+    "title": "PaxmaP - Login",
+    "login_with_discord": "Continue with Discord",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Login with username and password"
+  },
+  "message": {
+    "close_modal": "Close popup",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "info": {
+      "loc_not_found": "Location ID {msg} not found",
+      "loc_switched": "Server switched to {msg} to show requested server specific location"
+    },
+    "error": {
+      "title": "Error"
+    }
   }
 }

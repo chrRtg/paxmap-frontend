@@ -24,13 +24,13 @@ const props = defineProps<{
         @click="emit('update:modelValue', false)"
       >
         <Icon icon="material-symbols:close" width="24" height="24" />
-        <span class="sr-only">Close popup</span>
+        <span class="sr-only">{{ $t('message.close_modal') }}</span>
       </button>
 
       <div class="p-5">
         <div class="">
           <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">your Pax Dei Server</p>
-          <p>Please select your Language</p>
+          <p>{{ $t('language.select') }}</p>
         </div>
         <ul class="mt-5">
           <li v-for="language in props.languagelist" :key="language.id">
@@ -48,10 +48,6 @@ const props = defineProps<{
             </button>
           </li>
         </ul>
-
-        <div class="text-xs text-neutral-300 mt-4 p-1 px-2 bg-neutral-700">
-          Your server matters — select it to unlock player made locations.
-        </div>
       </div>
     </div>
   </VueFinalModal>

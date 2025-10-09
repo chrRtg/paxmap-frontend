@@ -5,7 +5,7 @@ import { ref, computed } from 'vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
-import { Icon } from '@iconify/vue'
+import 'iconify-icon'
 
 const { toggleCategory } = useMapFilterComposable()
 
@@ -60,12 +60,14 @@ defineProps({
       class="text-neutral-300 hover:underline hover:decoration-dotted hover:decoration-primary-500"
       >{{ name }}</a
     >
-    <Icon
+    <iconify-icon
       v-if="(userCanCreate && ltype === 'location') || userIsAdmin"
+      @click.prevent="mapStore.fireLocationCreateTrigger(groupSlug, categorySlug)"
       icon="uil:plus"
-      :color="iconColor"
-      class="size-6 ml-auto"
-      @click="mapStore.fireLocationCreateTrigger(groupSlug, categorySlug)"
+      width="20"
+      height="20"
+      class="size-6 ml-auto text-stone-700 hover:text-secondary-500"
+      :title="$t('mapedit.add_marker')"
     />
   </div>
 </template>

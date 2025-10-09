@@ -2,12 +2,14 @@ import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory'
 import { toast } from 'vue3-toastify'
+import { getCurrentInstance } from 'vue'
 
 
 export function useMapCRUDComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const mapHistory = useMapHistoryComposable()
+  const { proxy } = getCurrentInstance()
 
   let lastMarker = null
 
@@ -46,12 +48,12 @@ export function useMapCRUDComposable() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations`, requestOptions);
       if (!response.ok) {
-        toast.error(`HTTP error on create location! Status: ${response.status}`, { "autoClose": 10000 })
+        toast.error(proxy.$t('mapedit.error.http_create_err', { msg: response.status }), { "autoClose": 10000 })
       }
       const result = await response.text();
       createLocationCallback(result);
     } catch (error) {
-      toast.error(`Error while saving your new marker &raquo;${error.message}&laquo;`, { "autoClose": 10000 });
+      toast.error(proxy.$t('mapedit.error.http_create_err_unspec', { msg: error.message }), { "autoClose": 10000 });
     }
   }
 
@@ -65,7 +67,7 @@ export function useMapCRUDComposable() {
     // Optionally parse result if it's JSON
     const data = JSON.parse(result);
     if (data.location) {
-      toast.success('Location created successfully!')
+      toast.success(proxy.$t('mapedit.info.location_created'), { "autoClose": 10000 });
       mapStore.fireMarkerCreateTrigger(data.location)
     }
   }
@@ -101,12 +103,12 @@ export function useMapCRUDComposable() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
       if (!response.ok) {
-        toast.error(`HTTP error on update location! Status: ${response.status}`, { "autoClose": 10000 })
+        toast.error(proxy.$t('mapedit.error.http_update_err', { msg: response.status }), { "autoClose": 10000 })
       }
       const result = await response.text();
       updateLocationCallback(result);
     } catch (error) {
-      toast.error(`Error while saving your updated marker &raquo;${error.message}&laquo;`, { "autoClose": 10000 });
+      toast.error(proxy.$t('mapedit.error.http_update_err_unspec', { msg: error.message }), { "autoClose": 10000 });
     }
   }
 
@@ -119,7 +121,7 @@ export function useMapCRUDComposable() {
     // Optionally parse result if it's JSON
     const data = JSON.parse(result);
     if (data.id) {
-      toast.success('Location updated successfully!')
+      toast.success(proxy.$t('mapedit.info.location_updated'));
       // update the map store data
       mapStore.mapDataFlat[data.id].description = data.description
       mapStore.mapDataFlat[data.id].lat = data.lat
@@ -148,12 +150,12 @@ export function useMapCRUDComposable() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
       if (!response.ok) {
-        toast.error(`HTTP error on delete location! Status: ${response.status}`, { "autoClose": 10000 })
+        toast.error(proxy.$t('mapedit.error.http_delete_err', { msg: response.status }), { "autoClose": 10000 })
       }
       const result = await response.text();
       deleteLocationCallback(result);
     } catch (error) {
-      toast.error(`Error while deleting a location &raquo;${error.message}&laquo;`, { "autoClose": 10000 });
+      toast.error(proxy.$t('mapedit.error.http_delete_err_unspec', { msg: error.message }), { "autoClose": 10000 });
     }
 
   }
@@ -165,7 +167,7 @@ export function useMapCRUDComposable() {
   function deleteLocationCallback(result) {
     const data = JSON.parse(result);
     if (data.id) {
-      toast.success('Location deleted successfully!')
+      toast.success(proxy.$t('mapedit.info.location_deleted'));
       mapStore.map.removeLayer(lastMarker);
       delete mapStore.mapDataFlat[data.id]
     }

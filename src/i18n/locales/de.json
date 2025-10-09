@@ -15,10 +15,102 @@
     "unknown_error": "Es ist ein unbekannter Fehler aufgetreten",
     "welcome": "Willkommen, du bist eingeloggt!",
     "fetch_profile_failed": "Profil abrufen fehlgeschlagen: {msg}",
-    "markervisibility_own": "Du siehst nur deine eigenen Markierungen.",
-    "markervisibility_clan": "Du siehst Markierungen von dir und deinen Clanmitgliedern.",
-    "markervisibility_all": "Du siehst alle Markierungen, du hast keine Einschränkungen ausgewählt.",
+    "markervisibility_own": "Du siehst nur deine eigenen Standorte.",
+    "markervisibility_clan": "Du siehst Standorte von dir und deinen Clanmitgliedern.",
+    "markervisibility_all": "Du siehst alle Standorte, du hast keine Einschränkungen ausgewählt.",
     "markervisibility_change": "Dies kannst du im Benutzermenü (oben rechts) ändern.",
-    "login_failed": "Fehler bei der Anmeldung"
+    "login_failed": "Fehler bei der Anmeldung",
+    "config_title": "Konfiguriere dein PaxmaP-Erlebnis"
+  },
+  "login": {
+    "login_with_discord": "Weiter mit Discord",
+    "password": "Passwort",
+    "submit": "Mit Benutzername und Passwort anmelden",
+    "title": "PaxmaP - Login",
+    "username": "Benutzername",
+    "button_login": "Login",
+    "button_logout": "Abmelden"
+  },
+  "message": {
+    "close_modal": "Popup schließen",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "save": "Speichern",
+    "error": {
+      "title": "Fehler"
+    },
+    "info": {
+      "loc_not_found": "Standort-ID {msg} nicht gefunden",
+      "loc_switched": "Server auf {msg} umgeschaltet, um den angeforderten serverspezifischen Standort anzuzeigen"
+    }
+  },
+  "guild": {
+    "select_guild": "Bitte wähle deine Gilde aus",
+    "why_footer": "Wenn du deine Gilde auswählst, kannst du nur von dir und deiner Gilde erstellte Standorte anzeigen lassen.",
+    "your_guild": "Eure Pax Dei Gilde",
+    "button": "Wähle deine Gilde aus",
+    "menu_subtitle": "Wenn du Pax Dei alleine oder mit deiner Gilde entdecken möchtest, kannst du alle Standorte ausblenden, die nicht von dir oder deiner Gilde erstellt wurden.",
+    "menu_title": "Sichtbarkeit von Standorten",
+    "view_all": "alle",
+    "view_guild": "meine und die meiner Gilde",
+    "view_own": "nur meine"
+  },
+  "language": {
+    "current_language": "Aktuelle Sprache",
+    "select": "Bitte wähle deine Sprache aus",
+    "title": "Deine Sprache"
+  },
+  "mapedit": {
+    "add_marker": "Zur Karte hinzufügen",
+    "edit_marker": "Standort bearbeiten",
+    "edit_help": "Ziehe den Marker an seine Position, füge Notizen hinzu und klicke dann auf „Speichern“.",
+    "error": {
+      "notapi": "Zwischenablage-API wird nicht unterstützt",
+      "notcopy": "Text konnte nicht kopiert werden: {msg}",
+      "http_create_err": "HTTP-Fehler beim Anlegen eines Standorts! Status: {msg}",
+      "http_create_err_unspec": "Fehler beim Speichern deines neuen Standorts &raquo;{msg}&laquo;",
+      "http_delete_err": "HTTP-Fehler beim Löschen eines Standorts! Status: {msg}",
+      "http_delete_err_unspec": "Fehler beim Löschen deines Standorts &raquo;{msg}&laquo;",
+      "http_err_fetch": "InitMap, FetchAPI Endpunkt {cnt} fehlgeschlagen: {msg}",
+      "http_err_multifetch": "Unerwarteter Fehler in composables/useMultiFetch.ts: {msg}",
+      "http_update_err": "HTTP-Fehler beim Aktualisieren des Standorts! Status: {msg}",
+      "http_update_err_unspec": "Fehler beim Speichern deines aktualisierten Standorts &raquo;{msg}&laquo;"
+    },
+    "info": {
+      "copied": "Standort-Shortlink in die Zwischenablage kopiert",
+      "location_created": "Standort erfolgreich erstellt!",
+      "location_deleted": "Standort erfolgreich gelöscht!",
+      "location_updated": "Standort erfolgreich aktualisiert!"
+    },
+    "shortlink_button": "Kurzlink kopieren",
+    "shortlink_title": "Standort-Shortlink in die Zwischenablage kopieren",
+    "new_marker": "Neu:",
+    "textbox_placeholder": "Füge einige Notizen hinzu ..."
+  },
+  "preset": {
+    "title_delete": "Lösche diese Voreinstellung",
+    "title_edit": "Bearbeite diese Voreinstellung",
+    "title_save": "Speichere die aktuelle Filtereinstellung als Voreinstellung"
+  },
+  "server": {
+    "select_server": "Bitte wähle deinen Server aus",
+    "title": "Dein Pax Dei Server",
+    "why_footer": "Dein Server ist wichtig – wähle ihn aus, um nur auf diesem Server erstellte Orte freizuschalten. (Clans, Städte, Sehenswürdigkeiten, ...)",
+    "menu_title": "Pax Dei Server, den du verwendest",
+    "msg_no_server": "Noch kein Server ausgewählt"
+  },
+  "pages": {
+    "help": {
+      "desc": "PaxmaP für Pax Dei :: Hilfe. So verwendest du die interaktive Karte für Pax Dei. Erfahre, wie du auf PaxmaP navigierst, nach Standorten filterst und diese mit deinen Freunden teilst.",
+      "title": "PaxmaP - Hilfe"
+    },
+    "map": {
+      "desc": "PaxmaP ist die ultimative interaktive Karte für das Pax Dei MMO. Entdecke Orte, Ressourcen und Geheimnisse in Merrie, Kerys, Inis Gallia, Lyonesse und Ancien.",
+      "title": "PaxmaP – Interaktive Karte für Pax Dei MMO"
+    },
+    "imprint": {
+      "desc": "Impressum und Datenschutzerklärung für PaxmaP. PaxmaP ist die ultimative interaktive Karte für das Pax Dei MMO.",
+      "title": "PaxmaP - Impressum und Datenschutzerklärung"
+    }
   }
 }
