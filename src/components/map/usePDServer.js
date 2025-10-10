@@ -7,7 +7,9 @@ export function usePDServerComposable() {
   const userStore = useUserStore()
   const mapStore = useMapStore()
 
-  const isPrerender = window.navigator.userAgent.includes('Prerender') // for prerender.io expand all categories for SEO
+  const isPrerender =
+    window.navigator.userAgent.includes('Prerender') ||
+    window.navigator.userAgent.includes('page-replica') // for prerender.io expand all categories for SEO
 
   let serverlist = {}
 

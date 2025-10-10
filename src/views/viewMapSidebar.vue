@@ -22,7 +22,9 @@ const { reqestMapLocation } = useInitMapComposable()
 const { addMapHistoryEntry } = useMapHistoryComposable()
 
 const catLookup = ref(null) // data source for typeahead search
-const isPrerender = window.navigator.userAgent.includes('Prerender') // for prerender.io expand all categories for SEO
+const isPrerender =
+  window.navigator.userAgent.includes('Prerender') ||
+  window.navigator.userAgent.includes('page-replica') // for prerender.io expand all categories for SEO
 
 // wait until the map data has been fetched from the API and processed
 watch(
