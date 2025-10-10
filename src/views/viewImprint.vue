@@ -4,8 +4,8 @@ import { onActivated } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useRoute } from 'vue-router'
-import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
@@ -25,20 +25,45 @@ useHead({
       rel: 'canonical',
       href: `https://map.paxtools.info/${userStore.getLanguage}/imprint`,
     },
+    {
+      rel: 'alternate',
+      hreflang: 'en-US',
+      href: 'https://map.paxtools.info/en/imprint',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'de',
+      href: 'https://map.paxtools.info/de/imprint',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'fr',
+      href: 'https://map.paxtools.info/fr/imprint',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'es',
+      href: 'https://map.paxtools.info/es/imprint',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'pl',
+      href: 'https://map.paxtools.info/pl/imprint',
+    },
   ],
   meta: [
     { name: 'description', content: pageDescription },
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: pageTitle },
     { property: 'og:description', content: pageDescription },
-    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.png` },
+    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.jpg` },
     { property: 'og:image:height', content: '630' },
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:alt', content: pageTitle },
     { property: 'og:url', content: `${window.location.origin}${route.path}` },
     { name: 'twitter:title', content: pageTitle },
     { name: 'twitter:description', content: pageDescription },
-    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.png` },
+    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.jpg` },
     { name: 'twitter:image:alt', content: pageTitle },
     { name: 'twitter:image:width', content: '1200' },
     { name: 'twitter:image:height', content: '630' },
@@ -52,6 +77,7 @@ onActivated(() => {
 </script>
 
 <template>
+  <!-- ### ENGLISH VERSION ### -->
   <div v-if="userStore.getLanguage === 'en'" class="overflow-auto p-5">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div>
@@ -181,6 +207,96 @@ onActivated(() => {
           données peuvent être enregistrées pour nous aider à le résoudre. Aucune donnée privée
           n'est collectée dans ce processus. En cas d'incident de sécurité, toutes les données
           disponibles peuvent être collectées pour sécuriser les preuves.
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ### SPANISH VERSION ### -->
+  <div v-if="userStore.getLanguage === 'es'" class="overflow-auto p-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div>
+        <h2>Aviso legal</h2>
+        <div class="mb-4"><strong>Propietario del sitio web</strong><br />RtgQuack</div>
+        <div class="mb-4">
+          <strong>Contacto</strong><br />Email: rtgquack (at) paxtools (dot) info
+        </div>
+        <div class="mb-4">
+          <strong>Nota</strong><br />Toda la propiedad intelectual y los activos relacionados con
+          Pax Dei pertenecen a MAINFRAME INDUSTRIES. Este sitio está hecho por fans y no está
+          afiliado con Pax Dei o MAINFRAME.
+        </div>
+      </div>
+      <div>
+        <h2>Política de privacidad</h2>
+        <div class="mb-4">Al usar nuestro sitio web, aceptas esta Política de privacidad.</div>
+        <div class="mb-4">
+          <strong>Recopilación de datos</strong><br />PaxmaP no utiliza cookies de seguimiento y no
+          almacena ni rastrea información personal.
+        </div>
+        <div class="mb-4">
+          <strong>Minimización de datos</strong><br />Almacenamos la menor cantidad de datos
+          posible.
+          <ul>
+            <li>Si inicias sesión, tu nombre de usuario se almacena en nuestro servidor.</li>
+            <li>Las ubicaciones que agregues están vinculadas a tu registro de usuario.</li>
+            <li>
+              Los filtros, el historial, los ajustes predefinidos, la membresía del gremio, el
+              idioma y la configuración se almacenan solo en tu navegador
+            </li>
+          </ul>
+        </div>
+        <div class="mb-4">
+          <strong>Archivos de registro</strong><br />Nuestro servidor web registra las solicitudes,
+          incluida tu dirección IP, en archivos de registro. Si ocurre un problema, algunos datos
+          pueden guardarse para ayudarnos a solucionarlo. No se recopilan datos privados en este
+          proceso. En caso de un incidente de seguridad, todos los datos disponibles pueden
+          recopilarse para asegurar evidencia.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ### POLISH VERSION ### -->
+  <div v-if="userStore.getLanguage === 'pl'" class="overflow-auto p-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div>
+        <h2>Informacje prawne</h2>
+        <div class="mb-4"><strong>Właściciel strony</strong><br />RtgQuack</div>
+        <div class="mb-4">
+          <strong>Kontakt</strong><br />Email: rtgquack (at) paxtools (dot) info
+        </div>
+        <div class="mb-4">
+          <strong>Uwaga</strong><br />Wszystkie prawa własności intelektualnej i zasoby związane z
+          Pax Dei należą do MAINFRAME INDUSTRIES. Ta strona jest stworzona przez fanów i nie jest
+          powiązana z Pax Dei ani MAINFRAME.
+        </div>
+      </div>
+      <div>
+        <h2>Polityka prywatności</h2>
+        <div class="mb-4">Korzystając z naszej strony, zgadzasz się z tą Polityką prywatności.</div>
+        <div class="mb-4">
+          <strong>Zbieranie danych</strong><br />PaxmaP nie używa plików cookie śledzących i nie
+          przechowuje ani nie śledzi danych osobowych.
+        </div>
+        <div class="mb-4">
+          <strong>Minimalizacja danych</strong><br />Przechowujemy jak najmniej danych.
+          <ul>
+            <li>
+              Jeśli się zalogujesz, twoja nazwa użytkownika jest przechowywana na naszym serwerze.
+            </li>
+            <li>Lokalizacje, które dodajesz, są powiązane z twoim kontem użytkownika.</li>
+            <li>
+              Filtry, historia, ustawienia wstępne, członkostwo w gildii, język i ustawienia są
+              przechowywane tylko w twojej przeglądarce
+            </li>
+          </ul>
+        </div>
+        <div class="mb-4">
+          <strong>Pliki dziennika</strong><br />Nasz serwer internetowy rejestruje żądania, w tym
+          twój adres IP, w plikach dziennika. Jeśli wystąpi problem, niektóre dane mogą zostać
+          zapisane, aby pomóc nam go rozwiązać. W tym procesie nie są zbierane żadne dane prywatne.
+          W przypadku incydentu bezpieczeństwa wszystkie dostępne dane mogą zostać zebrane w celu
+          zabezpieczenia dowodów.
         </div>
       </div>
     </div>

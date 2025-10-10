@@ -9,6 +9,8 @@ export function useLanguageComposable() {
     { id: 'en', name: 'English', flag: 'gb-ukm' },
     { id: 'fr', name: 'Français', flag: 'fr' },
     { id: 'de', name: 'Deutsch', flag: 'de' },
+    { id: 'es', name: 'Español', flag: 'es' },
+    { id: 'pl', name: 'Polski', flag: 'pl' },
   ]
 
   const { open, close, patchOptions } = useModal({

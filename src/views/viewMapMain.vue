@@ -9,12 +9,12 @@ import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
-import { useHead } from '@unhead/vue'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
 import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
 import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
 
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
@@ -75,20 +75,30 @@ useHead({
       hreflang: 'fr',
       href: 'https://map.paxtools.info/fr/map',
     },
+    {
+      rel: 'alternate',
+      hreflang: 'es',
+      href: 'https://map.paxtools.info/es/map',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'pl',
+      href: 'https://map.paxtools.info/pl/map',
+    },
   ],
   meta: [
     { name: 'description', content: pageDescription },
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: pageTitle },
     { property: 'og:description', content: pageDescription },
-    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.png` },
+    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.jpg` },
     { property: 'og:image:height', content: '630' },
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:alt', content: pageTitle },
     { property: 'og:url', content: `${window.location.origin}${route.path}` },
     { name: 'twitter:title', content: pageTitle },
     { name: 'twitter:description', content: pageDescription },
-    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.png` },
+    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.jpg` },
     { name: 'twitter:image:alt', content: pageTitle },
     { name: 'twitter:image:width', content: '1200' },
     { name: 'twitter:image:height', content: '630' },
@@ -252,7 +262,8 @@ function deleteCookie(name) {
     id="paxmap"
     ref="map_elem"
     v-resize-observer="onResizeObserver"
-    class="flex-1 w-full h-full"
+    class="flex-1 w-full h-full relative"
+    :style="!showSpinner ? '' : 'background-image: url(\'/img/paxmap_bg.jpg\')'"
   ></div>
   <div
     id="mapspinner"
@@ -286,12 +297,6 @@ function deleteCookie(name) {
     </svg>
   </div>
 </template>
-
-<style scoped>
-#paxmap {
-  background-color: var(--color-neutral-700);
-}
-</style>
 
 <style>
 #paxmap {

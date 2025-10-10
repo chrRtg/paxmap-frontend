@@ -26,7 +26,7 @@ const routes = [
   },
 
   {
-    path: '/:lang(en|fr|de)/map/:id(\\d+)?',
+    path: '/:lang(en|fr|de|es|pl)/map/:id(\\d+)?',
     name: 'Map',
     components: {
       default: MapMain,
@@ -52,13 +52,17 @@ const routes = [
       next({ name: 'Map', params: { lang: userStore.getLanguage } }) // or path: '/target'
     },
   },
-  { path: '/:lang(en|fr|de)/gallery', name: 'Gallery', component: Gallery },
+  { path: '/:lang(en|fr|de|es|pl)/gallery', name: 'Gallery', component: Gallery },
   {
-    path: '/:lang(en|fr|de)/imprint',
+    path: '/:lang(en|fr|de|es|pl)/imprint',
     name: 'Imprint',
     component: () => import('@/views/viewImprint.vue'),
   },
-  { path: '/:lang(en|fr|de)/help', name: 'Help', component: () => import('@/views/viewHelp.vue') },
+  {
+    path: '/:lang(en|fr|de|es|pl)/help',
+    name: 'Help',
+    component: () => import('@/views/viewHelp.vue'),
+  },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
 ]
 

@@ -7,15 +7,15 @@
   },
   "pages": {
     "help": {
-      "title": "PaxmaP - Help",
+      "title": "PaxmaP :: Help - Interactive Map for Pax Dei MMO",
       "desc": "PaxmaP for Pax Dei :: Help. How to use the interactive map of Pax Dei. Find out how to navigate, filter, and share locations on PaxmaP."
     },
     "map": {
-      "title": "PaxmaP - Interactive Map for Pax Dei MMO",
+      "title": "PaxmaP :: Map - Interactive Map for Pax Dei MMO",
       "desc": "PaxmaP is the ultimate interactive map for the Pax Dei MMO. Discover locations, resources, and secrets across Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien."
     },
     "imprint": {
-      "title": "PaxmaP - Imprint and Privacy Policy",
+      "title": "PaxmaP :: Legal - Imprint and Privacy Policy",
       "desc": "Imprint and Privacy Policy for PaxmaP. PaxmaP is the ultimate interactive map for the Pax Dei MMO."
     }
   },

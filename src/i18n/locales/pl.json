@@ -1,0 +1,116 @@
+{
+  "guild": {
+    "button": "Wybierz swoją gildię",
+    "menu_subtitle": "Jeśli chcesz odkrywać Pax Dei samodzielnie lub ze swoją gildią, możesz ukryć wszystkie znaczniki, które nie zostały utworzone przez ciebie lub twoją gildię.",
+    "menu_title": "Znak prywatny i znak gildii",
+    "select_guild": "Wybierz swoją gildię",
+    "view_all": "pokaż wszystko",
+    "view_guild": "pokaż moje i mojej gildii",
+    "view_own": "Pokaż tylko kopalnię",
+    "why_footer": "Wybranie gildii odblokowuje tylko znaczniki stworzone przez gildię.",
+    "your_guild": "Gildia Pax Dei"
+  },
+  "language": {
+    "current_language": "Aktualny język",
+    "select": "Wybierz swój język",
+    "title": "Twój język"
+  },
+  "login": {
+    "button_login": "Logowanie",
+    "button_logout": "Wylogowanie",
+    "login_with_discord": "Kontynuuj z Discord",
+    "password": "Hasło",
+    "submit": "Zaloguj się za pomocą nazwy użytkownika i hasła",
+    "title": "PaxmaP - Zaloguj się",
+    "username": "Nazwa użytkownika"
+  },
+  "mapedit": {
+    "add_marker": "Dodaj do mapy",
+    "edit_help": "Przeciągnij znacznik do jego pozycji lub kilku notatek, a następnie kliknij „zapisz”",
+    "edit_marker": "Edytuj znacznik",
+    "error": {
+      "http_create_err": "Błąd HTTP podczas tworzenia lokalizacji! \nStan: {wiadomość}",
+      "http_create_err_unspec": "Błąd podczas zapisywania nowego znacznika",
+      "http_delete_err": "Błąd HTTP przy usuwaniu lokalizacji! \nStan: {wiadomość}",
+      "http_delete_err_unspec": "Błąd podczas usuwania znacznika",
+      "http_err_fetch": "InitMap, punkt końcowy FetchAPI {cnt} nie powiódł się: {msg}",
+      "http_err_multifetch": "Nieoczekiwany błąd w plikach composables/useMultiFetch.ts: {msg}",
+      "http_update_err": "Błąd HTTP w lokalizacji aktualizacji! \nStan: {wiadomość}",
+      "http_update_err_unspec": "Błąd podczas zapisywania zaktualizowanego znacznika",
+      "notapi": "Interfejs API schowka nie jest obsługiwany",
+      "notcopy": "Nie udało się skopiować tekstu: {msg}"
+    },
+    "info": {
+      "copied": "Krótki link do lokalizacji skopiowany do schowka",
+      "location_created": "Lokalizacja została utworzona pomyślnie!",
+      "location_deleted": "Lokalizacja została pomyślnie usunięta!",
+      "location_updated": "Lokalizacja została pomyślnie zaktualizowana!"
+    },
+    "new_marker": "Nowy:",
+    "shortlink_button": "Skopiuj krótki link",
+    "shortlink_title": "Skopiuj skrót lokalizacji do schowka",
+    "textbox_placeholder": "Dodaj kilka notatek..."
+  },
+  "mapfilter": {
+    "filter": "Filtr",
+    "history": "Historia",
+    "presets": "Ustawienia wstępne",
+    "searchtext": "Identyfikator kategorii lub lokalizacji"
+  },
+  "message": {
+    "cancel": "Anulować",
+    "close_modal": "Zamknij wyskakujące okienko",
+    "delete": "Usuwać",
+    "error": {
+      "title": "Błąd"
+    },
+    "info": {
+      "loc_not_found": "Nie znaleziono identyfikatora lokalizacji {msg}",
+      "loc_switched": "Serwer przełączył się na {msg}, aby pokazać żądaną lokalizację konkretnego serwera"
+    },
+    "save": "Ratować"
+  },
+  "nav": {
+    "footertext": "Cała własność intelektualna i zasoby związane z grą {paxlink} są zastrzeżone przez {mainframelink}. \nTa strona jest stworzona przez fanów i nie jest powiązana z grą Pax Dei ani MAINFRAME.",
+    "help": "Pomoc",
+    "imprint": "Odcisk",
+    "map": "Mapa"
+  },
+  "pages": {
+    "help": {
+      "desc": "PaxmaP dla Pax Dei :: Pomoc. \nJak korzystać z interaktywnej mapy Pax Dei. \nDowiedz się, jak nawigować, filtrować i udostępniać lokalizacje w PaxmaP.",
+      "title": "PaxmaP :: Pomoc - Interaktywna mapa do gry MMO Pax Dei"
+    },
+    "imprint": {
+      "desc": "Stopka redakcyjna i Polityka prywatności PaxmaP. \nPaxmaP to najlepsza interaktywna mapa do gry MMO Pax Dei.",
+      "title": "PaxmaP :: Informacje prawne - Stopka redakcyjna i Polityka prywatności"
+    },
+    "map": {
+      "desc": "PaxmaP to najlepsza interaktywna mapa do gry MMO Pax Dei. \nOdkryj lokalizacje, zasoby i sekrety w Merrie, Kerys, Inis Gallia, Lyonesse i Ancien.",
+      "title": "PaxmaP :: Mapa - Interaktywna mapa do gry MMO Pax Dei"
+    }
+  },
+  "preset": {
+    "title_delete": "Usuń to ustawienie wstępne",
+    "title_edit": "Edytuj to ustawienie wstępne",
+    "title_save": "zapisz bieżące ustawienie filtra jako ustawienie wstępne"
+  },
+  "server": {
+    "menu_title": "Serwer Pax Dei, z którego korzystasz",
+    "msg_no_server": "Nie wybrano jeszcze żadnego serwera",
+    "select_server": "Wybierz swój serwer",
+    "title": "Twój serwer Pax Dei",
+    "why_footer": "Twój serwer ma znaczenie — wybierz go, aby odblokować lokalizacje stworzone przez graczy."
+  },
+  "user": {
+    "config_title": "skonfiguruj swoje doświadczenie PaxmaP",
+    "fetch_profile_failed": "Pobranie profilu nie powiodło się: {msg}",
+    "login_failed": "Logowanie nie powiodło się",
+    "markervisibility_all": "Widzisz wszystkie znaczniki, nie wybrałeś żadnych ograniczeń.",
+    "markervisibility_change": "Możesz to zmienić w menu użytkownika (w prawym górnym rogu).",
+    "markervisibility_clan": "Widzisz znaczniki od siebie i członków swojego klanu.",
+    "markervisibility_own": "Widzisz tylko swoje własne znaczniki.",
+    "unknown_error": "Wystąpił nieznany błąd",
+    "welcome": "Witamy, jesteś zalogowany!"
+  }
+}

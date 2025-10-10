@@ -9,6 +9,12 @@
 <loc>https://map.paxtools.info/de/map</loc>
 </url>
 <url>
+<loc>https://map.paxtools.info/es/map</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/pl/map</loc>
+</url>
+<url>
 <loc>https://map.paxtools.info/en/help</loc>
 </url>
 <url>
@@ -18,6 +24,12 @@
 <loc>https://map.paxtools.info/de/help</loc>
 </url>
 <url>
+<loc>https://map.paxtools.info/es/help</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/pl/help</loc>
+</url>
+<url>
 <loc>https://map.paxtools.info/en/imprint</loc>
 </url>
 <url>
@@ -25,5 +37,11 @@
 </url>
 <url>
 <loc>https://map.paxtools.info/de/imprint</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/pl/imprint</loc>
+</url>
+<url>
+<loc>https://map.paxtools.info/es/imprint</loc>
 </url>
 </urlset>

@@ -4,8 +4,9 @@ import { onActivated } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useRoute } from 'vue-router'
-import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
+import { useHead } from '@unhead/vue'
+
 
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
@@ -40,6 +41,16 @@ useHead({
       hreflang: 'fr',
       href: 'https://map.paxtools.info/fr/help',
     },
+    {
+      rel: 'alternate',
+      hreflang: 'es',
+      href: 'https://map.paxtools.info/es/help',
+    },
+    {
+      rel: 'alternate',
+      hreflang: 'pl',
+      href: 'https://map.paxtools.info/pl/help',
+    },
   ],
   meta: [
     { name: 'description', content: pageDescription },
@@ -67,9 +78,10 @@ onActivated(() => {
 </script>
 
 <template>
+  <!-- ## English Language -->
   <div v-if="userStore.getLanguage === 'en'" class="overflow-auto p-5">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <h1>PaxmaP - Help</h1>
+      <h2>PaxmaP - Help</h2>
       <p class="mb-3 text-lg">
         Explore the rich world of <strong>Pax Dei</strong> with PaxmaP – your essential interactive
         map. Discover minables, plants, animals, bridges, hidden backdoors, and other secrets across
@@ -79,7 +91,7 @@ onActivated(() => {
     <hr class="my-6 border-t border-primary-600"></hr>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <article class="prose">
-        <h2>first steps</h2>
+        <h3>first steps</h3>
         <ul>
           <li>
             <strong>User-Menu</strong>: Access the User-Menu in the top-right corner to find various
@@ -99,7 +111,7 @@ onActivated(() => {
           </li>
         </ul>
 
-        <h2>Map Navigation</h2>
+        <h3>Map Navigation</h3>
         <ul>
           <li>
             <strong>Moving and Zooming</strong>: Hold the left mouse button to move the map, and use
@@ -127,7 +139,7 @@ onActivated(() => {
           </li>
         </ul>
 
-        <h2>Filter and History</h2>
+        <h3>Filter and History</h3>
         <ul>
           <li>
             <strong>Map-Filter</strong>: Hide or show the map filter by clicking on the "PaxMap" in
@@ -151,7 +163,7 @@ onActivated(() => {
             over them.
           </li>
         </ul>
-                <h2>Presets</h2>
+                <h3>Presets</h3>
         <ul>
           <li>
             <strong>Presets</strong>: Presets store your current filter settings. Common presets are
@@ -168,7 +180,7 @@ onActivated(() => {
         </ul>
       </article>
       <article class="prose">
-        <h2>Share Locations</h2>
+        <h3>Share Locations</h3>
         <ul>
           <li>
             <strong>Why sharing locations?</strong>: "I'm in Merrie, two bridges north of the Petra Dei in Wyth, on the left bank of the river." <br>
@@ -179,7 +191,7 @@ onActivated(() => {
           <li><strong>Sharing Locations</strong>: Use the "copy to clipboard" feature in the Marker Detail to copy a direct link of the location to your clipboard. Share this link for direct access to the location.</li>
         </ul>
 
-        <h2>Roleplay</h2>
+        <h3>Roleplay</h3>
         <ul>
           <li>
             <strong>Visibility</strong>: After login you find visibility settings in the user-menu.
@@ -191,7 +203,7 @@ onActivated(() => {
           </li>
         </ul>
 
-        <h2>Add, Edit or Delete Location</h2>
+        <h3>Add, Edit or Delete Location</h3>
         <ul>
           <li>
             <strong>Edit Permission</strong>: To add, edit or delete locations you need to be logged
@@ -213,7 +225,7 @@ onActivated(() => {
           </li>
         </ul>
 
-        <h2>Data Privacy</h2>
+        <h3>Data Privacy</h3>
         <ul>
           <li>
             <strong>Data Minimization</strong>: PaxmaP stores as little data as possible on its
@@ -231,12 +243,11 @@ onActivated(() => {
       </article>
     </div>
   </div>
-  <!--
-  # Next Language
-   -->
+
+  <!-- German Language -->
 <div v-if="userStore.getLanguage === 'de'" class="overflow-auto p-5">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-    <h1>PaxmaP - Hilfe</h1>
+    <h2>PaxmaP - Hilfe</h2>
     <p class="mb-3 text-lg">
       Erkunde die vielfältige Welt von <strong>Pax Dei</strong> mit PaxmaP – deiner interaktiven Karte. Entdecke Ressourcen, Pflanzen, Tiere, Brücken, versteckte Zugänge und andere Geheimnisse in den Regionen Merrie, Kerys, Inis Gallia, Lyonesse und Ancien.
     </p>
@@ -244,7 +255,7 @@ onActivated(() => {
   <hr class="my-6 border-t border-primary-600"></hr>
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
     <article class="prose">
-      <h2>Erste Schritte</h2>
+      <h3>Erste Schritte</h3>
       <ul>
         <li>
           <strong>Benutzermenü</strong>: Öffne das Benutzermenü oben rechts, um verschiedene Optionen und Einstellungen zu finden.
@@ -260,7 +271,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Karten-Navigation</h2>
+      <h3>Karten-Navigation</h3>
       <ul>
         <li>
           <strong>Bewegen und Zoomen</strong>: Halte die linke Maustaste gedrückt, um die Karte zu verschieben, und nutze das Mausrad zum Zoomen.
@@ -281,7 +292,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Filter und Verlauf</h2>
+      <h3>Filter und Verlauf</h3>
       <ul>
         <li>
           <strong>Karten-Filter</strong>: Blende den Kartenfilter über „PaxMap“ in der Titelleiste oder das Icon links davon ein oder aus.
@@ -300,7 +311,7 @@ onActivated(() => {
           <strong>Elemente filtern</strong>: Die kleinen Icons der Kartenelemente werden größer, wenn du mit der Maus darüber fährst.
         </li>
       </ul>
-      <h2>Presets</h2>
+      <h3>Presets</h3>
       <ul>
         <li>
           <strong>Presets</strong>: Presets speichern deine aktuellen Filtereinstellungen. Häufige Presets sind „Sammeln“, „Erkundung“ oder „Rollenspiel“.
@@ -314,7 +325,7 @@ onActivated(() => {
       </ul>
     </article>
     <article class="prose">
-      <h2>Orte teilen</h2>
+      <h3>Orte teilen</h3>
       <ul>
         <li>
           <strong>Warum Orte teilen?</strong>: „Ich bin in Merrie, zwei Brücken nördlich von Petra Dei in Wyth, am linken Flussufer.“ <br>
@@ -325,7 +336,7 @@ onActivated(() => {
         <li><strong>Orte teilen</strong>: Nutze die „In Zwischenablage kopieren“-Funktion in den Marker-Details, um einen direkten Link zu kopieren und zu teilen.</li>
       </ul>
 
-      <h2>Rollenspiel</h2>
+      <h3>Rollenspiel</h3>
       <ul>
         <li>
           <strong>Sichtbarkeit</strong>: Nach dem Login findest du Sichtbarkeitseinstellungen im Benutzermenü. Hier kannst du auswählen, welche Orte du auf der Karte sehen möchtest.
@@ -335,7 +346,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Ort hinzufügen, bearbeiten oder löschen</h2>
+      <h3>Ort hinzufügen, bearbeiten oder löschen</h3>
       <ul>
         <li>
           <strong>Bearbeitungsrechte</strong>: Um Orte zu bearbeiten, hinzuzufügen oder zu löschen, musst du eingeloggt sein. Du kannst nur Marker bearbeiten, die du selbst erstellt hast, außer du bist ein dedizierter Editor.
@@ -351,7 +362,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Datenschutz</h2>
+      <h3>Datenschutz</h3>
       <ul>
         <li>
           <strong>Datenminimierung</strong>: PaxmaP speichert so wenig Daten wie möglich auf dem Server.
@@ -372,7 +383,7 @@ onActivated(() => {
    -->
 <div v-if="userStore.getLanguage === 'fr'" class="overflow-auto p-5">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-    <h1>PaxmaP - Aide</h1>
+    <h2>PaxmaP - Aide</h2>
     <p class="mb-3 text-lg">
       Explorez le monde riche de <strong>Pax Dei</strong> avec PaxmaP – votre carte interactive essentielle. Découvrez les minerais, plantes, animaux, ponts, passages secrets et autres mystères dans les régions de Merrie, Kerys, Inis Gallia, Lyonesse et Ancien.
     </p>
@@ -380,7 +391,7 @@ onActivated(() => {
   <hr class="my-6 border-t border-primary-600"></hr>
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
     <article class="prose">
-      <h2>Premiers pas</h2>
+      <h3>Premiers pas</h3>
       <ul>
         <li>
           <strong>Menu utilisateur</strong> : Accédez au menu utilisateur dans le coin supérieur droit pour trouver différentes options et paramètres.
@@ -396,7 +407,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Navigation sur la carte</h2>
+      <h3>Navigation sur la carte</h3>
       <ul>
         <li>
           <strong>Déplacement et zoom</strong> : Maintenez le bouton gauche de la souris enfoncé pour déplacer la carte, et utilisez la molette pour zoomer ou dézoomer.
@@ -417,7 +428,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Filtre et historique</h2>
+      <h3>Filtre et historique</h3>
       <ul>
         <li>
           <strong>Filtre de carte</strong> : Affichez ou masquez le filtre de carte en cliquant sur "PaxMap" dans la barre de titre ou sur l’icône à sa gauche.
@@ -436,7 +447,7 @@ onActivated(() => {
           <strong>Filtrer les éléments</strong> : Les petites icônes des éléments de la carte deviennent plus grandes lorsque vous les survolez.
         </li>
       </ul>
-      <h2>Présélections</h2>
+      <h3>Présélections</h3>
       <ul>
         <li>
           <strong>Présélections</strong> : Les présélections enregistrent vos paramètres de filtre actuels. Les présélections courantes sont "Récolte", "Exploration" ou "Roleplay".
@@ -450,7 +461,7 @@ onActivated(() => {
       </ul>
     </article>
     <article class="prose">
-      <h2>Partager des emplacements</h2>
+      <h3>Partager des emplacements</h3>
       <ul>
         <li>
           <strong>Pourquoi partager des emplacements ?</strong> : "Je suis à Merrie, deux ponts au nord de Petra Dei à Wyth, sur la rive gauche du fleuve." <br>
@@ -461,7 +472,7 @@ onActivated(() => {
         <li><strong>Partager des emplacements</strong> : Utilisez la fonction "copier dans le presse-papiers" dans les détails du marqueur pour copier un lien direct vers l’emplacement et le partager.</li>
       </ul>
 
-      <h2>Roleplay</h2>
+      <h3>Roleplay</h3>
       <ul>
         <li>
           <strong>Visibilité</strong> : Après connexion, vous trouverez les paramètres de visibilité dans le menu utilisateur. Vous pouvez choisir quels emplacements voir sur la carte.
@@ -471,7 +482,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Ajouter, modifier ou supprimer un emplacement</h2>
+      <h3>Ajouter, modifier ou supprimer un emplacement</h3>
       <ul>
         <li>
           <strong>Permission d’édition</strong> : Pour ajouter, modifier ou supprimer des emplacements, vous devez être connecté. Vous ne pouvez modifier que les marqueurs que vous avez créés, sauf si vous êtes éditeur dédié.
@@ -487,7 +498,7 @@ onActivated(() => {
         </li>
       </ul>
 
-      <h2>Confidentialité des données</h2>
+      <h3>Confidentialité des données</h3>
       <ul>
         <li>
           <strong>Minimisation des données</strong> : PaxmaP stocke le moins de données possible sur son serveur.
@@ -504,16 +515,286 @@ onActivated(() => {
   </div>
 </div>
 
+<!-- Spanish Language -->
+<div v-if="userStore.getLanguage === 'es'" class="overflow-auto p-5">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <h2>PaxmaP - Ayuda</h2>
+    <p class="mb-3 text-lg">
+      Explora el diverso mundo de <strong>Pax Dei</strong> con PaxmaP – tu mapa interactivo. Descubre recursos, plantas, animales, puentes, accesos ocultos y otros secretos en las regiones de Merrie, Kerys, Inis Gallia, Lyonesse y Ancien.
+    </p>
+  </div>
+  <hr class="my-6 border-t border-primary-600"></hr>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <article class="prose">
+      <h3>Primeros pasos</h3>
+      <ul>
+        <li>
+          <strong>Menú de usuario</strong>: Abre el menú de usuario en la esquina superior derecha para encontrar varias opciones y configuraciones.
+        </li>
+        <li>
+          <strong>Selección de servidor</strong>: Elige tu servidor actual de Pax Dei para ver categorías específicas como "Puntos de interés" o "Juego de rol".
+        </li>
+        <li>
+          <strong>Login con Discord</strong>: Para añadir, editar y eliminar lugares, así como usar los filtros "yo" o "clan", necesitas iniciar sesión.
+        </li>
+        <li>
+          <strong>¡Diviértete!</strong>: Navega por el mapa y usa los filtros para descubrir el mundo de Pax Dei.
+        </li>
+      </ul>
+
+      <h3>Navegación del mapa</h3>
+      <ul>
+        <li>
+          <strong>Mover y hacer zoom</strong>: Mantén presionado el botón izquierdo del ratón para mover el mapa y usa la rueda del ratón para hacer zoom.
+        </li>
+        <li>
+          <strong>Cambiar de mapa</strong>: En la esquina inferior izquierda puedes cambiar entre mapas.
+        </li>
+        <li>
+          <strong>Modo pantalla completa</strong>: Encontrarás el botón de pantalla completa en la esquina superior izquierda del mapa.
+        </li>
+        <li><strong>Tooltips</strong>: Todos los lugares tienen tooltips con sus nombres.</li>
+        <li>
+          <strong>Colores de marcadores</strong>: Los marcadores con un círculo naranja ofrecen información adicional en el tooltip. Los marcadores con borde verde fueron creados por ti.
+        </li>
+        <li><strong>Detalles del marcador</strong>: Haz clic en un lugar para ver sus detalles.</li>
+        <li>
+          <strong>Compartir lugares</strong>: Usa la función "Copiar al portapapeles" en los detalles del marcador para copiar un enlace del lugar y compartirlo con tus amigos.
+        </li>
+      </ul>
+
+      <h3>Filtros e historial</h3>
+      <ul>
+        <li>
+          <strong>Filtro del mapa</strong>: Muestra u oculta el filtro del mapa haciendo clic en "PaxMap" en la barra de título o en el ícono a su izquierda.
+        </li>
+        <li>
+          <strong>Categorías</strong>: Haz clic en las categorías para abrir o cerrar la lista de tipos incluidos.
+        </li>
+        <li>
+          <strong>Alternar visibilidad</strong>: Haz clic en los círculos naranjas a la derecha de las categorías para controlar la visibilidad de elementos o grupos.
+        </li>
+        <li>
+          <strong>Borde naranja</strong>: Los elementos en el mapa tienen un borde naranja.
+        </li>
+        <li><strong>Historial</strong>: Los elementos activados se añaden al historial.</li>
+        <li>
+          <strong>Filtrar elementos</strong>: Los pequeños íconos de los elementos del mapa se agrandan cuando pasas el ratón por encima.
+        </li>
+      </ul>
+      <h3>Ajustes predefinidos</h3>
+      <ul>
+        <li>
+          <strong>Presets</strong>: Los ajustes predefinidos guardan tu configuración actual de filtros. Presets frecuentes son "Recolección", "Exploración" o "Juego de rol".
+        </li>
+        <li>
+          <strong>Guardar presets</strong>: Haz clic en el ícono "Guardar" de un preset para guardar tu configuración actual de filtros. Cada vez que hagas clic en el ícono, se actualizará el preset.
+        </li>
+        <li><strong>Activar presets</strong>: Haz clic en el nombre de un preset para activarlo.</li>
+        <li><strong>Renombrar presets</strong>: Haz clic en el ícono del lápiz para renombrar el preset.</li>
+        <li><strong>Eliminar presets</strong>: Haz clic en el ícono de la papelera para eliminar el preset.</li>
+      </ul>
+    </article>
+    <article class="prose">
+      <h3>Compartir lugares</h3>
+      <ul>
+        <li>
+          <strong>¿Por qué compartir lugares?</strong>: "Estoy en Merrie, dos puentes al norte de Petra Dei en Wyth, en la orilla izquierda del río." <br>
+          "La entrada de la mazmorra está en los Badlands al suroeste de Armanhac, detrás de la gran formación rocosa junto al castillo Zebian de nivel 3."<br>
+          Compartir ubicaciones exactas con amigos es importante en Pax Dei, pero no siempre es fácil. <strong>PaxmaP facilita compartir lugares</strong> mediante los números de cada ubicación.
+        </li>
+        <li><strong>Números de ubicación</strong>: Haz clic en un lugar del mapa para leer el número. Tu amigo puede introducir este número en el campo de búsqueda sobre los filtros.</li>
+        <li><strong>Compartir lugares</strong>: Usa la función "Copiar al portapapeles" en los detalles del marcador para copiar y compartir un enlace directo.</li>
+      </ul>
+
+      <h3>Juego de rol</h3>
+      <ul>
+        <li>
+          <strong>Visibilidad</strong>: Después de iniciar sesión, encontrarás configuraciones de visibilidad en el menú de usuario. Aquí puedes elegir qué lugares quieres ver en el mapa.
+        </li>
+        <li>
+          <strong>Clan y gremio</strong>: Para cambiar la visibilidad de lugares de clan o gremio, debes iniciar sesión con Discord y seleccionar tu clan o gremio.
+        </li>
+      </ul>
+
+      <h3>Añadir, editar o eliminar lugares</h3>
+      <ul>
+        <li>
+          <strong>Permisos de edición</strong>: Para editar, añadir o eliminar lugares, debes estar conectado. Solo puedes editar marcadores que hayas creado tú mismo, a menos que seas un editor dedicado.
+        </li>
+        <li>
+          <strong>Añadir nuevos lugares</strong>: Haz clic en el ícono "+" a la derecha de una categoría para añadir un nuevo lugar en el mapa. Aparecerá un marcador en el mapa que puedes arrastrar a la posición deseada. Junto al marcador se abrirá un formulario donde puedes introducir más información. Haciendo clic en "Guardar" se añadirá el lugar.
+        </li>
+        <li>
+          <strong>Editar lugares</strong>: Haz doble clic en un lugar para iniciar el modo de edición. Puedes cambiar la posición, editar la descripción o eliminar el lugar.
+        </li>
+        <li>
+          <strong>Tus lugares</strong>: Los lugares que has creado tienen un fondo naranja claro.
+        </li>
+      </ul>
+
+      <h3>Privacidad</h3>
+      <ul>
+        <li>
+          <strong>Minimización de datos</strong>: PaxmaP almacena la menor cantidad de datos posible en el servidor.
+        </li>
+        <li><strong>Datos de inicio de sesión</strong>: Si inicias sesión, guardamos tu nombre de usuario en nuestro servidor.</li>
+        <li>
+          <strong>Datos de marcadores</strong>: Si añades lugares, estos se vinculan a tu cuenta de usuario.
+        </li>
+        <li>
+          <strong>Solo guardado localmente en el navegador</strong>: Los filtros, historial, presets, membresía de gremio, idioma y configuraciones se guardan solo localmente en tu navegador.
+        </li>
+      </ul>
+    </article>
+  </div>
+</div>
+
+<!-- Polish Language -->
+<div v-if="userStore.getLanguage === 'pl'" class="overflow-auto p-5">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <h2>PaxmaP - Pomoc</h2>
+    <p class="mb-3 text-lg">
+      Odkrywaj różnorodny świat <strong>Pax Dei</strong> z PaxmaP – twoją interaktywną mapą. Znajdź zasoby, rośliny, zwierzęta, mosty, ukryte przejścia i inne sekrety w regionach Merrie, Kerys, Inis Gallia, Lyonesse i Ancien.
+    </p>
+  </div>
+  <hr class="my-6 border-t border-primary-600"></hr>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <article class="prose">
+      <h3>Pierwsze kroki</h3>
+      <ul>
+        <li>
+          <strong>Menu użytkownika</strong>: Otwórz menu użytkownika w prawym górnym rogu, aby znaleźć różne opcje i ustawienia.
+        </li>
+        <li>
+          <strong>Wybór serwera</strong>: Wybierz swój aktualny serwer Pax Dei, aby zobaczyć specyficzne kategorie jak „Punkty zainteresowania" lub „Gra fabularna".
+        </li>
+        <li>
+          <strong>Logowanie przez Discord</strong>: Aby dodawać, edytować i usuwać miejsca oraz korzystać z filtrów „ja" lub „klan", musisz się zalogować.
+        </li>
+        <li>
+          <strong>Baw się dobrze</strong>: Poruszaj się po mapie i używaj filtrów, aby odkrywać świat Pax Dei.
+        </li>
+      </ul>
+
+      <h3>Nawigacja po mapie</h3>
+      <ul>
+        <li>
+          <strong>Przesuwanie i zoom</strong>: Przytrzymaj lewy przycisk myszy, aby przesuwać mapę, i użyj kółka myszy do zmiany powiększenia.
+        </li>
+        <li>
+          <strong>Przełącznik map</strong>: W lewym dolnym rogu możesz przełączać się między mapami.
+        </li>
+        <li>
+          <strong>Tryb pełnoekranowy</strong>: Przycisk pełnego ekranu znajdziesz w lewym górnym rogu mapy.
+        </li>
+        <li><strong>Podpowiedzi</strong>: Wszystkie miejsca mają podpowiedzi z ich nazwami.</li>
+        <li>
+          <strong>Kolory znaczników</strong>: Znaczniki z pomarańczowym kółkiem oferują dodatkowe informacje w podpowiedzi. Znaczniki z zielonym obramowaniem zostały utworzone przez ciebie.
+        </li>
+        <li><strong>Szczegóły znacznika</strong>: Kliknij na miejsce, aby zobaczyć szczegóły.</li>
+        <li>
+          <strong>Udostępnianie miejsc</strong>: Użyj funkcji „Kopiuj do schowka" w szczegółach znacznika, aby skopiować link do miejsca i podzielić się nim ze znajomymi.
+        </li>
+      </ul>
+
+      <h3>Filtry i historia</h3>
+      <ul>
+        <li>
+          <strong>Filtr mapy</strong>: Pokaż lub ukryj filtr mapy klikając „PaxMap" na pasku tytułowym lub ikonę po lewej stronie.
+        </li>
+        <li>
+          <strong>Kategorie</strong>: Kliknij na kategorie, aby otworzyć lub zamknąć listę zawartych typów.
+        </li>
+        <li>
+          <strong>Przełączanie widoczności</strong>: Kliknij na pomarańczowe kółka po prawej stronie kategorii, aby kontrolować widoczność elementów lub grup.
+        </li>
+        <li>
+          <strong>Pomarańczowe obramowanie</strong>: Elementy na mapie mają pomarańczowe obramowanie.
+        </li>
+        <li><strong>Historia</strong>: Aktywowane elementy są dodawane do historii.</li>
+        <li>
+          <strong>Filtrowanie elementów</strong>: Małe ikony elementów mapy powiększają się, gdy najeżdżasz na nie myszką.
+        </li>
+      </ul>
+      <h3>Ustawienia wstępne</h3>
+      <ul>
+        <li>
+          <strong>Presety</strong>: Ustawienia wstępne zapisują twoją aktualną konfigurację filtrów. Częste presety to „Zbieranie", „Eksploracja" lub „Gra fabularna".
+        </li>
+        <li>
+          <strong>Zapisywanie presetów</strong>: Kliknij ikonę „Zapisz" przy presecie, aby zapisać aktualną konfigurację filtrów. Za każdym razem, gdy klikniesz ikonę, preset zostanie zaktualizowany.
+        </li>
+        <li><strong>Aktywowanie presetów</strong>: Kliknij na nazwę presetu, aby go aktywować.</li>
+        <li><strong>Zmiana nazwy presetów</strong>: Kliknij ikonę ołówka, aby zmienić nazwę presetu.</li>
+        <li><strong>Usuwanie presetów</strong>: Kliknij ikonę kosza, aby usunąć preset.</li>
+      </ul>
+    </article>
+    <article class="prose">
+      <h3>Udostępnianie miejsc</h3>
+      <ul>
+        <li>
+          <strong>Po co udostępniać miejsca?</strong>: „Jestem w Merrie, dwa mosty na północ od Petra Dei w Wyth, na lewym brzegu rzeki." <br>
+          "Wejście do lochu jest w Badlands na południowy zachód od Armanhac, za dużą formacją skalną przy zamku Zebian poziomu 3."<br>
+          Dzielenie się dokładnymi lokalizacjami ze znajomymi jest ważne w Pax Dei – ale nie zawsze łatwe. <strong>PaxmaP ułatwia dzielenie się miejscami</strong> dzięki numerom każdego miejsca.
+        </li>
+        <li><strong>Numery miejsc</strong>: Kliknij na miejsce na mapie, aby odczytać numer. Twój znajomy może wprowadzić ten numer w pole wyszukiwania nad filtrami.</li>
+        <li><strong>Udostępnianie miejsc</strong>: Użyj funkcji „Kopiuj do schowka" w szczegółach znacznika, aby skopiować i udostępnić bezpośredni link.</li>
+      </ul>
+
+      <h3>Gra fabularna</h3>
+      <ul>
+        <li>
+          <strong>Widoczność</strong>: Po zalogowaniu znajdziesz ustawienia widoczności w menu użytkownika. Tutaj możesz wybrać, które miejsca chcesz widzieć na mapie.
+        </li>
+        <li>
+          <strong>Klan i gildia</strong>: Aby zmienić widoczność miejsc klanu lub gildii, musisz zalogować się przez Discord i wybrać swój klan lub gildię.
+        </li>
+      </ul>
+
+      <h3>Dodawanie, edycja lub usuwanie miejsc</h3>
+      <ul>
+        <li>
+          <strong>Uprawnienia edycji</strong>: Aby edytować, dodawać lub usuwać miejsca, musisz być zalogowany. Możesz edytować tylko znaczniki, które sam utworzyłeś, chyba że jesteś dedykowanym edytorem.
+        </li>
+        <li>
+          <strong>Dodawanie nowych miejsc</strong>: Kliknij ikonę „+" po prawej stronie kategorii, aby dodać nowe miejsce na mapie. Na mapie pojawi się znacznik, który możesz przeciągnąć w żądane miejsce. Obok znacznika otworzy się formularz, w którym możesz wprowadzić dodatkowe informacje. Kliknij „Zapisz", aby dodać miejsce.
+        </li>
+        <li>
+          <strong>Edycja miejsc</strong>: Kliknij dwukrotnie na miejsce, aby rozpocząć tryb edycji. Możesz zmienić pozycję, edytować opis lub usunąć miejsce.
+        </li>
+        <li>
+          <strong>Twoje miejsca</strong>: Miejsca, które utworzyłeś, mają jasnopomarańczowe tło.
+        </li>
+      </ul>
+
+      <h3>Prywatność</h3>
+      <ul>
+        <li>
+          <strong>Minimalizacja danych</strong>: PaxmaP przechowuje jak najmniej danych na serwerze.
+        </li>
+        <li><strong>Dane logowania</strong>: Jeśli się zalogujesz, zapisujemy twoją nazwę użytkownika na naszym serwerze.</li>
+        <li>
+          <strong>Dane znaczników</strong>: Jeśli dodajesz miejsca, są one powiązane z twoim kontem użytkownika.
+        </li>
+        <li>
+          <strong>Zapisywane tylko lokalnie w przeglądarce</strong>: Filtry, historia, presety, członkostwo w gildii, język i ustawienia są zapisywane tylko lokalnie w twojej przeglądarce.
+        </li>
+      </ul>
+    </article>
+  </div>
+</div>
+
 </template>
 
 <style lang="css" scoped>
-h1 {
+h2 {
   font-size: 3rem;
   font-weight: bold;
   color: rgb(221, 117, 30);
 }
 
-h2 {
+h3 {
   font-size: 1.6rem;
   color: rgb(221, 117, 30);
 }
