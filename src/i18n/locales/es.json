@@ -92,7 +92,8 @@
   },
   "preset": {
     "title_delete": "Eliminar este ajuste preestablecido",
-    "title_save": "guardar la configuración del filtro actual como preestablecida"
+    "title_save": "guardar la configuración del filtro actual como preestablecida",
+    "title_edit": "Editar este ajuste preestablecido"
   },
   "server": {
     "msg_no_server": "Aún no se ha seleccionado ningún servidor",
