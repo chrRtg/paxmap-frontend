@@ -21,6 +21,10 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  latlng: {
+    type: Array,
+    default: () => [],
+  },
 })
 
 const mapStore = useMapStore()
@@ -72,6 +76,7 @@ function showTooltip() {
       ],
     })
   })
+  mountWhileEditEvents()
 }
 
 /**
@@ -98,6 +103,7 @@ function removeMarker() {
     mapStore.map.removeLayer(markerInstance)
   }
   markerInstance = null
+  unMountWhileEditEvents()
   hideTooltip()
 }
 
@@ -158,8 +164,14 @@ function createEditableMarker(cSlug, ctSlug) {
     className: 'marker_icon lid-newlocation',
   })
 
+  // If latlng prop is provided and valid, use it; otherwise, use map center
+  const initialLatLng =
+    props.latlng.length === 2 && !isNaN(props.latlng[0]) && !isNaN(props.latlng[1])
+      ? L.latLng(props.latlng[0], props.latlng[1])
+      : mapStore.map.getCenter()
+
   // Create a new marker
-  markerInstance = new L.Marker(mapStore.map.getCenter(), {
+  markerInstance = new L.Marker(initialLatLng, {
     draggable: true,
     myCustomId: 'newlocation',
     ct_slug: ctSlug,
@@ -213,6 +225,30 @@ function mountEvents() {
     })
   }
   eventsMounted = true
+}
+
+let whileEditEventsAltEnter = null
+
+/**
+ * Mount marker events for Alt+S to save the new location
+ * after save or cancel editing we unmount the events with unMountWhileEditEvents()
+ */
+function mountWhileEditEvents() {
+  whileEditEventsAltEnter = useEventListener(document, 'keydown', (e) => {
+    if (e.key === 's' && e.altKey) {
+      saveNewLocation()
+    }
+  })
+}
+
+/**
+ * Unmount marker events
+ */
+function unMountWhileEditEvents() {
+  if (whileEditEventsAltEnter) {
+    whileEditEventsAltEnter()
+    whileEditEventsAltEnter = null
+  }
 }
 </script>
 

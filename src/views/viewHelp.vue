@@ -217,6 +217,11 @@ onActivated(() => {
             information. By pressing "Save" the location is added to the map.
           </li>
           <li>
+            <strong>Adding New Locations - Shortcuts</strong>: You can also add a new location by holding the Alt-Key and clicking on the
+            desired position on the map. The new location will be created using the topmost entry from your history.
+            To save the new location, instead of pressing the "save" button, you can simply press "Alt + S" to save the new location.
+          </li>
+          <li>
             <strong>Editing Locations</strong>: Double-click on a location to enter edit mode. You
             can change its position, edit its description, or delete it.
           </li>
@@ -357,7 +362,11 @@ onActivated(() => {
         <li>
           <strong>Orte bearbeiten</strong>: Doppelklicke auf einen Ort, um den Bearbeitungsmodus zu starten. Du kannst die Position ändern, die Beschreibung bearbeiten oder den Ort löschen.
         </li>
-        <li>
+            <li>
+            <strong>Neue Orte hinzufügen – Shortcuts</strong>: Du kannst auch einen neuen Ort hinzufügen, indem du die Alt-Taste gedrückt hältst und auf die gewünschte Position auf der Karte klickst. Der neue Ort wird mit dem obersten Eintrag aus deinem Verlauf erstellt.
+            Um den neuen Ort zu speichern, kannst du statt auf „Speichern“ einfach „Alt + S“ drücken.
+            </li>
+                <li>
           <strong>Deine Orte</strong>: Orte, die du erstellt hast, haben einen hellorangenen Hintergrund.
         </li>
       </ul>
@@ -489,6 +498,10 @@ onActivated(() => {
         </li>
         <li>
           <strong>Ajouter de nouveaux emplacements</strong> : Cliquez sur l’icône "+" à droite d’une catégorie pour ajouter un nouvel emplacement pour cet élément sur la carte. Un marqueur apparaît sur la carte que vous pouvez déplacer à la position désirée. À côté du marqueur, un formulaire s’ouvre pour ajouter des informations supplémentaires. En appuyant sur "Enregistrer", l’emplacement est ajouté à la carte.
+        </li>
+        <li>
+          <strong>Ajouter de nouveaux emplacements – Raccourcis</strong> : Vous pouvez également ajouter un nouvel emplacement en maintenant la touche Alt enfoncée et en cliquant sur la position souhaitée sur la carte. Le nouvel emplacement sera créé en utilisant l’entrée la plus récente de votre historique.
+          Pour enregistrer le nouvel emplacement, au lieu d’appuyer sur le bouton "Enregistrer", vous pouvez simplement appuyer sur "Alt + S".
         </li>
         <li>
           <strong>Modifier les emplacements</strong> : Double-cliquez sur un emplacement pour entrer en mode édition. Vous pouvez changer sa position, modifier sa description ou le supprimer.
@@ -626,6 +639,10 @@ onActivated(() => {
           <strong>Añadir nuevos lugares</strong>: Haz clic en el ícono "+" a la derecha de una categoría para añadir un nuevo lugar en el mapa. Aparecerá un marcador en el mapa que puedes arrastrar a la posición deseada. Junto al marcador se abrirá un formulario donde puedes introducir más información. Haciendo clic en "Guardar" se añadirá el lugar.
         </li>
         <li>
+          <strong>Añadir nuevos lugares – Atajos</strong>: También puedes añadir un nuevo lugar manteniendo presionada la tecla Alt y haciendo clic en la posición deseada en el mapa. El nuevo lugar se creará usando la entrada más reciente de tu historial.
+          Para guardar el nuevo lugar, en vez de hacer clic en el botón "Guardar", simplemente puedes presionar "Alt + S" para guardarlo rápidamente.
+        </li>
+        <li>
           <strong>Editar lugares</strong>: Haz doble clic en un lugar para iniciar el modo de edición. Puedes cambiar la posición, editar la descripción o eliminar el lugar.
         </li>
         <li>
@@ -759,6 +776,10 @@ onActivated(() => {
         </li>
         <li>
           <strong>Dodawanie nowych miejsc</strong>: Kliknij ikonę „+" po prawej stronie kategorii, aby dodać nowe miejsce na mapie. Na mapie pojawi się znacznik, który możesz przeciągnąć w żądane miejsce. Obok znacznika otworzy się formularz, w którym możesz wprowadzić dodatkowe informacje. Kliknij „Zapisz", aby dodać miejsce.
+        </li>
+        <li>
+          <strong>Dodawanie nowych miejsc – skróty</strong>: Możesz także dodać nowe miejsce, przytrzymując klawisz Alt i klikając w wybrane miejsce na mapie. Nowe miejsce zostanie utworzone na podstawie najnowszego wpisu z twojej historii.
+          Aby zapisać nowe miejsce, zamiast klikać przycisk „Zapisz”, możesz po prostu nacisnąć „Alt + S”, aby szybko je zapisać.
         </li>
         <li>
           <strong>Edycja miejsc</strong>: Kliknij dwukrotnie na miejsce, aby rozpocząć tryb edycji. Możesz zmienić pozycję, edytować opis lub usunąć miejsce.

@@ -26,7 +26,7 @@ export const useMapStore = defineStore('map', {
     filterstate: ref({}), // state of the map filters
     filterForceShow: ref({ group: null, category: null, cnt: 1 }), //  force to show a category or the whole group
     markerCreateTrigger: ref({ trigger: false, marker: null }), // create a marker on the map
-    locationCreateTrigger: ref({ trigger: false, group: null, category: null }), // whether to show the create location form
+    locationCreateTrigger: ref({ trigger: false, group: null, category: null, latlng: [] }), // whether to show the create location form
     openMarkerInfoTrigger: ref({ trigger: false, e: null }), // whether to show the marker info form
     openMarkerCRUDTrigger: ref({ trigger: false, e: null }), // whether to show the marker CRUD form
   }),
@@ -68,8 +68,8 @@ export const useMapStore = defineStore('map', {
       this.currentZoom = 2
       this.mapname = ''
     },
-    fireLocationCreateTrigger(group = null, category = null) {
-      this.locationCreateTrigger = { trigger: !this.locationCreateTrigger.trigger, group: group, category: category }
+    fireLocationCreateTrigger(group = null, category = null, latlng = []) {
+      this.locationCreateTrigger = { trigger: !this.locationCreateTrigger.trigger, group: group, category: category, latlng: latlng }
     },
     fireOpenMarkerInfoTrigger(e = null) {
       this.openMarkerInfoTrigger = { trigger: !this.openMarkerInfoTrigger.trigger, e: e }

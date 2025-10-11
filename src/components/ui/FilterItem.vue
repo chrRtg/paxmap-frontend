@@ -14,7 +14,6 @@ const { hasPermission } = useUserPermissionsComposable()
 
 // take care of the icon colors on hover
 const hovered = ref(false)
-const iconColor = computed(() => (hovered.value ? '#a47db8' : 'oklch(37.1% 0 0)'))
 
 /**
  * gives for a catgegory the filterstate. If true, show border

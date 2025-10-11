@@ -6,6 +6,7 @@ import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { useInitMapComposable } from '@/components/map/useInitMap'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata'
+import { useMapHistoryComposable } from '@/components/map/useMapHistory'
 import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useRoute } from 'vue-router'
 import { toast } from 'vue3-toastify'
@@ -19,6 +20,7 @@ import { useHead } from '@unhead/vue'
 const { initMap, initMapLocation, reqestMapLocation } = useInitMapComposable()
 const { buildMapData } = useBuildMapdataComposable()
 const { hasPermission, isOwnerOfLocation, isMarkerLocation } = useUserPermissionsComposable()
+const { getFirstMapHistoryEntry } = useMapHistoryComposable()
 
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.fullscreen/Control.FullScreen.css'
@@ -110,6 +112,14 @@ onMounted(() => {
   checkOldPaxMapVersion()
   fetchApi()
 })
+
+// wait until the map data has been fetched from the API and processed
+watch(
+  () => mapStore.mapLoaded,
+  () => {
+    addMapAltClick()
+  },
+)
 
 async function fetchApi() {
   // fetch all data from the API
@@ -212,6 +222,7 @@ watch(
  */
 const create_group = ref(null)
 const create_category = ref(null)
+const create_latlng = ref([])
 
 // watch if a create location event was triggered
 watch(
@@ -220,12 +231,37 @@ watch(
     if (hasPermission('create_pdlocation') || hasPermission('delete_any_pdlocation')) {
       create_group.value = val.group
       create_category.value = val.category
+      create_latlng.value = val.latlng
       createMarker_open.value++
       infoMarker_open.value--
       editMarker_open.value--
     }
   },
 )
+
+function addMapAltClick() {
+  if (!mapStore.map) return
+  mapStore.map.on('click', function (e) {
+    if (e.originalEvent.altKey) {
+      if (hasPermission('create_pdlocation') || hasPermission('delete_any_pdlocation')) {
+        const firstHistoryEntry = getFirstMapHistoryEntry()
+        const categoryElem = mapStore.mapCategoriesLookup[firstHistoryEntry]
+        mapStore.fireLocationCreateTrigger(categoryElem.ct, categoryElem.slug, [
+          e.latlng.lat,
+          e.latlng.lng,
+        ])
+      }
+    }
+  })
+}
+
+/**
+ * Delete a cookie by setting its expiration date to a past date.
+ * @param name the cookie name
+ */
+function deleteCookie(name) {
+  document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'
+}
 
 /**
  * Check for old paxmap version data in localStorage and clear it if found.
@@ -240,13 +276,6 @@ function checkOldPaxMapVersion() {
     deleteCookie('username')
   }
 }
-/**
- * Delete a cookie by setting its expiration date to a past date.
- * @param name the cookie name
- */
-function deleteCookie(name) {
-  document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'
-}
 </script>
 
 <template>
@@ -255,6 +284,7 @@ function deleteCookie(name) {
   <MapCreateTooltip
     :group="create_group"
     :category="create_category"
+    :latlng="create_latlng"
     :mapelem="map_elem"
     :open="createMarker_open"
   />

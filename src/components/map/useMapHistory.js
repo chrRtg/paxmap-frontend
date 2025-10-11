@@ -27,7 +27,20 @@ export function useMapHistoryComposable() {
     }
   }
 
+  /**
+   * Get the first entry of the map history
+   * @returns
+   */
+  function getFirstMapHistoryEntry() {
+    const arr = userStore.getHistory
+    if (arr.length > 0) {
+      return arr[0]
+    }
+    return null
+  }
+
   return {
     addMapHistoryEntry,
+    getFirstMapHistoryEntry,
   }
 }
