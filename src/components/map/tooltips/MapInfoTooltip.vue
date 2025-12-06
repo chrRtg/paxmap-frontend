@@ -9,7 +9,7 @@ import { useUserStore } from '@/stores/userstore'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
-import { useRouter, useRoute } from 'vue-router'
+import { useImageUploadModal } from '@/composables/useImageUploadModal'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -18,11 +18,10 @@ const props = defineProps({
   mapelem: HTMLElement, // the map element to keep tooltip inside
 })
 
-const router = useRouter()
-const route = useRoute()
 const mapStore = useMapStore()
 const userStore = useUserStore()
 const { t } = useI18n()
+const { openImageUploadModal } = useImageUploadModal()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
@@ -156,11 +155,12 @@ function copyToClipboard(text) {
   hideTooltip()
 }
 
+/**
+ * Open image upload modal
+ */
 const openAddGallery = () => {
-  router.push({
-    name: 'AddGallery',
-    params: { lang: route.params.lang },
-  })
+  hideTooltip()
+  openImageUploadModal()
 }
 </script>
 

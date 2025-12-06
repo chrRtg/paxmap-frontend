@@ -6,6 +6,8 @@ import { useHead } from '@unhead/vue'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
 import FilePondUpload from '@/components/ui/FilePondUpload.vue'
+import { useImageUploadModal } from '@/composables/useImageUploadModal'
+import type { ProcessedFile } from '@/composables/useImageUpload'
 
 const router = useRouter()
 const route = useRoute()
@@ -30,6 +32,8 @@ const isUploading = ref(false)
 const uploadError = ref('')
 const uploadSuccess = ref(false)
 
+const processedFiles = ref<ProcessedFile[]>([])
+
 const pageTitle = t('pages.addgallery.title')
 const pageDescription = t('pages.addgallery.desc')
 
@@ -40,10 +44,17 @@ useHead({
   },
 })
 
-const handleFilesSelected = async (processedFiles: any[]) => {
+const { openImageUploadModal } = useImageUploadModal()
+
+const handleOpenImageUpload = () => {
+  openImageUploadModal()
+}
+
+const handleFilesSelected = async (files: ProcessedFile[]) => {
+  processedFiles.value = files
   // Files are already processed by FilePondUpload
   // They include: file, dimensions, croppedBlob, aspectRatio
-  console.log('Selected files:', processedFiles)
+  console.log('Selected files:', processedFiles.value)
 }
 
 const handleUpload = async (processedFiles: any[]) => {
@@ -197,6 +208,37 @@ const handleCancel = () => {
           </button>
         </div>
       </form>
+
+      <!-- Open Upload Modal Button (for direct image upload) -->
+      <div class="mt-8">
+        <button
+          @click="handleOpenImageUpload"
+          class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"
+        >
+          + {{ t('addgallery.addimages') }}
+        </button>
+      </div>
+
+      <!-- Display uploaded files (optional) -->
+      <div v-if="processedFiles.length > 0" class="mt-8 space-y-4">
+        <h2 class="text-xl font-semibold">
+          {{ t('addgallery.uploadedfiles') }} ({{ processedFiles.length }})
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div
+            v-for="(file, index) in processedFiles"
+            :key="index"
+            class="bg-slate-800 rounded-lg p-4"
+          >
+            <img
+              :src="URL.createObjectURL(file.croppedBlob)"
+              :alt="`Image ${index + 1}`"
+              class="w-full h-32 object-cover rounded-lg mb-2"
+            />
+            <p class="text-sm text-gray-400">{{ file.aspectRatio }}</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
