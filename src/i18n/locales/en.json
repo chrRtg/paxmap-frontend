@@ -17,6 +17,11 @@
     "imprint": {
       "title": "PaxmaP :: Legal - Imprint and Privacy Policy",
       "desc": "Imprint and Privacy Policy for PaxmaP. PaxmaP is the ultimate interactive map for the Pax Dei MMO."
+    },
+    "addgallery": {
+      "title": "Add Gallery Images",
+      "subtitle": "Add images for",
+      "desc": "Upload and manage gallery images for locations"
     }
   },
   "mapfilter": {
@@ -112,5 +117,28 @@
     "error": {
       "title": "Error"
     }
+  },
+  "addgallery": {
+    "title": "Add Gallery Images",
+    "subtitle": "Add images for location:",
+    "images": "Images",
+    "imageinfo": "Upload up to 5 images (JPEG, PNG, WebP). Images will automatically be cropped to 4:3, 3:4, or 1:1 aspect ratio.",
+    "description": "Description",
+    "textplaceholder": "Add a description for these images...",
+    "button": "Add Images",
+    "success": "Gallery uploaded successfully! Redirecting...",
+    "error": {
+      "nolocation": "No location selected",
+      "notext": "Please add a description",
+      "noimages": "Please select at least one image",
+      "upload": "Upload failed. Please try again."
+    }
+  },
+  "common": {
+    "upload": "Upload",
+    "uploading": "Uploading...",
+    "cancel": "Cancel",
+    "back": "Back",
+    "characters": "characters"
   }
 }

@@ -5,9 +5,11 @@ import { ref, watch, nextTick } from 'vue'
 import { createPopper } from '@popperjs/core'
 import { useEventListener } from '@vueuse/core'
 import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
+import { useRouter, useRoute } from 'vue-router'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -16,7 +18,10 @@ const props = defineProps({
   mapelem: HTMLElement, // the map element to keep tooltip inside
 })
 
+const router = useRouter()
+const route = useRoute()
 const mapStore = useMapStore()
+const userStore = useUserStore()
 const { t } = useI18n()
 
 const tooltipVisible = ref(false)
@@ -150,6 +155,13 @@ function copyToClipboard(text) {
   }
   hideTooltip()
 }
+
+const openAddGallery = () => {
+  router.push({
+    name: 'AddGallery',
+    params: { lang: route.params.lang },
+  })
+}
 </script>
 
 <template>
@@ -172,12 +184,22 @@ function copyToClipboard(text) {
       <div
         class="flex items-center justify-start text-xs text-neutral-300 bg-neutral-700 hover:bg-neutral-500"
         :title="$t('mapedit.shortlink_title')"
-        @click="copyToClipboard(`${BASE_URL}map/${currentLocation.pd_id}`)"
+        @click="copyToClipboard(`${BASE_URL}${userStore.getLanguage}/map/${currentLocation.pd_id}`)"
       >
         <Icon icon="oui:copy-clipboard" width="16" height="16" class="m-1 color-primary-500" />
         {{ $t('mapedit.shortlink_button') }}
         &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
       </div>
     </div>
+  </div>
+
+  <div class="flex gap-2 mt-4">
+    <button
+      @click="openAddGallery"
+      class="flex-1 px-4 py-2 bg-primary-500 hover:bg-primary-600 rounded text-white transition-colors"
+    >
+      {{ $t('addgallery.button') }}
+    </button>
+    <!-- ...other buttons... -->
   </div>
 </template>

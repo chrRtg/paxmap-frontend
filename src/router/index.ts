@@ -52,6 +52,12 @@ const routes = [
       next({ name: 'Map', params: { lang: userStore.getLanguage } }) // or path: '/target'
     },
   },
+  {
+    path: '/:lang/add-gallery',
+    name: 'AddGallery',
+    component: () => import('@/views/viewAddGallery.vue'),
+    meta: { requiresAuth: true },
+  },
   { path: '/:lang(en|fr|de|es|pl)/gallery', name: 'Gallery', component: Gallery },
   {
     path: '/:lang(en|fr|de|es|pl)/imprint',
