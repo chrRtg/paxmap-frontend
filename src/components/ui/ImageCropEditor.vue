@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { Icon } from '@iconify/vue'
 import { Cropper } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 import type { ProcessedFile } from '@/composables/useImageUpload'
@@ -73,12 +74,16 @@ function handleClose() {
 
 <template>
   <div v-if="isOpen" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-800 rounded-lg p-6 max-w-4xl w-full space-y-6">
+    <div class="bg-neutral-800 rounded-lg p-4 max-w-4xl w-full space-y-6">
       <!-- Header -->
       <div class="flex justify-between items-center">
         <h3 class="text-2xl font-bold text-white">Crop Image</h3>
-        <button @click="handleClose" class="text-gray-400 hover:text-white text-2xl leading-none">
-          ×
+
+        <button
+          @click="handleClose"
+          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 ml-auto inline-flex items-center"
+        >
+          <Icon icon="mdi:close" width="24" height="24" />
         </button>
       </div>
 
@@ -91,9 +96,9 @@ function handleClose() {
             :key="option.value"
             @click="selectedRatio = option.value"
             :class="[
-              'px-4 py-2 rounded-lg font-semibold transition-colors',
+              'px-4 py-2 rounded-lg font-medium transition-colors',
               selectedRatio === option.value
-                ? 'bg-blue-600 text-white'
+                ? 'bg-secondary-700 text-white'
                 : 'bg-slate-700 text-gray-300 hover:bg-slate-600',
             ]"
           >
@@ -107,33 +112,17 @@ function handleClose() {
         <!-- Controls -->
         <div class="cropper-controls">
           <button @click="zoomIn" title="Zoom In" class="control-button">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 6v6m0 0v6m0-6h6m0 0h6m-18 0a9 9 0 1118 0 9 9 0 01-18 0z"
-              />
-            </svg>
+            <Icon icon="uil:plus" width="24" height="24" />
           </button>
 
           <button @click="zoomOut" title="Zoom Out" class="control-button">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-            </svg>
+            <Icon icon="uil:minus" width="24" height="24" />
           </button>
 
           <div class="control-divider"></div>
 
           <button @click="reset" title="Reset" class="control-button">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-              />
-            </svg>
+            <Icon icon="subway:fullscreen" width="24" height="24" />
           </button>
         </div>
 
@@ -156,13 +145,13 @@ function handleClose() {
       <div class="flex gap-4 justify-end">
         <button
           @click="handleClose"
-          class="px-6 py-2 rounded-lg border border-gray-500 hover:bg-slate-700 text-white transition-colors"
+          class="flex items-center font-medium text-white px-4 py-2 bg-slate-600 hover:bg-slate-900 focus:outline-none rounded-lg mt-2"
         >
           Cancel
         </button>
         <button
           @click="applyCrop"
-          class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors"
+          class="flex items-center font-medium text-white px-4 py-2 bg-primary-600 hover:bg-primary-800 focus:outline-none rounded-lg mt-2"
         >
           Apply Crop
         </button>
@@ -181,8 +170,6 @@ function handleClose() {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  background: rgb(30 41 59);
-  border-radius: 0.5rem;
   padding: 0.75rem;
   height: fit-content;
 }

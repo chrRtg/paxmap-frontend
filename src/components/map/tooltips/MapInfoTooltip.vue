@@ -190,16 +190,12 @@ const openAddGallery = () => {
         {{ $t('mapedit.shortlink_button') }}
         &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
       </div>
+      <button
+        @click="openAddGallery"
+        class="flex-1 px-4 py-2 bg-primary-500 hover:bg-primary-600 rounded text-white transition-colors"
+      >
+        {{ $t('addgallery.button') }}
+      </button>
     </div>
-  </div>
-
-  <div class="flex gap-2 mt-4">
-    <button
-      @click="openAddGallery"
-      class="flex-1 px-4 py-2 bg-primary-500 hover:bg-primary-600 rounded text-white transition-colors"
-    >
-      {{ $t('addgallery.button') }}
-    </button>
-    <!-- ...other buttons... -->
   </div>
 </template>

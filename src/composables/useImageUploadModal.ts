@@ -3,15 +3,23 @@ import ImageUploadModalView from '@/components/ui/modals/ImageUploadModalView.vu
 import type { ProcessedFile } from './useImageUpload'
 
 export function useImageUploadModal() {
-  function openImageUploadModal(onFilesSelected?: (files: ProcessedFile[]) => void) {
-    const { open, close } = useModal({
+  function openImageUploadModal(
+    onFilesSelected?: (files: ProcessedFile[], description: string) => void,
+  ) {
+    const { open, destroy } = useModal({
       component: ImageUploadModalView,
       attrs: {
-        onDone: (files: ProcessedFile[]) => {
-          onFilesSelected?.(files)
-          close()
+        onDone: (files: ProcessedFile[], description: string) => {
+          console.log('onDone called with files:', files, 'and description:', description)
+          if (onFilesSelected) {
+            onFilesSelected(files, description)
+          }
+          destroy()
         },
-        onCancel: () => close(),
+        onCancel: () => {
+          console.log('onCancel called, closing modal')
+          destroy()
+        },
       },
     })
 

@@ -1,56 +1,66 @@
 <script setup lang="ts">
-import { useModal } from 'vue-final-modal'
-import FilePondUpload from '@/components/ui/FilePondUpload.vue'
+import { VueFinalModal } from 'vue-final-modal'
+import { Icon } from '@iconify/vue'
+import GalleryImageUpload from '@/components/ui/GalleryImagesUpload.vue'
 import type { ProcessedFile } from '@/composables/useImageUpload'
 
-const props = withDefaults(
-  defineProps<{
-    onDone?: (files: ProcessedFile[]) => void
-    onCancel?: () => void
-  }>(),
-  {
-    onDone: undefined,
-    onCancel: undefined,
-  },
-)
+const emit = defineEmits<{
+  //  submit: [formData: FormData]
+  'update:modelValue': [val: boolean]
+  selectedguild: [val: string]
+}>()
 
-const { close } = useModal()
+const props = defineProps<{
+  onDone?: (files: ProcessedFile[], description: string) => void
+  onCancel?: () => void
+}>()
 
-function handleFilesSelected(files: ProcessedFile[]) {
-  props.onDone?.(files)
-  close()
-}
-
-function handleClose() {
-  props.onCancel?.()
-  close()
+function handleUpload(files: ProcessedFile[], description: string) {
+  console.log('Upload triggered with files:', files, 'and description:', description)
+  if (props.onDone) {
+    props.onDone(files, description)
+  }
 }
 </script>
 
 <template>
-  <div
-    class="fixed inset-0 bg-black/50 z-[9999] pointer-events-auto flex items-center justify-center p-4"
-    @click.self="handleClose"
+  <VueFinalModal
+    class="flex justify-center items-center"
+    @update:model-value="(val) => emit('update:modelValue', val)"
   >
-    <div class="bg-slate-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-      <!-- Header -->
-      <div
-        class="sticky top-0 bg-slate-800 border-b border-slate-700 p-6 flex justify-between items-center"
+    <div class="relative text-white bg-neutral-800 rounded-lg w-[800px] shadow">
+      <button
+        type="button"
+        class="absolute top-0 right-0 text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 ml-auto inline-flex items-center popup-close"
+        @click="emit('update:modelValue', false)"
       >
-        <h2 class="text-2xl font-bold text-white">Add Images to Gallery</h2>
-        <button @click="handleClose" class="text-gray-400 hover:text-white text-2xl leading-none">
-          ×
-        </button>
-      </div>
+        <Icon icon="material-symbols:close" width="24" height="24" />
+        <span class="sr-only">{{ $t('message.close_modal') }}</span>
+      </button>
 
-      <!-- Content -->
-      <div class="p-6">
-        <FilePondUpload :max-files="5" @files-selected="handleFilesSelected" />
+      <div class="p-5">
+        <div class="pb-5">
+          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">Add Images</p>
+          <p>Category - Locationtype on Map (at server)</p>
+        </div>
+        <GalleryImageUpload :max-files="3" @upload="handleUpload" />
       </div>
     </div>
-  </div>
+  </VueFinalModal>
 </template>
 
 <style scoped>
-/* Modal backdrop click to close can be handled by vue-final-modal */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary-500);
+  border-radius: 20px;
+  border: transparent;
+}
 </style>

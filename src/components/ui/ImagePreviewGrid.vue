@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { toast } from 'vue3-toastify'
+import { Icon } from '@iconify/vue'
 import ImageCropEditor from './ImageCropEditor.vue'
 import { createObjectURL, type AspectRatio } from '@/composables/useImageCrop'
 import type { ProcessedFile } from '@/composables/useImageUpload.ts'
@@ -96,17 +97,19 @@ async function handleCropApply(croppedBlob: Blob, aspectRatio: AspectRatio) {
           class="w-full h-48 rounded-lg border-2 border-slate-500 object-cover"
         />
         <div
-          class="absolute bottom-0 left-0 right-0 bg-black/70 rounded-b-lg p-2 text-xs text-white"
+          class="absolute bottom-0 left-0 right-0 bg-neutral-900/65 rounded-b-lg p-2 text-xs text-white"
         >
-          <p class="font-semibold">#{{ index + 1 }}</p>
-          <p>{{ file.aspectRatio }}</p>
-          <p>{{ file.dimensions.width }}×{{ file.dimensions.height }}</p>
+          <p class="truncate">{{ file.file.name }}</p>
+          <p>
+            {{ file.aspectRatio }} &nbsp; / &nbsp; {{ file.dimensions.width }} ×
+            {{ file.dimensions.height }}
+          </p>
         </div>
 
         <div
           class="absolute top-2 left-2 bg-black/70 rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white"
         >
-          ⋮⋮
+          <Icon icon="mdi:drag" width="24" height="24" />
         </div>
 
         <!-- Edit Crop Button -->
@@ -116,7 +119,7 @@ async function handleCropApply(croppedBlob: Blob, aspectRatio: AspectRatio) {
           class="absolute top-12 left-2 bg-blue-600 hover:bg-blue-700 rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white font-bold"
           title="Edit crop"
         >
-          ✂
+          <Icon icon="zondicons:edit-cut" width="20" height="20" />
         </button>
 
         <!-- Remove Button -->
