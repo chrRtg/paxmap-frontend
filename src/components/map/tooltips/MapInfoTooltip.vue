@@ -9,7 +9,7 @@ import { useUserStore } from '@/stores/userstore'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
-import { useImageUploadModal } from '@/composables/useImageUploadModal'
+import { useImageUploadModal } from '@/components/map/useImageUpload'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
