@@ -1,0 +1,169 @@
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
+import Uppy from '@uppy/core'
+import Tus from '@uppy/tus'
+import type { UppyFile } from '@uppy/core'
+import { toast } from 'vue3-toastify'
+import { cropImageToRatio } from './useImageCrop'
+
+const MAX_FILES = 4
+const originalBlobMap = new Map<string, Blob>()
+const originalUrlMap = new Map<string, string>()
+
+function ensureOriginalStored(file: UppyFile) {
+  if (!originalBlobMap.has(file.id)) {
+    const blob = file.data as Blob
+    originalBlobMap.set(file.id, blob)
+    const url = URL.createObjectURL(blob)
+    originalUrlMap.set(file.id, url)
+  }
+}
+
+export function useImageUploadWithUppy() {
+  const uppy = computed(() =>
+    new Uppy({
+      restrictions: {
+        maxNumberOfFiles: MAX_FILES,
+        allowedFileTypes: ['image/*'],
+      },
+      autoProceed: false,
+    }).use(Tus, {
+      endpoint: 'https://tusd.tusdemo.net/files/',
+    }),
+  )
+
+  const files = ref<UppyFile[]>([])
+
+  // Auto-crop image when added
+  async function autoCropImage(file: UppyFile) {
+    ensureOriginalStored(file)
+    try {
+      const blob = file.data as Blob
+      const cropResult = await cropImageToRatio(blob, file.type || 'image/jpeg')
+
+      // Update file in Uppy
+      uppy.value.setFileState(file.id, {
+        data: cropResult.croppedBlob,
+        size: cropResult.croppedBlob.size,
+        meta: {
+          ...file.meta,
+          aspectRatio: cropResult.aspectRatio,
+          originalWidth: cropResult.originalWidth,
+          originalHeight: cropResult.originalHeight,
+          croppedWidth: cropResult.croppedWidth,
+          croppedHeight: cropResult.croppedHeight,
+        },
+      })
+
+      // Update preview
+      const previewURL = URL.createObjectURL(cropResult.croppedBlob)
+      uppy.value.setFileState(file.id, {
+        preview: previewURL,
+      })
+    } catch (error) {
+      console.error('Auto-crop failed:', error)
+    }
+  }
+
+  // Watch for file changes
+  watch(
+    uppy,
+    (uppyInstance) => {
+      uppyInstance.on('file-added', async (file) => {
+        ensureOriginalStored(file)
+        await autoCropImage(file)
+        files.value = uppyInstance.getFiles()
+      })
+      uppyInstance.on('files-added', () => {
+        files.value = uppyInstance.getFiles()
+      })
+      uppyInstance.on('file-removed', () => {
+        files.value = uppyInstance.getFiles()
+      })
+      uppyInstance.on('restriction-failed', (file, error) => {
+        console.warn('Restriction failed:', error)
+        toast.error(error.message || 'File limit reached (max 4 images)')
+      })
+    },
+    { immediate: true },
+  )
+
+  // Clipboard paste handler
+  async function handlePaste(event: ClipboardEvent) {
+    const items = event.clipboardData?.items
+    if (!items) return
+
+    let addedCount = 0
+
+    for (let i = 0; i < items.length; i++) {
+      if (files.value.length + addedCount >= MAX_FILES) {
+        toast.warning(`Maximum of ${MAX_FILES} images allowed`)
+        break
+      }
+
+      const item = items[i]
+      if (item.type.indexOf('image') !== -1) {
+        const blob = item.getAsFile()
+        if (blob) {
+          try {
+            const timestamp = Date.now()
+            const extension = blob.type.split('/')[1] || 'png'
+            const fileName = `pasted-image-${timestamp}.${extension}`
+
+            uppy.value.addFile({
+              name: fileName,
+              type: blob.type,
+              data: blob,
+              source: 'clipboard',
+            })
+
+            addedCount++
+          } catch (error) {
+            console.error('Error adding pasted image:', error)
+            toast.error('Failed to add pasted image')
+          }
+        }
+      }
+    }
+
+    if (addedCount > 0) {
+      toast.success(`Added ${addedCount} image${addedCount > 1 ? 's' : ''} from clipboard`)
+    }
+  }
+
+  // Setup paste listener
+  onMounted(() => {
+    document.addEventListener('paste', handlePaste)
+  })
+
+  onUnmounted(() => {
+    document.removeEventListener('paste', handlePaste)
+  })
+
+  function getOriginalPreview(file: UppyFile): string {
+    if (originalUrlMap.has(file.id)) return originalUrlMap.get(file.id)!
+    const blob = file.data as Blob
+    const url = URL.createObjectURL(blob)
+    originalUrlMap.set(file.id, url)
+    return url
+  }
+
+  function removeFile(fileId: string) {
+    const url = originalUrlMap.get(fileId)
+    if (url) URL.revokeObjectURL(url)
+    originalUrlMap.delete(fileId)
+    originalBlobMap.delete(fileId)
+    uppy.value.removeFile(fileId)
+  }
+
+  function getFilePreview(file: UppyFile): string {
+    return file.preview || URL.createObjectURL(file.data as Blob)
+  }
+
+  return {
+    uppy,
+    files,
+    removeFile,
+    getFilePreview,
+    getOriginalPreview,
+  }
+}
