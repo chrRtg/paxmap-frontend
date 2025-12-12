@@ -5,11 +5,14 @@ import type { UppyFile } from '@uppy/core'
 import { toast } from 'vue3-toastify'
 import { cropImageToRatio } from './useImageCrop'
 
+export type Meta = Record<string, unknown>
+export type Body = Record<string, unknown>
+
 const MAX_FILES = 4
 const originalBlobMap = new Map<string, Blob>()
 const originalUrlMap = new Map<string, string>()
 
-function ensureOriginalStored(file: UppyFile) {
+function ensureOriginalStored(file: UppyFile<Meta, Body>) {
   if (!originalBlobMap.has(file.id)) {
     const blob = file.data as Blob
     originalBlobMap.set(file.id, blob)
@@ -20,7 +23,8 @@ function ensureOriginalStored(file: UppyFile) {
 
 export function useImageUploadWithUppy() {
   const uppy = computed(() =>
-    new Uppy({
+    new Uppy<Meta, Body>({
+      debug: true, // enable internal console debug
       restrictions: {
         maxNumberOfFiles: MAX_FILES,
         allowedFileTypes: ['image/*'],
@@ -31,10 +35,10 @@ export function useImageUploadWithUppy() {
     }),
   )
 
-  const files = ref<UppyFile[]>([])
+  const files = ref<UppyFile<Meta, Body>[]>([])
 
   // Auto-crop image when added
-  async function autoCropImage(file: UppyFile) {
+  async function autoCropImage(file: UppyFile<Meta, Body>) {
     ensureOriginalStored(file)
     try {
       const blob = file.data as Blob
@@ -69,8 +73,9 @@ export function useImageUploadWithUppy() {
     uppy,
     (uppyInstance) => {
       uppyInstance.on('file-added', async (file) => {
-        ensureOriginalStored(file)
-        await autoCropImage(file)
+        const typedFile = file as UppyFile<Meta, Body>
+        ensureOriginalStored(typedFile)
+        await autoCropImage(typedFile)
         files.value = uppyInstance.getFiles()
       })
       uppyInstance.on('files-added', () => {
@@ -139,7 +144,7 @@ export function useImageUploadWithUppy() {
     document.removeEventListener('paste', handlePaste)
   })
 
-  function getOriginalPreview(file: UppyFile): string {
+  function getOriginalPreview(file: UppyFile<Meta, Body>): string {
     if (originalUrlMap.has(file.id)) return originalUrlMap.get(file.id)!
     const blob = file.data as Blob
     const url = URL.createObjectURL(blob)
@@ -155,7 +160,7 @@ export function useImageUploadWithUppy() {
     uppy.value.removeFile(fileId)
   }
 
-  function getFilePreview(file: UppyFile): string {
+  function getFilePreview(file: UppyFile<Meta, Body>): string {
     return file.preview || URL.createObjectURL(file.data as Blob)
   }
 

@@ -5,8 +5,11 @@ import { Cropper } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 import type { UppyFile } from '@uppy/core'
 
+export type Meta = Record<string, unknown>
+export type Body = Record<string, unknown>
+
 const props = defineProps<{
-  file: UppyFile | null
+  file: UppyFile<Meta, Body> | null
   visible: boolean
   src: string
 }>()
@@ -90,10 +93,8 @@ function handleClose() {
           <button
             v-for="opt in ['1:1', '4:3', '3:4']"
             :key="opt"
-            class="px-3 py-1 rounded border"
-            :class="
-              aspect === opt ? 'bg-blue-600 border-blue-500' : 'border-slate-600 bg-slate-800'
-            "
+            class="px-3 py-1 rounded text-white"
+            :class="aspect === opt ? 'bg-primary-500' : 'bg-secondary-600'"
             @click="aspect = opt as any"
           >
             {{ opt }}

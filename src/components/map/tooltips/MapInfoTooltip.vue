@@ -178,22 +178,27 @@ const openAddGallery = () => {
         <Icon icon="mdi:close" width="18" height="18" />
       </div>
       <div class="font-semibold text-sm mb-1">{{ currentLocation.cat_name }}</div>
-      <div v-if="currentLocation.description" class="text-sm bg-primary-900 p-1 mb-1">
+      <div
+        v-if="currentLocation.description"
+        class="text-sm bg-primary-900 p-1 mb-1 wrap-break-word"
+      >
         {{ currentLocation.description }}
       </div>
-      <div
-        class="flex items-center justify-start text-xs text-neutral-300 bg-neutral-700 hover:bg-neutral-500"
+
+      <button
+        class="flex items-center text-sm font-medium text-white p-1 bg-secondary-600 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
         :title="$t('mapedit.shortlink_title')"
         @click="copyToClipboard(`${BASE_URL}${userStore.getLanguage}/map/${currentLocation.pd_id}`)"
       >
-        <Icon icon="oui:copy-clipboard" width="16" height="16" class="m-1 color-primary-500" />
+        <Icon icon="lucide:clipboard-copy" width="20" height="20" class="m-1 color-primary-500" />
         {{ $t('mapedit.shortlink_button') }}
         &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
-      </div>
+      </button>
       <button
         @click="openAddGallery"
-        class="flex-1 px-4 py-2 bg-primary-500 hover:bg-primary-600 rounded text-white transition-colors"
+        class="flex items-center text-sm font-medium text-white p-1 bg-primary-600 hover:bg-primary-800 focus:outline-none w-full rounded-lg mt-2"
       >
+        <Icon icon="tabler:camera" width="20" height="20" class="m-1 color-primary-500" />
         {{ $t('addgallery.button') }}
       </button>
     </div>

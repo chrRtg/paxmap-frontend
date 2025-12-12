@@ -3,10 +3,11 @@
 import { ref } from 'vue'
 import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
-import { Dropzone, UploadButton, UppyContextProvider } from '@uppy/vue'
+import { UploadButton, UppyContextProvider } from '@uppy/vue'
 import { useImageUploadWithUppy } from './composables/useImageUploadWithUppy'
 import ImageFileGrid from './ui/ImageFileGrid.vue'
 import ImageCropDialog from './ui/ImageCropDialog.vue'
+import CustomDropzone from './ui/CustomDropzone.vue'
 import type { UppyFile } from '@uppy/core'
 
 const props = defineProps<{
@@ -23,11 +24,11 @@ const emit = defineEmits<{
 
 const { uppy, files, removeFile, getFilePreview, getOriginalPreview } = useImageUploadWithUppy()
 
-const cropFile = ref<UppyFile | null>(null)
+const cropFile = ref<UppyFile<any, any> | null>(null)
 const cropSrc = ref('')
 const cropVisible = ref(false)
 
-function openCrop(file: UppyFile) {
+function openCrop(file: UppyFile<any, any>) {
   cropFile.value = file
   // ✅ use the original image, not the already-cropped one
   cropSrc.value = getOriginalPreview(file)
@@ -97,14 +98,15 @@ function handleReorder(newFiles: any) {
         <p class="text-sm text-gray-400">Category - Locationtype on Map (at server)</p>
       </div>
 
-      <UppyContextProvider :uppy="uppy">
+      <UppyContextProvider :uppy="uppy as any">
         <main class="p-5 flex-1 overflow-y-auto">
           <article class="pr-2 mb-5">
-            <Dropzone />
+            <!-- Replace default Dropzone -->
+            <CustomDropzone :uppy="uppy as any" />
 
             <ImageFileGrid
-              :files="files"
-              :uppy="uppy"
+              :files="files as any"
+              :uppy="uppy as any"
               :get-file-preview="getFilePreview"
               @remove-file="removeFile"
               @edit-file="openCrop"
@@ -124,7 +126,7 @@ function handleReorder(newFiles: any) {
 
   <ImageCropDialog
     :visible="cropVisible"
-    :file="cropFile"
+    :file="cropFile as any"
     :src="cropSrc"
     @close="closeCrop"
     @apply="applyCrop"
@@ -132,6 +134,34 @@ function handleReorder(newFiles: any) {
 </template>
 
 <style src="@uppy/vue/css/style.css"></style>
+
+<style>
+button[data-uppy-element='upload-button'] {
+  background-color: var(--color-primary-600);
+  color: white;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1.25rem;
+}
+button[data-uppy-element='upload-button']:hover {
+  background-color: var(--color-primary-900);
+}
+
+button[data-uppy-element='upload-button'][data-state='init'] {
+  background-color: var(--color-slate-600);
+}
+button[data-uppy-element='upload-button'][data-state='init']:hover {
+  background-color: var(--color-slate-900);
+}
+
+button[data-uppy-element='upload-button'][data-state='uploading'] {
+  background-color: #0e1de9;
+  cursor: progress;
+}
+
+button[data-uppy-element='upload-button'][data-state='error'] {
+  background-color: #dc2626;
+}
+</style>
 
 <style scoped>
 ::-webkit-scrollbar {

@@ -4,18 +4,21 @@ import { Icon } from '@iconify/vue'
 import type { UppyFile } from '@uppy/core'
 import type Uppy from '@uppy/core'
 
+export type Meta = Record<string, unknown>
+export type Body = Record<string, unknown>
+
 interface Props {
-  files: UppyFile[]
+  files: UppyFile<Meta, Body>[]
   uppy: Uppy
-  getFilePreview: (file: UppyFile) => string
+  getFilePreview: (file: UppyFile<Meta, Body>) => string
 }
 
 const props = defineProps<Props>()
 
 const emit = defineEmits<{
   removeFile: [fileId: string]
-  editFile: [file: UppyFile]
-  reorder: [files: UppyFile[]]
+  editFile: [file: UppyFile<Meta, Body>]
+  reorder: [files: UppyFile<Meta, Body>[]]
 }>()
 
 const draggedIndex = ref<number | null>(null)
@@ -54,7 +57,8 @@ function handleDrop(dropIndex: number, event: DragEvent) {
   newFiles.splice(dropIndex, 0, draggedFile)
 
   // Update Uppy's file order
-  props.uppy.setState({ files: Object.fromEntries(newFiles.map((f) => [f.id, f])) })
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  props.uppy.setState({ files: Object.fromEntries(newFiles.map((f) => [f.id, f])) } as any)
 
   // 🔄 Notify parent to refresh its files ref
   emit('reorder', newFiles)
