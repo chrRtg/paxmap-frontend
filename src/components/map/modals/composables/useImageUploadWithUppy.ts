@@ -4,6 +4,7 @@ import Tus from '@uppy/tus'
 import type { UppyFile } from '@uppy/core'
 import { toast } from 'vue3-toastify'
 import { cropImageToRatio } from './useImageCrop'
+import i18n from '@/i18n'
 
 export type Meta = Record<string, unknown>
 export type Body = Record<string, unknown>
@@ -64,7 +65,7 @@ export function useImageUploadWithUppy() {
         preview: previewURL,
       })
     } catch (error) {
-      console.error('Auto-crop failed:', error)
+      console.error(i18n.global.t('imageupload.crop.error.auto_crop_failed', { message: error }))
     }
   }
 
@@ -85,8 +86,10 @@ export function useImageUploadWithUppy() {
         files.value = uppyInstance.getFiles()
       })
       uppyInstance.on('restriction-failed', (file, error) => {
-        console.warn('Restriction failed:', error)
-        toast.error(error.message || 'File limit reached (max 4 images)')
+        toast.error(
+          error.message ||
+            i18n.global.t('imageupload.toast.file_limit_reached', { max: MAX_FILES }),
+        )
       })
     },
     { immediate: true },
@@ -101,7 +104,7 @@ export function useImageUploadWithUppy() {
 
     for (let i = 0; i < items.length; i++) {
       if (files.value.length + addedCount >= MAX_FILES) {
-        toast.warning(`Maximum of ${MAX_FILES} images allowed`)
+        toast.warning(i18n.global.t('imageupload.toast.max_images_allowed', { max: MAX_FILES }))
         break
       }
 
@@ -124,14 +127,18 @@ export function useImageUploadWithUppy() {
             addedCount++
           } catch (error) {
             console.error('Error adding pasted image:', error)
-            toast.error('Failed to add pasted image')
+            toast.error(i18n.global.t('error.paste_image_failed'))
           }
         }
       }
     }
 
     if (addedCount > 0) {
-      toast.success(`Added ${addedCount} image${addedCount > 1 ? 's' : ''} from clipboard`)
+      toast.success(
+        addedCount === 1
+          ? i18n.global.t('toast.added_from_clipboard_singular')
+          : i18n.global.t('toast.added_from_clipboard_plural', { count: addedCount }),
+      )
     }
   }
 

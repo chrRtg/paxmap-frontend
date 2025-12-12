@@ -1,4 +1,24 @@
 {
+  "common": {
+    "browse": "browse",
+    "mb": "MB",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "remove": "Remove"
+  },
+  "message": {
+    "close_modal": "Close popup",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "info": {
+      "loc_not_found": "Location ID {msg} not found",
+      "loc_switched": "Server switched to {msg} to show requested server specific location"
+    },
+    "error": {
+      "title": "Error"
+    }
+  },
   "nav": {
     "map": "Map",
     "help": "Help",
@@ -19,9 +39,7 @@
       "desc": "Imprint and Privacy Policy for PaxmaP. PaxmaP is the ultimate interactive map for the Pax Dei MMO."
     },
     "addgallery": {
-      "title": "Add Gallery Images",
-      "subtitle": "Add images for",
-      "desc": "Upload and manage gallery images for locations"
+      "button": "Add Images"
     }
   },
   "mapfilter": {
@@ -105,17 +123,45 @@
     "password": "Password",
     "submit": "Login with username and password"
   },
-  "message": {
-    "close_modal": "Close popup",
-    "cancel": "Cancel",
-    "save": "Save",
-    "delete": "Delete",
-    "info": {
-      "loc_not_found": "Location ID {msg} not found",
-      "loc_switched": "Server switched to {msg} to show requested server specific location"
+  "imageupload": {
+    "dropzone": {
+      "drop_here_or": "Drop images here or",
+      "supported_and_limit": "Supported: PNG, JPEG, WebP · Max {max} images"
+    },
+    "modal": {
+      "add_images": "Add Images",
+      "category_locationtype": "Category - Location type on Map (at server)",
+      "paste_hint": "You can also paste images from clipboard (Ctrl+V / Cmd+V)",
+      "auto_crop_hint": "Images are auto-cropped; you can adjust crop & ratio manually"
+    },
+    "grid": {
+      "drag_to_reorder": "Drag images to reorder them",
+      "pasted": "Pasted"
+    },
+    "crop": {
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "reset_zoom": "Reset zoom",
+      "percent_100": "100%",
+      "edit_crop": "Edit crop",
+      "crop_ratio": "Crop ratio",
+      "error": {
+        "auto_crop_failed": "Auto-crop failed:"
+      }
+    },
+    "toast": {
+      "added_images_singular": "Added 1 image",
+      "added_images_plural": "Added {count} images",
+      "added_from_clipboard_singular": "Added 1 image from clipboard",
+      "added_from_clipboard_plural": "Added {count} images from clipboard",
+      "file_limit_reached": "File limit reached (max {max} images)",
+      "max_images_allowed": "Maximum of {max} images allowed"
     },
     "error": {
-      "title": "Error"
+      "canvas_context_failed": "Failed to get canvas context",
+      "blob_creation_failed": "Failed to create blob",
+      "crop_failed": "Failed to crop image: {message}",
+      "paste_image_failed": "Failed to add pasted image"
     }
   }
 }

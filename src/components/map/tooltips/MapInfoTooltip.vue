@@ -199,7 +199,7 @@ const openAddGallery = () => {
         class="flex items-center text-sm font-medium text-white p-1 bg-primary-600 hover:bg-primary-800 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon icon="tabler:camera" width="20" height="20" class="m-1 color-primary-500" />
-        {{ $t('addgallery.button') }}
+        {{ $t('pages.addgallery.button') }}
       </button>
     </div>
   </div>
