@@ -83,7 +83,7 @@ function handleReorder(newFiles: any) {
     @opened="emit('opened')"
   >
     <div
-      class="relative text-white bg-neutral-800 rounded-lg w-[90vh] shadow max-h-[90vh] flex flex-col"
+      class="relative text-white bg-neutral-800 rounded-lg w-[90vw] shadow max-h-[90vh] flex flex-col"
     >
       <button
         type="button"
@@ -95,7 +95,9 @@ function handleReorder(newFiles: any) {
       </button>
 
       <div class="p-5 flex-shrink-0">
-        <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">{{ $t('imageupload.add_images') }}</p>
+        <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
+          {{ $t('imageupload.add_images') }}
+        </p>
         <p class="text-sm text-gray-400">{{ $t('imageupload.category_locationtype') }}</p>
       </div>
 
