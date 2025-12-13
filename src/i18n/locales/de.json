@@ -15,10 +15,10 @@
     "unknown_error": "Es ist ein unbekannter Fehler aufgetreten",
     "welcome": "Willkommen, du bist eingeloggt!",
     "fetch_profile_failed": "Profil abrufen fehlgeschlagen: {msg}",
-    "markervisibility_own": "Du siehst nur deine eigenen Standorte.",
-    "markervisibility_clan": "Du siehst Standorte von dir und deinen Clanmitgliedern.",
-    "markervisibility_all": "Du siehst alle Standorte, du hast keine Einschränkungen ausgewählt.",
-    "markervisibility_change": "Dies kannst du im Benutzermenü (oben rechts) ändern.",
+    "markervisibility_own": "du siehst nur deine eigenen Standorte.",
+    "markervisibility_clan": "du siehst Standorte von dir und deinen Clanmitgliedern.",
+    "markervisibility_all": "du siehst alle Standorte, du hast keine Einschränkungen ausgewählt.",
+    "markervisibility_change": "Das kannst du im Benutzermenü (oben rechts) ändern.",
     "login_failed": "Fehler bei der Anmeldung",
     "config_title": "Konfiguriere dein PaxmaP-Erlebnis"
   },
@@ -36,9 +36,7 @@
     "cancel": "Abbrechen",
     "delete": "Löschen",
     "save": "Speichern",
-    "error": {
-      "title": "Fehler"
-    },
+    "error": { "title": "Fehler" },
     "info": {
       "loc_not_found": "Standort-ID {msg} nicht gefunden",
       "loc_switched": "Server auf {msg} umgeschaltet, um den angeforderten serverspezifischen Standort anzuzeigen"
@@ -47,7 +45,7 @@
   "guild": {
     "select_guild": "Bitte wähle deine Gilde aus",
     "why_footer": "Wenn du deine Gilde auswählst, kannst du nur von dir und deiner Gilde erstellte Standorte anzeigen lassen.",
-    "your_guild": "Eure Pax Dei Gilde",
+    "your_guild": "Deine Pax Dei Gilde",
     "button": "Wähle deine Gilde aus",
     "menu_subtitle": "Wenn du Pax Dei alleine oder mit deiner Gilde entdecken möchtest, kannst du alle Standorte ausblenden, die nicht von dir oder deiner Gilde erstellt wurden.",
     "menu_title": "Sichtbarkeit von Standorten",
@@ -68,13 +66,13 @@
       "notapi": "Zwischenablage-API wird nicht unterstützt",
       "notcopy": "Text konnte nicht kopiert werden: {msg}",
       "http_create_err": "HTTP-Fehler beim Anlegen eines Standorts! Status: {msg}",
-      "http_create_err_unspec": "Fehler beim Speichern deines neuen Standorts &raquo;{msg}&laquo;",
+      "http_create_err_unspec": "Fehler beim Speichern deines neuen Standorts »{msg}«",
       "http_delete_err": "HTTP-Fehler beim Löschen eines Standorts! Status: {msg}",
-      "http_delete_err_unspec": "Fehler beim Löschen deines Standorts &raquo;{msg}&laquo;",
+      "http_delete_err_unspec": "Fehler beim Löschen deines Standorts »{msg}«",
       "http_err_fetch": "InitMap, FetchAPI Endpunkt {cnt} fehlgeschlagen: {msg}",
       "http_err_multifetch": "Unerwarteter Fehler in composables/useMultiFetch.ts: {msg}",
       "http_update_err": "HTTP-Fehler beim Aktualisieren des Standorts! Status: {msg}",
-      "http_update_err_unspec": "Fehler beim Speichern deines aktualisierten Standorts &raquo;{msg}&laquo;"
+      "http_update_err_unspec": "Fehler beim Speichern deines aktualisierten Standorts »{msg}«"
     },
     "info": {
       "copied": "Standort-Shortlink in die Zwischenablage kopiert",
@@ -85,12 +83,14 @@
     "shortlink_button": "Kurzlink kopieren",
     "shortlink_title": "Standort-Shortlink in die Zwischenablage kopieren",
     "new_marker": "Neu:",
-    "textbox_placeholder": "Füge einige Notizen hinzu ..."
+    "textbox_placeholder": "Füge einige Notizen hinzu ...",
+    "save_location": "Standort speichern"
   },
   "preset": {
     "title_delete": "Lösche diese Voreinstellung",
     "title_edit": "Bearbeite diese Voreinstellung",
-    "title_save": "Speichere die aktuelle Filtereinstellung als Voreinstellung"
+    "title_save": "Speichere die aktuelle Filtereinstellung als Voreinstellung",
+    "select_preset": "Voreinstellung wählen"
   },
   "server": {
     "select_server": "Bitte wähle deinen Server aus",
@@ -111,6 +111,48 @@
     "imprint": {
       "desc": "Impressum und Datenschutzerklärung für PaxmaP. PaxmaP ist die ultimative interaktive Karte für das Pax Dei MMO.",
       "title": "PaxmaP :: Kleingedrucktes - Impressum und Datenschutzerklärung"
+    },
+    "addgallery": { "button": "Bilder hinzufügen" }
+  },
+  "common": {
+    "apply": "Bewerbung",
+    "browse": "durchsuchen",
+    "cancel": "Abbrechen",
+    "mb": "MB",
+    "remove": "entfernen"
+  },
+  "imageupload": {
+    "add_images": "Bilder hinzufügen",
+    "category_locationtype": "Kategorie - Standorttyp auf Karte (am Server)",
+    "crop": {
+      "aspect_ratio": "Bildseitenverhältnis",
+      "crop_ratio": "Verhältnis der Ernteerträge",
+      "edit_crop": "Ernte bearbeiten",
+      "error": { "auto_crop_failed": "Automatisches Zuschneiden fehlgeschlagen:" },
+      "percent_100": "100%",
+      "reset_zoom": "Zoom zurücksetzen",
+      "title": "Bild beschneiden",
+      "zoom_in": "Vergrößern",
+      "zoom_out": "Verkleinern"
+    },
+    "dropzone": {
+      "drop_here_or": "Bilder hier ablegen oder",
+      "supported_and_limit": "Unterstützt: PNG, JPEG, WebP - Max {max} Bilder"
+    },
+    "error": {
+      "blob_creation_failed": "Blob konnte nicht erstellt werden",
+      "canvas_context_failed": "Canvas-Kontext konnte nicht abgerufen werden",
+      "crop_failed": "Bild kann nicht zugeschnitten werden: {Meldung}",
+      "paste_image_failed": "Eingefügtes Bild konnte nicht hinzugefügt werden",
+      "uppy_addfile_error:": "UPPY: Bilddatei kann nicht hinzugefügt werden:"
+    },
+    "grid": { "drag_to_reorder": "Ziehe Bilder, um sie neu anzuordnen", "pasted": "Eingefügt" },
+    "hint": "Du kannst auch Bilder aus der Zwischenablage einfügen (Strg+V / Cmd+V). Bilder werden automatisch beschnitten. Du kannst den Zuschnitt und das Verhältnis manuell anpassen. Ziehe Bilder, um sie neu anzuordnen.",
+    "toast": {
+      "added_from_clipboard": "1 Bild aus der Zwischenablage hinzugefügt | {Anzahl} Bilder aus der Zwischenablage hinzugefügt",
+      "added_images": "1 Bild hinzugefügt | {Anzahl} Bilder hinzugefügt",
+      "file_limit_reached": "Dateilimit erreicht (max {max} Bilder)",
+      "max_images_allowed": "Maximal zulässige Anzahl von {max} Bildern"
     }
   }
 }

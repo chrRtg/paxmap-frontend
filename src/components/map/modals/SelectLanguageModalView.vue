@@ -29,7 +29,9 @@ const props = defineProps<{
 
       <div class="p-5">
         <div class="">
-          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">your Pax Dei Server</p>
+          <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
+            {{ $t('server.title') }}
+          </p>
           <p>{{ $t('language.select') }}</p>
         </div>
         <ul class="mt-5">

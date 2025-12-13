@@ -8,6 +8,7 @@ import { useImageUploadWithUppy } from './composables/useImageUploadWithUppy'
 import ImageFileGrid from './ui/ImageFileGrid.vue'
 import ImageCropDialog from './ui/ImageCropDialog.vue'
 import CustomDropzone from './ui/CustomDropzone.vue'
+
 import type { UppyFile } from '@uppy/core'
 
 const props = defineProps<{
@@ -94,8 +95,8 @@ function handleReorder(newFiles: any) {
       </button>
 
       <div class="p-5 flex-shrink-0">
-        <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">Add Images</p>
-        <p class="text-sm text-gray-400">Category - Locationtype on Map (at server)</p>
+        <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">{{ $t('imageupload.add_images') }}</p>
+        <p class="text-sm text-gray-400">{{ $t('imageupload.category_locationtype') }}</p>
       </div>
 
       <UppyContextProvider :uppy="uppy as any">
@@ -118,8 +119,7 @@ function handleReorder(newFiles: any) {
         </main>
       </UppyContextProvider>
       <div class="text-xs text-neutral-300 m-2 p-2 bg-neutral-700">
-        You can also paste images from clipboard (Ctrl+V / Cmd+V). &nbsp; Images are auto-cropped;
-        you can adjust crop & ratio manually.&nbsp;Drag images to reorder them.
+        {{ $t('imageupload.hint') }}
       </div>
     </div>
   </VueFinalModal>

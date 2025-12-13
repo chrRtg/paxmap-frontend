@@ -3,7 +3,9 @@ import { ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import type { UppyFile } from '@uppy/core'
 import type Uppy from '@uppy/core'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 export type Meta = Record<string, unknown>
 export type Body = Record<string, unknown>
 
@@ -100,6 +102,7 @@ function handleDragEnd() {
             type="button"
             @click.stop="emit('removeFile', file.id)"
             class="absolute top-2 right-2 bg-red-600 hover:bg-red-700 rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+            :title="t('common.remove')"
           >
             <Icon icon="material-symbols:close" width="18" height="18" class="text-white" />
           </button>
@@ -109,7 +112,7 @@ function handleDragEnd() {
             type="button"
             @click.stop="emit('editFile', file)"
             class="absolute top-2 left-2 bg-blue-600 hover:bg-blue-700 rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            title="Edit crop"
+            :title="t('imageupload.crop.title')"
           >
             <Icon icon="mdi:crop" width="18" height="18" class="text-white" />
           </button>

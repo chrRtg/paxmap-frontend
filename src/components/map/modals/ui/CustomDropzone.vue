@@ -4,11 +4,13 @@ import { useDropZone } from '@vueuse/core'
 import type Uppy from '@uppy/core'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
   uppy: Uppy
 }>()
 
+const { t } = useI18n()
 const fileInput = ref<HTMLInputElement | null>(null)
 const zoneRef = ref<HTMLElement | null>(null)
 
@@ -26,11 +28,11 @@ function addFilesToUppy(fileList: FileList | File[]) {
       })
       added++
     } catch (e) {
-      console.error('uppy.addFile error', e)
+      console.error(t('imageupload.error.uppy_addfile_error'), e)
     }
   })
   if (added > 0) {
-    toast.success(`Added ${added} image${added > 1 ? 's' : ''}`)
+    toast.success(t('imageupload.toast.added_images', { count: added }))
   }
 }
 
@@ -79,9 +81,12 @@ function handleFileChange(e: Event) {
     <div class="flex flex-col items-center gap-2 select-none">
       <Icon icon="mdi:image-multiple" width="36" height="36" class="text-slate-300" />
       <p class="text-slate-200">
-        Drop images here or <span class="text-primary-500 underline">browse</span>
+        {{ t('imageupload.dropzone.drop_here_or') }}
+        <span class="text-primary-500 underline">{{ t('common.browse') }}</span>
       </p>
-      <p class="text-xs text-slate-400">Supported: PNG, JPEG, WebP · Max 4 images</p>
+      <p class="text-xs text-slate-400">
+        {{ t('imageupload.dropzone.supported_and_limit', { max: 4 }) }}
+      </p>
     </div>
   </div>
 </template>

@@ -49,7 +49,8 @@
     "new_marker": "Novedad:",
     "shortlink_button": "Copiar enlace corto",
     "shortlink_title": "Copiar enlace directo de ubicación al portapapeles",
-    "textbox_placeholder": "Añade algunas notas..."
+    "textbox_placeholder": "Añade algunas notas...",
+    "save_location": "Guardar ubicación"
   },
   "mapfilter": {
     "filter": "Filtro",
@@ -88,18 +89,23 @@
     "map": {
       "title": "PaxmaP :: Mapa – Mapa interactivo para Pax Dei MMO",
       "desc": "PaxmaP es el mapa interactivo definitivo para el MMO Pax Dei. Descubre lugares, recursos y secretos en Merrie, Kerys, Inis Gallia, Lyonesse y Ancien."
+    },
+    "addgallery": {
+      "button": "Añadir imágenes"
     }
   },
   "preset": {
     "title_delete": "Eliminar este ajuste preestablecido",
     "title_save": "guardar la configuración del filtro actual como preestablecida",
-    "title_edit": "Editar este ajuste preestablecido"
+    "title_edit": "Editar este ajuste preestablecido",
+    "select_preset": "Seleccionar preselección"
   },
   "server": {
     "msg_no_server": "Aún no se ha seleccionado ningún servidor",
     "select_server": "Por favor seleccione su servidor",
     "title": "tu servidor Pax Dei",
-    "why_footer": "Tu servidor importa: selecciónalo para desbloquear ubicaciones creadas por jugadores."
+    "why_footer": "Tu servidor importa: selecciónalo para desbloquear ubicaciones creadas por jugadores.",
+    "menu_title": "Servidor Pax Dei que utiliza"
   },
   "user": {
     "config_title": "configura tu experiencia PaxmaP",
@@ -111,5 +117,51 @@
     "markervisibility_own": "Sólo ves tus propios marcadores.",
     "unknown_error": "Se produjo un error desconocido",
     "welcome": "¡Bienvenido, has iniciado sesión!"
+  },
+  "common": {
+    "apply": "Solicitar",
+    "browse": "consulte",
+    "cancel": "Cancelar",
+    "mb": "MB",
+    "remove": "Eliminar"
+  },
+  "imageupload": {
+    "add_images": "Añadir imágenes",
+    "category_locationtype": "Categoría - Tipo de ubicación en el mapa (en el servidor)",
+    "crop": {
+      "aspect_ratio": "Relación de aspecto",
+      "crop_ratio": "Proporción de cultivos",
+      "edit_crop": "Editar cultivo",
+      "error": {
+        "auto_crop_failed": "Fallo en el recorte automático:"
+      },
+      "percent_100": "100%",
+      "reset_zoom": "Restablecer zoom",
+      "title": "Recortar imagen",
+      "zoom_in": "Ampliar",
+      "zoom_out": "Alejar"
+    },
+    "dropzone": {
+      "drop_here_or": "Suelte las imágenes aquí o",
+      "supported_and_limit": "Compatible: PNG, JPEG, WebP - Max {max} imágenes"
+    },
+    "error": {
+      "blob_creation_failed": "Error al crear blob",
+      "canvas_context_failed": "Error al obtener el contexto del lienzo",
+      "crop_failed": "Error al recortar la imagen: {mensaje}",
+      "paste_image_failed": "Error al añadir la imagen pegada",
+      "uppy_addfile_error:": "UPPY: Fallo al añadir archivo de imagen:"
+    },
+    "grid": {
+      "drag_to_reorder": "Arrastre las imágenes para reordenarlas",
+      "pasted": "Pegado"
+    },
+    "hint": "También puedes pegar imágenes desde el portapapeles (Ctrl+V / Cmd+V).   Las imágenes se recortan automáticamente.   Puedes ajustar el recorte y la proporción manualmente. Arrastra las imágenes para reordenarlas.",
+    "toast": {
+      "added_from_clipboard": "Añadida 1 imagen desde el portapapeles | Añadidas {count} imágenes desde el portapapeles",
+      "added_images": "Añadida 1 imagen | Añadidas {count} imágenes",
+      "file_limit_reached": "Límite de archivos alcanzado (máx {máx} imágenes)",
+      "max_images_allowed": "Máximo de {max} imágenes permitidas"
+    }
   }
 }

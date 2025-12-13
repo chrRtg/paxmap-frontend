@@ -127,18 +127,14 @@ export function useImageUploadWithUppy() {
             addedCount++
           } catch (error) {
             console.error('Error adding pasted image:', error)
-            toast.error(i18n.global.t('error.paste_image_failed'))
+            toast.error(i18n.global.t('imageupload.error.paste_image_failed'))
           }
         }
       }
     }
 
     if (addedCount > 0) {
-      toast.success(
-        addedCount === 1
-          ? i18n.global.t('toast.added_from_clipboard_singular')
-          : i18n.global.t('toast.added_from_clipboard_plural', { count: addedCount }),
-      )
+      toast.success(i18n.global.t('imageupload.toast.added_from_clipboard', { count: addedCount }))
     }
   }
 

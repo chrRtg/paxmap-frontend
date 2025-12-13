@@ -2,9 +2,11 @@
 import { ref, computed } from 'vue'
 import { Icon } from '@iconify/vue'
 import { Cropper } from 'vue-advanced-cropper'
-import 'vue-advanced-cropper/dist/style.css'
 import type { UppyFile } from '@uppy/core'
+import { useI18n } from 'vue-i18n'
+import 'vue-advanced-cropper/dist/style.css'
 
+const { t } = useI18n()
 export type Meta = Record<string, unknown>
 export type Body = Record<string, unknown>
 
@@ -76,7 +78,7 @@ function handleClose() {
     <div class="bg-neutral-800 rounded-lg p-4 w-[90vw] h-[90vh] space-y-6">
       <!-- Header -->
       <div class="flex justify-between items-center">
-        <h3 class="text-2xl font-bold text-white">Crop Image</h3>
+        <h3 class="text-2xl font-bold text-white">{{ t('imageupload.crop.title') }}</h3>
 
         <button
           @click="handleClose"
@@ -88,13 +90,13 @@ function handleClose() {
 
       <!-- Aspect Ratio Selector -->
       <div class="space-y-2">
-        <label class="text-sm text-gray-400">Aspect Ratio:</label>
+        <label class="text-sm text-gray-400">{{ t('imageupload.crop.aspect_ratio') }}</label>
         <div class="flex gap-2">
           <button
             v-for="opt in ['1:1', '4:3', '3:4']"
             :key="opt"
             class="px-3 py-1 rounded text-white"
-            :class="aspect === opt ? 'bg-primary-500' : 'bg-secondary-600'"
+            :class="aspect === opt ? 'bg-primary-500' : 'bg-secondary-600 hover:bg-secondary-800'"
             @click="aspect = opt as any"
           >
             {{ opt }}
@@ -106,17 +108,17 @@ function handleClose() {
       <div class="cropper-container">
         <!-- Controls -->
         <div class="cropper-controls">
-          <button @click="zoomIn" title="Zoom In" class="control-button">
+          <button @click="zoomIn" :title="t('imageupload.crop.zoom_in')" class="control-button">
             <Icon icon="uil:plus" width="24" height="24" />
           </button>
 
-          <button @click="zoomOut" title="Zoom Out" class="control-button">
+          <button @click="zoomOut" :title="t('imageupload.crop.zoom_out')" class="control-button">
             <Icon icon="uil:minus" width="24" height="24" />
           </button>
 
           <div class="control-divider"></div>
 
-          <button @click="reset" title="Reset" class="control-button">
+          <button @click="reset" :title="t('imageupload.crop.reset_zoom')" class="control-button">
             <Icon icon="subway:fullscreen" width="24" height="24" />
           </button>
         </div>
@@ -141,13 +143,13 @@ function handleClose() {
           @click="handleClose"
           class="flex items-center font-medium text-white px-4 py-2 bg-slate-600 hover:bg-slate-900 focus:outline-none rounded-lg mt-2"
         >
-          Cancel
+          {{ $t('common.cancel') }}
         </button>
         <button
           @click="handleApply"
           class="flex items-center font-medium text-white px-4 py-2 bg-primary-600 hover:bg-primary-800 focus:outline-none rounded-lg mt-2"
         >
-          Apply Crop
+          {{ $t('imageupload.crop.title') }}
         </button>
       </div>
     </div>

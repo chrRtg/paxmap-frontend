@@ -134,6 +134,7 @@ function disableMarkerEditable(restorePosition = false) {
  * Marker onDragStart event handlers
  * @param event Drag event
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function onDragStart(event) {
   tooltipEl.value.style.display = 'none'
 }
@@ -142,6 +143,7 @@ function onDragStart(event) {
  *
  * @param event Drag event
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function onDragEnd(event) {
   tooltipEl.value.style.display = 'block'
   updateTooltip()
@@ -239,7 +241,11 @@ function getLocation(locid) {
           @click.prevent="saveLocation"
           class="flex items-center text-sm bg-primary-500 hover:bg-primary-700 focus:outline-none rounded-lg ml-auto m-1 px-6"
         >
-          <Icon icon="material-symbols:save-outline" class="size-6" title="save location" />
+          <Icon
+            icon="material-symbols:save-outline"
+            class="size-6"
+            :title="$t('mapedit.save_location')"
+          />
           {{ $t('message.save') }}
         </button>
       </div>

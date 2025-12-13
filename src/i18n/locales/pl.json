@@ -49,7 +49,8 @@
     "new_marker": "Nowy:",
     "shortlink_button": "Skopiuj krótki link",
     "shortlink_title": "Skopiuj skrót lokalizacji do schowka",
-    "textbox_placeholder": "Dodaj kilka notatek..."
+    "textbox_placeholder": "Dodaj kilka notatek...",
+    "save_location": "Zapisz lokalizację"
   },
   "mapfilter": {
     "filter": "Filtr",
@@ -88,12 +89,16 @@
     "map": {
       "desc": "PaxmaP to najlepsza interaktywna mapa do gry MMO Pax Dei. \nOdkryj lokalizacje, zasoby i sekrety w Merrie, Kerys, Inis Gallia, Lyonesse i Ancien.",
       "title": "PaxmaP :: Mapa - Interaktywna mapa do gry MMO Pax Dei"
+    },
+    "addgallery": {
+      "button": "Dodaj obrazy"
     }
   },
   "preset": {
     "title_delete": "Usuń to ustawienie wstępne",
     "title_edit": "Edytuj to ustawienie wstępne",
-    "title_save": "zapisz bieżące ustawienie filtra jako ustawienie wstępne"
+    "title_save": "zapisz bieżące ustawienie filtra jako ustawienie wstępne",
+    "select_preset": "Wybierz ustawienie wstępne"
   },
   "server": {
     "menu_title": "Serwer Pax Dei, z którego korzystasz",
@@ -112,5 +117,51 @@
     "markervisibility_own": "Widzisz tylko swoje własne znaczniki.",
     "unknown_error": "Wystąpił nieznany błąd",
     "welcome": "Witamy, jesteś zalogowany!"
+  },
+  "common": {
+    "apply": "Stosować",
+    "browse": "przeglądać",
+    "cancel": "Anulować",
+    "mb": "MB",
+    "remove": "Usunąć"
+  },
+  "imageupload": {
+    "add_images": "Dodaj obrazy",
+    "category_locationtype": "Kategoria - Typ lokalizacji na mapie (na serwerze)",
+    "crop": {
+      "aspect_ratio": "Współczynnik proporcji",
+      "crop_ratio": "Stosunek plonów",
+      "edit_crop": "Edytuj przycięcie",
+      "error": {
+        "auto_crop_failed": "Automatyczne przycinanie nie powiodło się:"
+      },
+      "percent_100": "100%",
+      "reset_zoom": "Zresetuj powiększenie",
+      "title": "Przytnij obraz",
+      "zoom_in": "Powiększ",
+      "zoom_out": "Pomniejsz"
+    },
+    "dropzone": {
+      "drop_here_or": "Upuść obrazy tutaj lub",
+      "supported_and_limit": "Obsługiwane: PNG, JPEG, WebP · Obrazy o maksymalnej wartości {max}"
+    },
+    "error": {
+      "blob_creation_failed": "Nie udało się utworzyć obiektu BLOB",
+      "canvas_context_failed": "Nie udało się pobrać kontekstu kanwy",
+      "crop_failed": "Nie udało się przyciąć obrazu: {wiadomość}",
+      "paste_image_failed": "Nie udało się dodać wklejonego obrazu",
+      "uppy_addfile_error:": "UPPY: Nie udało się dodać pliku obrazu:"
+    },
+    "grid": {
+      "drag_to_reorder": "Przeciągnij obrazy, aby zmienić ich kolejność",
+      "pasted": "Wklejony"
+    },
+    "hint": "Można także wklejać obrazy ze schowka (Ctrl V / Cmd V).",
+    "toast": {
+      "added_from_clipboard": "Dodano 1 obraz ze schowka | \nDodano {count} obrazów ze schowka",
+      "added_images": "Dodano 1 obraz | \nDodano obrazy ({count}).",
+      "file_limit_reached": "Osiągnięto limit plików (maks. {max} obrazów)",
+      "max_images_allowed": "Dozwolona maksymalna liczba zdjęć: {max}"
+    }
   }
 }

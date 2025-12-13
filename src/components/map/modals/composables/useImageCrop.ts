@@ -78,7 +78,7 @@ export async function cropImageToRatio(
     canvas.height = cropHeight
 
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error(i18n.global.t('error.canvas_context_failed'))
+    if (!ctx) throw new Error(i18n.global.t('imageupload.error.canvas_context_failed'))
 
     ctx.drawImage(img, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight)
 
@@ -87,7 +87,7 @@ export async function cropImageToRatio(
       canvas.toBlob(
         (blob) => {
           if (blob) resolve(blob)
-          else reject(new Error(i18n.global.t('error.blob_creation_failed')))
+          else reject(new Error(i18n.global.t('imageupload.error.blob_creation_failed')))
         },
         fileType,
         0.65,
@@ -104,7 +104,11 @@ export async function cropImageToRatio(
     }
   } catch (error) {
     console.error('Crop failed:', error)
-    toast.error(i18n.global.t('error.crop_failed', { message: (error as Error).message }))
+    toast.error(
+      i18n.global.t('imageupload.crop.error.auto_crop_failed', {
+        message: (error as Error).message,
+      }),
+    )
     throw error
   }
 }

@@ -85,12 +85,14 @@
     "shortlink_button": "Copier le lien",
     "shortlink_title": "Copier le lien du lieu dans le presse-papiers",
     "new_marker": "Nouveau :",
-    "textbox_placeholder": "Ajoute une note..."
+    "textbox_placeholder": "Ajoute une note...",
+    "save_location": "Enregistrer l'emplacement"
   },
   "preset": {
     "title_delete": "Supprimer ce préréglage",
     "title_edit": "Modifier ce préréglage",
-    "title_save": "Sauver les filtres comme préréglage"
+    "title_save": "Sauver les filtres comme préréglage",
+    "select_preset": "Sélectionner un préréglage"
   },
   "server": {
     "select_server": "Choisis ton serveur",
@@ -111,6 +113,55 @@
     "imprint": {
       "desc": "Mentions légales et politique de confidentialité pour PaxmaP. PaxmaP est la carte interactive ultime du MMO Pax Dei.",
       "title": "PaxmaP :: Mentions légales & vie privée"
+    },
+    "addgallery": {
+      "button": "Ajouter des images"
+    }
+  },
+  "common": {
+    "apply": "Appliquer",
+    "browse": "parcourir",
+    "cancel": "Annuler",
+    "mb": "MB",
+    "remove": "Retirer"
+  },
+  "imageupload": {
+    "add_images": "Ajouter des images",
+    "category_locationtype": "Catégorie - Type d'emplacement sur la carte (sur le serveur)",
+    "crop": {
+      "aspect_ratio": "Rapport hauteur/largeur",
+      "crop_ratio": "Rapport de culture",
+      "edit_crop": "Modifier le recadrage",
+      "error": {
+        "auto_crop_failed": "Échec du recadrage automatique :"
+      },
+      "percent_100": "100%",
+      "reset_zoom": "Réinitialiser le zoom",
+      "title": "Recadrer l'image",
+      "zoom_in": "Zoomer",
+      "zoom_out": "Zoom arrière"
+    },
+    "dropzone": {
+      "drop_here_or": "Déposez des images ici ou",
+      "supported_and_limit": "Pris en charge : PNG, JPEG, WebP · Max {max} images"
+    },
+    "error": {
+      "blob_creation_failed": "Échec de la création d'un objet blob",
+      "canvas_context_failed": "Impossible d'obtenir le contexte du canevas",
+      "crop_failed": "Échec du recadrage de l'image : {message}",
+      "paste_image_failed": "Échec de l'ajout de l'image collée",
+      "uppy_addfile_error:": "UPPY : Échec de l'ajout du fichier image :"
+    },
+    "grid": {
+      "drag_to_reorder": "Faites glisser les images pour les réorganiser",
+      "pasted": "Collé"
+    },
+    "hint": "Vous pouvez également coller des images depuis le presse-papiers (Ctrl V / Cmd V).",
+    "toast": {
+      "added_from_clipboard": "Ajout d'une image du presse-papiers | \nAjout de {count} images du presse-papiers",
+      "added_images": "1 image ajoutée | \nAjout de {count} images",
+      "file_limit_reached": "Limite de fichiers atteinte (max {max} images)",
+      "max_images_allowed": "Maximum de {max} images autorisées"
     }
   }
 }

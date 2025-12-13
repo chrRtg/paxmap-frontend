@@ -1,10 +1,9 @@
 <!-- eslint-disable vue/block-lang -->
 // eslint-disable-next-line vue/block-lang, vue/block-lang, vue/block-lang
 <script setup>
-import { ref, computed, onMounted, nextTick, useTemplateRef, toRaw } from 'vue'
+import { ref, onMounted, nextTick, useTemplateRef, toRaw } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { onClickOutside } from '@vueuse/core'
-import { Icon } from '@iconify/vue'
 import 'iconify-icon'
 
 const mapStore = useMapStore()
@@ -149,12 +148,12 @@ function saveEditMode() {
       <a
         v-if="hasPreset"
         href="#"
-        title="select preset"
+        title="{{$t('preset.select_preset')}}"
         @click.prevent="activatePreset"
         class="text-primary-500 hover:underline hover:decoration-dotted hover:decoration-primary-500"
         >{{ presetName }}</a
       >
-      <span v-else class="text-neutral-300" title="no preset stored yet">{{ presetName }}</span>
+      <span v-else class="text-neutral-300">{{ presetName }}</span>
     </div>
 
     <iconify-icon
