@@ -1,9 +1,10 @@
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import Uppy from '@uppy/core'
-import Tus from '@uppy/tus'
+import XHRUpload from '@uppy/xhr-upload'
 import type { UppyFile } from '@uppy/core'
 import { toast } from 'vue3-toastify'
 import { cropImageToRatio } from './useImageCrop'
+import { useUserStore } from '@/stores/userstore'
 import i18n from '@/i18n'
 
 export type Meta = Record<string, unknown>
@@ -23,6 +24,7 @@ function ensureOriginalStored(file: UppyFile<Meta, Body>) {
 }
 
 export function useImageUploadWithUppy() {
+  const userStore = useUserStore()
   const uppy = computed(() =>
     new Uppy<Meta, Body>({
       debug: true, // enable internal console debug
@@ -31,8 +33,15 @@ export function useImageUploadWithUppy() {
         allowedFileTypes: ['image/*'],
       },
       autoProceed: false,
-    }).use(Tus, {
-      endpoint: 'https://tusd.tusdemo.net/files/',
+    }).use(XHRUpload, {
+      endpoint: `${import.meta.env.VITE_API_URL}pdgallery`,
+      method: 'POST',
+      formData: true,
+      fieldName: 'file',
+      bundle: false,
+      headers: {
+        authorization: `Bearer ${userStore.atok}`,
+      },
     }),
   )
 

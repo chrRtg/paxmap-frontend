@@ -29,6 +29,9 @@ const cropFile = ref<UppyFile<any, any> | null>(null)
 const cropSrc = ref('')
 const cropVisible = ref(false)
 
+// ### TEST set meta data ###
+uppy.value.setMeta({ doof1: 1500, doofer2: 'ab5kjfg' })
+
 function openCrop(file: UppyFile<any, any>) {
   cropFile.value = file
   // ✅ use the original image, not the already-cropped one
@@ -157,6 +160,10 @@ button[data-uppy-element='upload-button'][data-state='init']:hover {
 
 button[data-uppy-element='upload-button'][data-state='uploading'] {
   background-color: #0e1de9;
+  cursor: progress;
+}
+button[data-uppy-element='upload-button'][data-state='complete'] {
+  background-color: #15e90e;
   cursor: progress;
 }
 
