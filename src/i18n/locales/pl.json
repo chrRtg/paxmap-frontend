@@ -22,7 +22,10 @@
     "password": "Hasło",
     "submit": "Zaloguj się za pomocą nazwy użytkownika i hasła",
     "title": "PaxmaP - Zaloguj się",
-    "username": "Nazwa użytkownika"
+    "username": "Nazwa użytkownika",
+    "reqdesc": "Aby uzyskać dostęp do tej funkcji, należy się zalogować.",
+    "reqhint": "Logowanie pozwala dodawać i zmieniać lokalizacje, dodawać obrazy, głosować na nie i nie tylko.",
+    "reqtitle": "Wymagane logowanie"
   },
   "mapedit": {
     "add_marker": "Dodaj do mapy",

@@ -29,14 +29,19 @@
     "title": "PaxmaP - Login",
     "username": "Benutzername",
     "button_login": "Login",
-    "button_logout": "Abmelden"
+    "button_logout": "Abmelden",
+    "reqdesc": "Sie müssen sich anmelden, um auf diese Funktion zugreifen zu können.",
+    "reqhint": "Wenn Sie sich anmelden, können Sie Standorte hinzufügen und ändern, Bilder hinzufügen, abstimmen und vieles mehr.",
+    "reqtitle": "Anmeldung erforderlich"
   },
   "message": {
     "close_modal": "Popup schließen",
     "cancel": "Abbrechen",
     "delete": "Löschen",
     "save": "Speichern",
-    "error": { "title": "Fehler" },
+    "error": {
+      "title": "Fehler"
+    },
     "info": {
       "loc_not_found": "Standort-ID {msg} nicht gefunden",
       "loc_switched": "Server auf {msg} umgeschaltet, um den angeforderten serverspezifischen Standort anzuzeigen"
@@ -112,7 +117,9 @@
       "desc": "Impressum und Datenschutzerklärung für PaxmaP. PaxmaP ist die ultimative interaktive Karte für das Pax Dei MMO.",
       "title": "PaxmaP :: Kleingedrucktes - Impressum und Datenschutzerklärung"
     },
-    "addgallery": { "button": "Bilder hinzufügen" }
+    "addgallery": {
+      "button": "Bilder hinzufügen"
+    }
   },
   "common": {
     "apply": "Bewerbung",
@@ -128,7 +135,9 @@
       "aspect_ratio": "Bildseitenverhältnis",
       "crop_ratio": "Verhältnis der Ernteerträge",
       "edit_crop": "Ernte bearbeiten",
-      "error": { "auto_crop_failed": "Automatisches Zuschneiden fehlgeschlagen:" },
+      "error": {
+        "auto_crop_failed": "Automatisches Zuschneiden fehlgeschlagen:"
+      },
       "percent_100": "100%",
       "reset_zoom": "Zoom zurücksetzen",
       "title": "Bild beschneiden",
@@ -146,7 +155,10 @@
       "paste_image_failed": "Eingefügtes Bild konnte nicht hinzugefügt werden",
       "uppy_addfile_error:": "UPPY: Bilddatei kann nicht hinzugefügt werden:"
     },
-    "grid": { "drag_to_reorder": "Ziehe Bilder, um sie neu anzuordnen", "pasted": "Eingefügt" },
+    "grid": {
+      "drag_to_reorder": "Ziehe Bilder, um sie neu anzuordnen",
+      "pasted": "Eingefügt"
+    },
     "hint": "Du kannst auch Bilder aus der Zwischenablage einfügen (Strg+V / Cmd+V). Bilder werden automatisch beschnitten. Du kannst den Zuschnitt und das Verhältnis manuell anpassen. Ziehe Bilder, um sie neu anzuordnen.",
     "toast": {
       "added_from_clipboard": "1 Bild aus der Zwischenablage hinzugefügt | {Anzahl} Bilder aus der Zwischenablage hinzugefügt",

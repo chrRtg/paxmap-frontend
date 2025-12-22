@@ -200,7 +200,7 @@ watch(
 
       <button
         @click="() => doServerSelect()"
-        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-2"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon icon="streamline-plump:world" color="var(--color-stone-200)" class="size-6 mr-2" />
         {{ $t('server.title') }}
@@ -208,7 +208,7 @@ watch(
 
       <button
         @click="() => doLanguageSelect()"
-        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-5"
       >
         <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />
         {{ $t('language.title') }}
@@ -263,7 +263,7 @@ watch(
           <button
             v-if="!userStore.hasGuild"
             @click="() => doGuildSelect()"
-            class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-500 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+            class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-5"
           >
             <Icon
               icon="solar:shield-bold-duotone"
@@ -275,7 +275,7 @@ watch(
           <a
             v-else
             @click="() => doGuildSelect()"
-            class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-800 hover:bg-secondary-700 focus:outline-none w-full rounded-lg mt-5"
+            class="flex items-center text-sm font-medium text-white p-2 mt-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-5"
           >
             <Icon
               icon="solar:shield-bold-duotone"

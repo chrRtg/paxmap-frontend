@@ -6,8 +6,7 @@ export function useImageUploadModal() {
     const { open, destroy } = useModal({
       component: ImageUploadModalView,
       attrs: {
-        onClose: () => {
-          console.log('onCancel called, closing modal')
+        onClosed: () => {
           destroy()
         },
       } as Record<string, unknown>,

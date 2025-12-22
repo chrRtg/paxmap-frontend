@@ -27,7 +27,7 @@ export function useImageUploadWithUppy() {
   const userStore = useUserStore()
   const uppy = computed(() =>
     new Uppy<Meta, Body>({
-      debug: true, // enable internal console debug
+      debug: false, // enable internal console debug
       restrictions: {
         maxNumberOfFiles: MAX_FILES,
         allowedFileTypes: ['image/*'],

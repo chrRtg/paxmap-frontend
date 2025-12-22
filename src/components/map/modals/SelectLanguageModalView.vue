@@ -38,7 +38,7 @@ const props = defineProps<{
           <li v-for="language in props.languagelist" :key="language.id">
             <button
               @click="emit('selectedlanguage', language.id)"
-              class="flex items-center text-sm font-medium text-white p-2 bg-secondary-500 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
+              class="flex items-center text-sm font-medium text-white p-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
             >
               <iconify-icon
                 :icon="`flagpack:${language.flag}`"

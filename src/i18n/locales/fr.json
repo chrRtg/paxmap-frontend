@@ -29,7 +29,10 @@
     "title": "PaxmaP - Connexion",
     "username": "Pseudo",
     "button_login": "Entrer",
-    "button_logout": "Déco"
+    "button_logout": "Déco",
+    "reqdesc": "Vous devez vous connecter pour accéder à cette fonction.",
+    "reqhint": "La connexion vous permet d'ajouter et de modifier des lieux, d'ajouter des images, de les voter et bien plus encore.",
+    "reqtitle": "Connexion requise"
   },
   "message": {
     "close_modal": "Fermer",

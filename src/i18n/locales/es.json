@@ -22,7 +22,10 @@
     "password": "Contraseña",
     "submit": "Iniciar sesión con nombre de usuario y contraseña",
     "title": "PaxmaP - Inicio de sesión",
-    "username": "Nombre de usuario"
+    "username": "Nombre de usuario",
+    "reqdesc": "Debe iniciar sesión para acceder a esta función.",
+    "reqhint": "Iniciar sesión te permite añadir y cambiar ubicaciones, añadir imágenes, votarlas y mucho más.",
+    "reqtitle": "Inicio de sesión obligatorio"
   },
   "mapedit": {
     "add_marker": "Añadir al mapa",

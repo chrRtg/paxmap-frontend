@@ -18,7 +18,7 @@ export function useLoginRequiredModal() {
           }
           close()
         },
-        onClose: () => {
+        onClosed: () => {
           userStore.setDirectlocation(null)
           destroy()
         },

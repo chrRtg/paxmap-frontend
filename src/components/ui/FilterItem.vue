@@ -4,12 +4,16 @@
 import { ref, computed } from 'vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
 import { useMapStore } from '@/stores/mapstore'
+import { useUserStore } from '@/stores/userstore'
 import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
+import { useLoginRequiredModal } from '@/components/user/useLoginRequired'
+const { openLoginRequiredModal } = useLoginRequiredModal()
 import 'iconify-icon'
 
 const { toggleCategory } = useMapFilterComposable()
 
 const mapStore = useMapStore() // pinia store for map state management
+const userStore = useUserStore() // pinia store for user state management
 const { hasPermission } = useUserPermissionsComposable()
 
 // take care of the icon colors on hover
@@ -35,6 +39,19 @@ defineProps({
   icon: String,
   ltype: String,
 })
+
+/**
+ * Handles the click on the add location icon.
+ * If user is logged in, fire location create trigger in map store.
+ * Otherwise open login-required modal.
+ */
+function onAddLocationClick(groupSlug, categorySlug, ltype) {
+  if (userStore.user?.id && ((userCanCreate.value && ltype === 'location') || userIsAdmin)) {
+    mapStore.fireLocationCreateTrigger(groupSlug, categorySlug)
+  } else {
+    openLoginRequiredModal()
+  }
+}
 </script>
 
 <template>
@@ -60,8 +77,7 @@ defineProps({
       >{{ name }}</a
     >
     <iconify-icon
-      v-if="(userCanCreate && ltype === 'location') || userIsAdmin"
-      @click.prevent="mapStore.fireLocationCreateTrigger(groupSlug, categorySlug)"
+      @click.prevent="onAddLocationClick(groupSlug, categorySlug, ltype)"
       icon="uil:plus"
       width="20"
       height="20"
