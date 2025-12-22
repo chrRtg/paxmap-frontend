@@ -165,6 +165,8 @@
       "added_images": "Dodano 1 obraz | \nDodano obrazy ({count}).",
       "file_limit_reached": "Osiągnięto limit plików (maks. {max} obrazów)",
       "max_images_allowed": "Dozwolona maksymalna liczba zdjęć: {max}"
-    }
+    },
+    "description": "Dlaczego chcesz dodać te obrazy do galerii (opcjonalnie)?",
+    "description_placeholder": "Opis"
   }
 }

@@ -132,6 +132,8 @@
     "add_images": "Add Images",
     "category_locationtype": "Category - Location type on Map (at server)",
     "hint": "You can also paste images from clipboard (Ctrl+V / Cmd+V).   Images are auto-cropped.   You can adjust crop & ratio manually. Drag images to reorder them.",
+    "description": "Why do you want to add these images to the gallery? (optional)",
+    "description_placeholder": "Description",
     "dropzone": {
       "drop_here_or": "Drop images here or",
       "supported_and_limit": "Supported: PNG, JPEG, WebP · Max {max} images"

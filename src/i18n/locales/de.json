@@ -165,6 +165,8 @@
       "added_images": "1 Bild hinzugefügt | {Anzahl} Bilder hinzugefügt",
       "file_limit_reached": "Dateilimit erreicht (max {max} Bilder)",
       "max_images_allowed": "Maximal zulässige Anzahl von {max} Bildern"
-    }
+    },
+    "description": "Warum wollen Sie diese Bilder in die Galerie aufnehmen? (optional)",
+    "description_placeholder": "Beschreibung"
   }
 }
