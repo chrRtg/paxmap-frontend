@@ -1,6 +1,7 @@
 <!-- eslint-disable @typescript-eslint/no-explicit-any -->
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { useUserStore } from '@/stores/userstore'
 import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import { UploadButton, UppyContextProvider } from '@uppy/vue'
@@ -24,13 +25,21 @@ const emit = defineEmits<{
 }>()
 
 const { uppy, files, removeFile, getFilePreview, getOriginalPreview } = useImageUploadWithUppy()
-
+const userStore = useUserStore()
 const cropFile = ref<UppyFile<any, any> | null>(null)
 const cropSrc = ref('')
 const cropVisible = ref(false)
+const description = ref('')
 
-// ### TEST set meta data ###
-uppy.value.setMeta({ doof1: 1500, doofer2: 'ab5kjfg' })
+// Send UserID as meta to server
+uppy.value.setMeta({
+  userid: (userStore.user as any)?.id || 0,
+})
+
+// Watch description changes and update meta
+watch(description, (val) => {
+  uppy.value.setMeta({ desc: val })
+})
 
 function openCrop(file: UppyFile<any, any>) {
   cropFile.value = file
@@ -72,6 +81,19 @@ function applyCrop(blob: Blob, meta: { width: number; height: number; aspectRati
 
 function handleReorder(newFiles: any) {
   files.value = newFiles
+}
+
+function onClickUploadDoneOrError(e: MouseEvent) {
+  const target = e.target as HTMLElement | null
+  if (!target) return
+  const button = target.closest(
+    "button[data-uppy-element='upload-button']",
+  ) as HTMLButtonElement | null
+  if (!button) return
+  const state = button.getAttribute('data-state')
+  if (state === 'complete' || state === 'error') {
+    emit('update:modelValue', false)
+  }
 }
 </script>
 
@@ -120,7 +142,22 @@ function handleReorder(newFiles: any) {
             />
           </article>
 
-          <UploadButton />
+          <div v-if="files && files.length" class="px-1 mb-5">
+            <label for="image-desc" class="block text-sm text-gray-300 mb-1">{{
+              $t('imageupload.description')
+            }}</label>
+            <textarea
+              id="image-desc"
+              v-model="description"
+              rows="3"
+              class="w-full rounded-md bg-neutral-700 text-neutral-100 p-2 outline-none focus:ring-2 focus:ring-primary-500 placeholder:text-neutral-400"
+              :placeholder="$t('imageupload.description_placeholder')"
+            />
+          </div>
+
+          <div @click="onClickUploadDoneOrError">
+            <UploadButton />
+          </div>
         </main>
       </UppyContextProvider>
       <div class="text-xs text-neutral-300 m-2 p-2 bg-neutral-700">

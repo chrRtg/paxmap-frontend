@@ -74,7 +74,7 @@ function login() {
             autocomplete="username"
             required="true"
             class="w-full px-2 mb-2 p-1 text-white bg-secondary-900/50 focus:outline-none focus:ring-1 focus:ring-secondary-500"
-            placeholder="{{ $t('login.username') }}"
+            :placeholder="$t('login.username')"
           />
           <label for="loginpassword" class="sr-only">{{ $t('login.password') }}</label>
           <input
@@ -84,7 +84,7 @@ function login() {
             autocomplete="current-password"
             required="true"
             class="w-full px-2 py-1 text-white bg-secondary-900/50 focus:outline-none focus:ring-1 focus:ring-secondary-500"
-            placeholder="{{ $t('login.password') }}"
+            :placeholder="$t('login.password')"
           />
 
           <button

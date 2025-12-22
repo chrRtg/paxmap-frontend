@@ -10,6 +10,7 @@ import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 import { useImageUploadModal } from '@/components/map/useImageUpload'
+import { useLoginRequiredModal } from '@/components/user/useLoginRequired'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -22,6 +23,7 @@ const mapStore = useMapStore()
 const userStore = useUserStore()
 const { t } = useI18n()
 const { openImageUploadModal } = useImageUploadModal()
+const { openLoginRequiredModal } = useLoginRequiredModal()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
@@ -160,7 +162,28 @@ function copyToClipboard(text) {
  */
 const openAddGallery = () => {
   hideTooltip()
-  openImageUploadModal()
+  openImageUploadModal(currentLocation.pd_id)
+}
+
+/**
+ * Open login required modal
+ */
+const openLoginRequired = () => {
+  hideTooltip()
+  openLoginRequiredModal(currentLocation.pd_id)
+}
+
+/**
+ * Handle gallery button click.
+ * If user is logged in, open image upload modal,
+ * otherwise open login-required modal.
+ */
+const onGalleryOpenRequest = () => {
+  if (userStore.user?.id) {
+    openAddGallery()
+  } else {
+    openLoginRequired()
+  }
 }
 </script>
 
@@ -195,7 +218,7 @@ const openAddGallery = () => {
         &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
       </button>
       <button
-        @click="openAddGallery"
+        @click="onGalleryOpenRequest"
         class="flex items-center text-sm font-medium text-white p-1 bg-primary-600 hover:bg-primary-800 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon icon="tabler:camera" width="20" height="20" class="m-1 color-primary-500" />

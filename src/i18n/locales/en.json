@@ -123,7 +123,10 @@
     "login_with_discord": "Continue with Discord",
     "username": "Username",
     "password": "Password",
-    "submit": "Login with username and password"
+    "submit": "Login with username and password",
+    "reqtitle": "Login Required",
+    "reqdesc": "You need to log in to access this feature.",
+    "reqhint": "Logging in allows you to add and change locations, add images, vote them and more."
   },
   "imageupload": {
     "add_images": "Add Images",

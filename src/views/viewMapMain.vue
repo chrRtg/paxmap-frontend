@@ -146,9 +146,11 @@ async function fetchApi() {
       toRaw(allData.value[2]),
       routeparam_id ? true : false,
     )
-    if (routeparam_id) {
-      // if map route contaions a location id, show that location / map / server
-      reqestMapLocation(routeparam_id)
+    const locationToRequest = routeparam_id || userStore.getDirectlocation
+    if (locationToRequest) {
+      // if the map route contains a location id or userStore contains a directlocation id, show that location / map / server
+      reqestMapLocation(locationToRequest)
+      userStore.setDirectlocation(null) // reset directlocation after use
     }
     mapStore.mapDataLoaded = true
     mapStore.mapLoaded = true

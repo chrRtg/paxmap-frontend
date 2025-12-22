@@ -48,7 +48,7 @@ const routes = [
       if (atok) {
         userStore.setAtok(rot13(atok))
       }
-      console.log('dclogin, redirect to /' + userStore.getLanguage + '/map')
+      // console.log('dclogin, redirect to /' + userStore.getLanguage + '/map')
       next({ name: 'Map', params: { lang: userStore.getLanguage } }) // or path: '/target'
     },
   },

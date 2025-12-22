@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { useStorage } from '@vueuse/core'
+import { get, useStorage } from '@vueuse/core'
 
 export const useUserStore = defineStore('userStore', {
   state: () => ({
@@ -24,6 +24,7 @@ export const useUserStore = defineStore('userStore', {
       name: '',
     }),
     markervisibility: useStorage('markervisibility', 'public'), // public, guild, private
+    directlocation: useStorage('directlocation', null),
   }),
   actions: {
     setFilterState(filterstate) {
@@ -68,6 +69,9 @@ export const useUserStore = defineStore('userStore', {
     setMarkervisibility(markervisibility) {
       this.markervisibility = markervisibility
     },
+    setDirectlocation(directlocation) {
+      this.directlocation = directlocation
+    }
   },
   getters: {
     getFilterState: (state) => state.filterstate,
@@ -139,6 +143,7 @@ export const useUserStore = defineStore('userStore', {
       return false
     },
     getMarkervisibility: (state) => state.markervisibility, // public, guild, private
+    getDirectlocation: (state) => state.directlocation,
   },
 })
 
