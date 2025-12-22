@@ -15,6 +15,7 @@ import type { UppyFile } from '@uppy/core'
 const props = defineProps<{
   modelValue?: boolean
   displayDirective?: any
+  locationPdId?: number
 }>()
 
 const emit = defineEmits<{
@@ -31,9 +32,12 @@ const cropSrc = ref('')
 const cropVisible = ref(false)
 const description = ref('')
 
+console.log('ImageUploadModalView mounted with locationPdId:', props.locationPdId)
+
 // Send UserID as meta to server
 uppy.value.setMeta({
-  userid: (userStore.user as any)?.id || 0,
+  userid: (userStore.user as any)?.id,
+  locationID: props.locationPdId,
 })
 
 // Watch description changes and update meta
