@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import { useDropZone } from '@vueuse/core'
 import type Uppy from '@uppy/core'
 import { Icon } from '@iconify/vue'
-import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
@@ -16,7 +15,6 @@ const zoneRef = ref<HTMLElement | null>(null)
 
 function addFilesToUppy(fileList: FileList | File[]) {
   const files = Array.from(fileList)
-  let added = 0
   files.forEach((f) => {
     if (!f.type.startsWith('image/')) return
     try {
@@ -26,14 +24,10 @@ function addFilesToUppy(fileList: FileList | File[]) {
         data: f,
         source: 'dropzone',
       })
-      added++
     } catch (e) {
       console.error(t('imageupload.error.uppy_addfile_error'), e)
     }
   })
-  if (added > 0) {
-    toast.success(t('imageupload.toast.added_images', { count: added }))
-  }
 }
 
 function onDrop(files: File[] | null) {
