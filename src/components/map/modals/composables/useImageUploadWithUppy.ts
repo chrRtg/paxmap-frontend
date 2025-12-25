@@ -100,6 +100,13 @@ export function useImageUploadWithUppy() {
             i18n.global.t('imageupload.toast.file_limit_reached', { max: MAX_FILES }),
         )
       })
+
+      // Handle upload errors
+      uppyInstance.on('upload-error', (file, error) => {
+        const typedFile = file as UppyFile<Meta, Body>
+        console.error('Upload error for file:', typedFile.id, error)
+        toast.error(i18n.global.t('imageupload.error.upload_failed'))
+      })
     },
     { immediate: true },
   )

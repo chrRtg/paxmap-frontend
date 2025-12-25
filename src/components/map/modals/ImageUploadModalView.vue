@@ -32,17 +32,16 @@ const cropSrc = ref('')
 const cropVisible = ref(false)
 const description = ref('')
 
-console.log('ImageUploadModalView mounted with locationPdId:', props.locationPdId)
-
 // Send UserID as meta to server
 uppy.value.setMeta({
-  userid: (userStore.user as any)?.id,
-  locationID: props.locationPdId,
+  user_id: (userStore.user as any)?.id,
+  pdlocation_id: props.locationPdId,
+  pdserver_id: userStore.server.id,
 })
 
 // Watch description changes and update meta
 watch(description, (val) => {
-  uppy.value.setMeta({ desc: val })
+  uppy.value.setMeta({ description: val })
 })
 
 function openCrop(file: UppyFile<any, any>) {
