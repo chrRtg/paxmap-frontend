@@ -62,7 +62,13 @@ watch(
     const ids = val
       .map((slug) => categoryIdMap[slug])
       .filter((id): id is number => typeof id === 'number')
-    uppy.value.setMeta({ pdgallerycategory_id: ids })
+
+    // Send as array in form-data using bracket notation
+    const meta: Record<string, number> = {}
+    ids.forEach((id, i) => {
+      meta[`pdgallerycategory_id[${i}]`] = id
+    })
+    uppy.value.setMeta(meta)
   },
   { deep: true },
 )
