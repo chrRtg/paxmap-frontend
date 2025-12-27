@@ -160,6 +160,16 @@
       "pasted": "Collé"
     },
     "hint": "Vous pouvez également coller des images depuis le presse-papiers (Ctrl V / Cmd V).",
+    "category_server": "Catégorie : {category} sur le serveur {server}",
+    "category_heading": "De quoi parlent tes images ?",
+    "categories": {
+      "architecture": "Architecture",
+      "clan": "Clan et compagnie",
+      "combat": "Combat",
+      "nature": "Nature et paysages",
+      "other": "Autre",
+      "other_hint": "merci de le préciser dans la description"
+    },
     "toast": {
       "added_from_clipboard": "Ajout d'une image du presse-papiers | \nAjout de {count} images du presse-papiers",
       "added_images": "1 image ajoutée | \nAjout de {count} images",

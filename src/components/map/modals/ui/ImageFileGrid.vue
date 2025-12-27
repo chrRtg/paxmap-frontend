@@ -77,7 +77,7 @@ function handleDragEnd() {
 
 <template>
   <div v-if="files.length > 0" class="mt-4">
-    <div class="grid grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div
         v-for="(file, index) in files"
         :key="file.id"

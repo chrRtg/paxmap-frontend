@@ -134,6 +134,16 @@
     "hint": "You can also paste images from clipboard (Ctrl+V / Cmd+V).   Images are auto-cropped.   You can adjust crop & ratio manually. Drag images to reorder them.",
     "description": "Why do you want to add these images to the gallery? (optional)",
     "description_placeholder": "Description",
+    "category_server": "Category: {category} on Server {server}",
+    "category_heading": "What are your pictures about?",
+    "categories": {
+      "architecture": "Architecture",
+      "clan": "Clan & Fellowship",
+      "combat": "Combat",
+      "nature": "Nature & Scenery",
+      "other": "Other",
+      "other_hint": "please specify in the description"
+    },
     "dropzone": {
       "drop_here_or": "Drop images here or",
       "supported_and_limit": "Supported: PNG, JPEG, WebP · Max {max} images"

@@ -1,6 +1,7 @@
 <!-- eslint-disable @typescript-eslint/no-explicit-any -->
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
@@ -27,10 +28,20 @@ const emit = defineEmits<{
 
 const { uppy, files, removeFile, getFilePreview, getOriginalPreview } = useImageUploadWithUppy()
 const userStore = useUserStore()
+const mapStore = useMapStore()
 const cropFile = ref<UppyFile<any, any> | null>(null)
 const cropSrc = ref('')
 const cropVisible = ref(false)
 const description = ref('')
+const categoryOptions = ['architecture', 'clan', 'combat', 'nature', 'other']
+const selectedCategories = ref<string[]>([])
+const categoryIdMap: Record<string, number> = {
+  architecture: 1,
+  clan: 2,
+  combat: 3,
+  nature: 4,
+  other: 99,
+}
 
 // Send UserID as meta to server
 uppy.value.setMeta({
@@ -44,6 +55,22 @@ watch(description, (val) => {
   uppy.value.setMeta({ description: val })
 })
 
+// Watch selected categories and update meta
+watch(
+  selectedCategories,
+  (val) => {
+    const ids = val
+      .map((slug) => categoryIdMap[slug])
+      .filter((id): id is number => typeof id === 'number')
+    uppy.value.setMeta({ pdgallerycategory_id: ids })
+  },
+  { deep: true },
+)
+
+/**
+ * Open crop dialog
+ * @param file
+ */
 function openCrop(file: UppyFile<any, any>) {
   cropFile.value = file
   // ✅ use the original image, not the already-cropped one
@@ -51,11 +78,19 @@ function openCrop(file: UppyFile<any, any>) {
   cropVisible.value = true
 }
 
+/**
+ * Close crop dialog
+ */
 function closeCrop() {
   cropVisible.value = false
   cropFile.value = null
 }
 
+/**
+ * Apply cropped image
+ * @param blob
+ * @param meta
+ */
 function applyCrop(blob: Blob, meta: { width: number; height: number; aspectRatio: string }) {
   if (!cropFile.value) return
   const file = cropFile.value
@@ -82,10 +117,18 @@ function applyCrop(blob: Blob, meta: { width: number; height: number; aspectRati
   closeCrop()
 }
 
+/**
+ * Handle reordering of files
+ * @param newFiles
+ */
 function handleReorder(newFiles: any) {
   files.value = newFiles
 }
 
+/**
+ *  Handle click on UploadButton when in 'complete' or 'error' state
+ * @param e
+ */
 function onClickUploadDoneOrError(e: MouseEvent) {
   const target = e.target as HTMLElement | null
   if (!target) return
@@ -97,6 +140,16 @@ function onClickUploadDoneOrError(e: MouseEvent) {
   if (state === 'complete' || state === 'error') {
     emit('update:modelValue', false)
   }
+}
+
+/**
+ * Get category name by location PD ID
+ * @param locId
+ */
+function getCategoryNameByLocationId(locId: number | undefined) {
+  if (!locId) return ''
+  const loc = mapStore.mapDataFlat[locId] as { cat_name?: string } | undefined
+  return loc?.cat_name || ''
 }
 </script>
 
@@ -111,7 +164,7 @@ function onClickUploadDoneOrError(e: MouseEvent) {
     @opened="emit('opened')"
   >
     <div
-      class="relative text-white bg-neutral-800 rounded-lg w-[90vw] shadow max-h-[90vh] flex flex-col"
+      class="relative text-white bg-neutral-800 rounded-lg w-[80vw] shadow max-h-[95vh] flex flex-col"
     >
       <button
         type="button"
@@ -122,11 +175,18 @@ function onClickUploadDoneOrError(e: MouseEvent) {
         <span class="sr-only">{{ $t('message.close_modal') }}</span>
       </button>
 
-      <div class="p-5 flex-shrink-0">
+      <div class="px-5 pt-5 flex-shrink-0">
         <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
           {{ $t('imageupload.add_images') }}
         </p>
-        <p class="text-sm text-gray-400">{{ $t('imageupload.category_locationtype') }}</p>
+        <p class="text-sm text-gray-400">
+          {{
+            $t('imageupload.category_server', {
+              category: getCategoryNameByLocationId(props.locationPdId),
+              server: userStore.server.name,
+            })
+          }}
+        </p>
       </div>
 
       <UppyContextProvider :uppy="uppy as any">
@@ -145,17 +205,49 @@ function onClickUploadDoneOrError(e: MouseEvent) {
             />
           </article>
 
-          <div v-if="files && files.length" class="px-1 mb-5">
-            <label for="image-desc" class="block text-sm text-gray-300 mb-1">{{
-              $t('imageupload.description')
-            }}</label>
-            <textarea
-              id="image-desc"
-              v-model="description"
-              rows="3"
-              class="w-full rounded-md bg-neutral-700 text-neutral-100 p-2 outline-none focus:ring-2 focus:ring-primary-500 placeholder:text-neutral-400"
-              :placeholder="$t('imageupload.description_placeholder')"
-            />
+          <div
+            v-if="files && files.length"
+            class="px-1 mb-5 flex flex-col gap-4 lg:flex-row lg:items-stretch"
+          >
+            <div class="w-full lg:w-1/3 lg:max-w-sm flex flex-col">
+              <p class="block text-sm text-gray-300 mb-1">
+                {{ $t('imageupload.category_heading') }}
+              </p>
+              <section class="rounded-md bg-neutral-700 p-3 text-neutral-100 flex-1">
+                <div class="space-y-2">
+                  <label
+                    v-for="option in categoryOptions"
+                    :key="option"
+                    class="flex items-start gap-2 text-sm"
+                  >
+                    <input
+                      v-model="selectedCategories"
+                      type="checkbox"
+                      :value="option"
+                      class="mt-0.5 h-4 w-4 rounded border-neutral-500 bg-neutral-800 text-primary-500 focus:ring-primary-500"
+                    />
+                    <span>
+                      {{ $t(`imageupload.categories.${option}`) }}
+                      <span v-if="option === 'other'" class="block text-xs text-neutral-300">{{
+                        $t('imageupload.categories.other_hint')
+                      }}</span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+            </div>
+
+            <section class="w-full lg:w-2/3 flex flex-col">
+              <label for="image-desc" class="block text-sm text-gray-300 mb-1">{{
+                $t('imageupload.description')
+              }}</label>
+              <textarea
+                id="image-desc"
+                v-model="description"
+                class="w-full flex-1 rounded-md bg-neutral-700 text-neutral-100 p-2 outline-none focus:ring-2 focus:ring-primary-500 placeholder:text-neutral-400 resize-none"
+                :placeholder="$t('imageupload.description_placeholder')"
+              />
+            </section>
           </div>
 
           <div @click="onClickUploadDoneOrError">

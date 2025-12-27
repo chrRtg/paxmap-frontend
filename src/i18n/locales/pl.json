@@ -160,6 +160,16 @@
       "pasted": "Wklejony"
     },
     "hint": "Można także wklejać obrazy ze schowka (Ctrl V / Cmd V).",
+    "category_server": "Kategoria: {category} na serwerze {server}",
+    "category_heading": "O czym są twoje obrazy?",
+    "categories": {
+      "architecture": "Architektura",
+      "clan": "Klan i wspólnota",
+      "combat": "Walka",
+      "nature": "Przyroda i krajobrazy",
+      "other": "Inne",
+      "other_hint": "podaj to w opisie"
+    },
     "toast": {
       "added_from_clipboard": "Dodano 1 obraz ze schowka | \nDodano {count} obrazów ze schowka",
       "added_images": "Dodano 1 obraz | \nDodano obrazy ({count}).",

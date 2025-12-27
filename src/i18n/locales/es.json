@@ -160,6 +160,16 @@
       "pasted": "Pegado"
     },
     "hint": "También puedes pegar imágenes desde el portapapeles (Ctrl+V / Cmd+V).   Las imágenes se recortan automáticamente.   Puedes ajustar el recorte y la proporción manualmente. Arrastra las imágenes para reordenarlas.",
+    "category_server": "Categoría: {category} en el servidor {server}",
+    "category_heading": "¿De qué tratan tus imágenes?",
+    "categories": {
+      "architecture": "Arquitectura",
+      "clan": "Clan y hermandad",
+      "combat": "Combate",
+      "nature": "Naturaleza y paisajes",
+      "other": "Otro",
+      "other_hint": "especifícalo en la descripción"
+    },
     "toast": {
       "added_from_clipboard": "Añadida 1 imagen desde el portapapeles | Añadidas {count} imágenes desde el portapapeles",
       "added_images": "Añadida 1 imagen | Añadidas {count} imágenes",

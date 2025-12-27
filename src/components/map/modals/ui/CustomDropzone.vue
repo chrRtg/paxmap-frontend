@@ -55,7 +55,7 @@ function handleFileChange(e: Event) {
 <template>
   <div
     ref="zoneRef"
-    class="relative border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors"
+    class="relative border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors"
     :class="
       isOverDropZone
         ? 'border-secondary-700 bg-secondary-900/10'
