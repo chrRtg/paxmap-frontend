@@ -174,7 +174,10 @@
       "added_from_clipboard": "1 Bild aus der Zwischenablage hinzugefügt | {Anzahl} Bilder aus der Zwischenablage hinzugefügt",
       "added_images": "1 Bild hinzugefügt | {Anzahl} Bilder hinzugefügt",
       "file_limit_reached": "Dateilimit erreicht (max {max} Bilder)",
-      "max_images_allowed": "Maximal zulässige Anzahl von {max} Bildern"
+      "max_images_allowed": "Maximal zulässige Anzahl von {max} Bildern",
+      "upload_successful": "Bilder erfolgreich hochgeladen!",
+      "upload_failed": "Bildhochladen fehlgeschlagen für Datei &raquo;{file}&laquo; mit Fehler: &raquo;{error}&laquo;",
+      "upload_failed_summary": "{count} Bilder konnten nicht hochgeladen werden. Bitte versuchen Sie es später erneut."
     },
     "description": "Bitte teile deine Gedanken zu deinen Bildern mit (optional)",
     "description_placeholder": "Beschreibung"

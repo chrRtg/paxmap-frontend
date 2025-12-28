@@ -6,10 +6,12 @@ import { useUserStore } from '@/stores/userstore'
 import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import { UploadButton, UppyContextProvider } from '@uppy/vue'
+import { toast } from 'vue3-toastify'
 import { useImageUploadWithUppy } from './composables/useImageUploadWithUppy'
 import ImageFileGrid from './ui/ImageFileGrid.vue'
 import ImageCropDialog from './ui/ImageCropDialog.vue'
 import CustomDropzone from './ui/CustomDropzone.vue'
+import i18n from '@/i18n'
 
 import type { UppyFile } from '@uppy/core'
 
@@ -48,6 +50,15 @@ uppy.value.setMeta({
   user_id: (userStore.user as any)?.id,
   pdlocation_id: props.locationPdId,
   pdserver_id: userStore.server.id,
+})
+
+// Handle successful upload completion
+uppy.value.on('complete', (result) => {
+  if (result.successful && result.successful.length > 0) {
+    toast.success(i18n.global.t('imageupload.toast.upload_successful'))
+    // Close modal after successful upload
+    emit('update:modelValue', false)
+  }
 })
 
 // Watch description changes and update meta
@@ -301,7 +312,7 @@ button[data-uppy-element='upload-button'][data-state='uploading'] {
   cursor: progress;
 }
 button[data-uppy-element='upload-button'][data-state='complete'] {
-  background-color: #15e90e;
+  background-color: #218231;
   cursor: progress;
 }
 

@@ -47,6 +47,30 @@ export function useImageUploadWithUppy() {
 
   const files = ref<UppyFile<Meta, Body>[]>([])
 
+  // if all uploads and retrys are done we look for errors and show them as as summary to the user
+  uppy.value.on('complete', (result) => {
+    if (result.failed && result.failed.length > 0) {
+      toast.error(
+        i18n.global.t('imageupload.toast.upload_failed_summary', {
+          count: result.failed.length,
+        }),
+        { autoClose: 10000 },
+      )
+    }
+  })
+
+  // if a single file upload fails we show the error right away
+  uppy.value.on('upload-error', (file, error) => {
+    const typedFile = file as UppyFile<Meta, Body>
+    toast.error(
+      i18n.global.t('imageupload.toast.upload_failed', {
+        file: typedFile.name,
+        error: error.message,
+      }),
+      { autoClose: 10000 },
+    )
+  })
+
   // Auto-crop image when added
   async function autoCropImage(file: UppyFile<Meta, Body>) {
     ensureOriginalStored(file)
@@ -98,14 +122,8 @@ export function useImageUploadWithUppy() {
         toast.error(
           error.message ||
             i18n.global.t('imageupload.toast.file_limit_reached', { max: MAX_FILES }),
+          { autoClose: 10000 },
         )
-      })
-
-      // Handle upload errors
-      uppyInstance.on('upload-error', (file, error) => {
-        const typedFile = file as UppyFile<Meta, Body>
-        console.error('Upload error for file:', typedFile.id, error)
-        toast.error(i18n.global.t('imageupload.error.upload_failed'))
       })
     },
     { immediate: true },
@@ -143,7 +161,7 @@ export function useImageUploadWithUppy() {
             addedCount++
           } catch (error) {
             console.error('Error adding pasted image:', error)
-            toast.error(i18n.global.t('imageupload.error.paste_image_failed'))
+            toast.error(i18n.global.t('imageupload.error.paste_image_failed'), { autoClose: 10000 })
           }
         }
       }

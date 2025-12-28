@@ -174,7 +174,10 @@
       "added_from_clipboard": "Dodano 1 obraz ze schowka | \nDodano {count} obrazów ze schowka",
       "added_images": "Dodano 1 obraz | \nDodano obrazy ({count}).",
       "file_limit_reached": "Osiągnięto limit plików (maks. {max} obrazów)",
-      "max_images_allowed": "Dozwolona maksymalna liczba zdjęć: {max}"
+      "max_images_allowed": "Dozwolona maksymalna liczba zdjęć: {max}",
+      "upload_successful": "Obrazy zostały pomyślnie przesłane!",
+      "upload_failed": "Nie udało się przesłać obrazu dla pliku &raquo;{file}&laquo; z błędem: &raquo;{error}&laquo;",
+      "upload_failed_summary": "{count} obrazów nie mogło zostać przesłanych. Spróbuj ponownie później."
     },
     "description": "Dlaczego chcesz dodać te obrazy do galerii (opcjonalnie)?",
     "description_placeholder": "Opis"

@@ -174,7 +174,10 @@
       "added_from_clipboard": "Ajout d'une image du presse-papiers | \nAjout de {count} images du presse-papiers",
       "added_images": "1 image ajoutée | \nAjout de {count} images",
       "file_limit_reached": "Limite de fichiers atteinte (max {max} images)",
-      "max_images_allowed": "Maximum de {max} images autorisées"
+      "max_images_allowed": "Maximum de {max} images autorisées",
+      "upload_successful": "Images téléchargées avec succès!",
+      "upload_failed": "Échec du téléchargement de l'image pour le fichier &raquo;{file}&laquo; avec erreur: &raquo;{error}&laquo;",
+      "upload_failed_summary": "{count} images n'ont pas pu être téléchargées. Veuillez réessayer ultérieurement."
     },
     "description": "Pourquoi voulez-vous ajouter ces images à la galerie (facultatif) ?",
     "description_placeholder": "Description"

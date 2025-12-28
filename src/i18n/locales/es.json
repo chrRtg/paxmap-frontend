@@ -174,7 +174,10 @@
       "added_from_clipboard": "Añadida 1 imagen desde el portapapeles | Añadidas {count} imágenes desde el portapapeles",
       "added_images": "Añadida 1 imagen | Añadidas {count} imágenes",
       "file_limit_reached": "Límite de archivos alcanzado (máx {máx} imágenes)",
-      "max_images_allowed": "Máximo de {max} imágenes permitidas"
+      "max_images_allowed": "Máximo de {max} imágenes permitidas",
+      "upload_successful": "¡Imágenes subidas exitosamente!",
+      "upload_failed": "Error al cargar imagen para archivo &raquo;{file}&laquo; con error: &raquo;{error}&laquo;",
+      "upload_failed_summary": "{count} imágenes no se pudieron cargar. Por favor, inténtelo más tarde."
     },
     "description": "¿Por qué desea añadir estas imágenes a la galería? (opcional)",
     "description_placeholder": "Descripción"

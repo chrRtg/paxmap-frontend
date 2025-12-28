@@ -169,7 +169,10 @@
       "added_images": "Added 1 image | Added {count} images",
       "added_from_clipboard": "Added 1 image from clipboard | Added {count} images from clipboard",
       "file_limit_reached": "File limit reached (max {max} images)",
-      "max_images_allowed": "Maximum of {max} images allowed"
+      "max_images_allowed": "Maximum of {max} images allowed",
+      "upload_successful": "Images uploaded successfully!",
+      "upload_failed": "Image upload failed for file &raquo;{file}&laquo; with error: &raquo;{error}&laquo;",
+      "upload_failed_summary": "{count} images failed to upload. Please try again later."
     },
     "error": {
       "canvas_context_failed": "Failed to get canvas context",

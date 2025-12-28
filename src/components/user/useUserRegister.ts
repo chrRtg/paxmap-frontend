@@ -52,7 +52,7 @@ export function useUserRegisterComposable() {
         const errorMsg = t('user.login_failed', {
           msg: errData.message || t('user.unknown_error'),
         })
-        toast.error(errorMsg)
+        toast.error(errorMsg, { autoClose: 10000 })
         clearUser()
         // errorMessage.value = errData.message || 'Login failed.'
         return
@@ -64,7 +64,7 @@ export function useUserRegisterComposable() {
     } catch (err) {
       console.error('Fetch Profile failed: ', err)
       const errorMsg = err instanceof Error ? err.message : String(err)
-      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }))
+      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }), { autoClose: 10000 })
       clearUser()
     }
   }
@@ -102,7 +102,9 @@ export function useUserRegisterComposable() {
       })
       if (!response.ok) {
         const errData = await response.json()
-        toast.error(t('user.fetch_profile_failed', { msg: errData.message || '' }))
+        toast.error(t('user.fetch_profile_failed', { msg: errData.message || '' }), {
+          autoClose: 10000,
+        })
         console.error('Fetch Profile failed:', errData)
         clearUser()
         return
@@ -114,7 +116,7 @@ export function useUserRegisterComposable() {
       visibilityToast()
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : String(err)
-      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }))
+      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }), { autoClose: 10000 })
       console.error(err)
       clearUser()
     }

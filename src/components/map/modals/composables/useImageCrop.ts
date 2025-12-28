@@ -108,6 +108,7 @@ export async function cropImageToRatio(
       i18n.global.t('imageupload.crop.error.auto_crop_failed', {
         message: (error as Error).message,
       }),
+      { autoClose: 10000 },
     )
     throw error
   }
