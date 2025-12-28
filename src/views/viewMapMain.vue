@@ -335,20 +335,22 @@ function checkOldPaxMapVersion() {
   background-color: var(--color-neutral-700);
 }
 
-.marker_icon {
+.leaflet-marker-icon.marker_icon {
   border-radius: 3rem 3rem;
   background-color: rgba(200, 200, 255, 0.2);
   border: 1px solid #0000ff75;
 }
 
-.marker_ownericon {
+.leaflet-marker-icon.marker_ownericon {
   border-radius: 3rem 3rem;
   border: 1px solid rgba(221, 62, 30, 0.637);
   /* Outer border effect */
   box-shadow: 0 0 0 2px rgba(64, 255, 0, 0.4);
 }
 
-.marker_desc_border {
+/* Ensure the image inside our DivIcon fills the container */
+
+.leaflet-marker-icon.marker_desc_border {
   border: 2px solid rgba(221, 117, 30, 1) !important;
 }
 

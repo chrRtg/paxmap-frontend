@@ -215,10 +215,14 @@ export function useBuildMapdataComposable() {
       iconUrl: mapStore.mapCategoriesLookup[cSlug].icon,
       iconSize: [32, 32], // size of the icon
       iconAnchor: [16, 16], // point of the icon which will correspond to marker's location
-      shadowAnchor: [32, 16],
+      //      shadowUrl: 'http://leafletjs.com/examples/custom-icons/leaf-shadow.png',
+      shadowAnchor: [-6, 24],
       className: marker_class
     });
 
+    if (location.gimg_cnt) {
+      pdIcon.options.shadowUrl = '/img/camera16b.webp'
+    }
     // Create a new marker
     const marker = new L.Marker([location.lat, location.lon], {
       draggable: false,
