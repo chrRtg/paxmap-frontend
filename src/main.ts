@@ -4,6 +4,7 @@ import { createVfm } from 'vue-final-modal'
 import 'vue-final-modal/style.css'
 import { createHead } from '@unhead/vue/client'
 import VueSidePanel from 'vue3-side-panel'
+import linkifyDirective from '@/directives/linkify'
 import 'vue3-side-panel/dist/vue3-side-panel.css'
 import Vue3Toastify, { toast, type ToastContainerOptions } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
@@ -21,6 +22,7 @@ const head = createHead()
 app.use(createPinia())
 const vfm = createVfm()
 
+app.directive('linkify', linkifyDirective)
 app.use(router)
 app.use(i18n)
 app.use(vfm)

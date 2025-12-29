@@ -28,6 +28,8 @@ const { openLoginRequiredModal } = useLoginRequiredModal()
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
 const BASE_URL = import.meta.env.VITE_BASE_URL
+const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
+
 let currentLocation = [] // current location data for the tooltip
 let popper = null
 let eventsMounted = false
@@ -201,11 +203,22 @@ const onGalleryOpenRequest = () => {
         <Icon icon="mdi:close" width="18" height="18" />
       </div>
       <div class="font-semibold text-sm mb-1">{{ currentLocation.cat_name }}</div>
+
+      <div v-if="currentLocation.gimg" class="relative">
+        <img :src="STORAGE_BASE_URL + currentLocation.gimg" alt="Gallery Image" />
+        <button
+          v-if="currentLocation.gimg_cnt > 1"
+          class="absolute bottom-1 right-1 text-sm font-medium text-white px-2 py-1 mr-1 mb-1 bg-primary-600/80 hover:bg-primary-700 rounded"
+        >
+          {{ $t('mapedit.showmore', 'Show more images') }}
+        </button>
+      </div>
+
       <div
         v-if="currentLocation.description"
-        class="text-sm bg-primary-900 p-1 mb-1 wrap-break-word"
+        class="text-sm bg-neutral-700 p-1 mb-1 wrap-break-word"
       >
-        {{ currentLocation.description }}
+        <p v-linkify="currentLocation.description"></p>
       </div>
 
       <button

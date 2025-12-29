@@ -36,6 +36,7 @@
     "leaflet": "^1.9.4",
     "leaflet-control-resetview": "^1.0.0",
     "leaflet.fullscreen": "^4.0.0",
+    "linkify-string": "^4.3.2",
     "pinia": "^3.0.4",
     "reka-ui": "^2.6.1",
     "tailwind-merge": "^3.4.0",
