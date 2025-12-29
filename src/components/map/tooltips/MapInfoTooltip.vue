@@ -11,6 +11,7 @@ import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 import { useImageUploadModal } from '@/components/map/useImageUpload'
 import { useLoginRequiredModal } from '@/components/user/useLoginRequired'
+import { useLocationImageViewComposable } from '@/components/map/useLocationImageView.js'
 
 const props = defineProps({
   // Required: The marker instance from Leaflet
@@ -24,6 +25,7 @@ const userStore = useUserStore()
 const { t } = useI18n()
 const { openImageUploadModal } = useImageUploadModal()
 const { openLoginRequiredModal } = useLoginRequiredModal()
+const { showLocationImages } = useLocationImageViewComposable()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
@@ -187,6 +189,11 @@ const onGalleryOpenRequest = () => {
     openLoginRequired()
   }
 }
+
+const openImageGallery = () => {
+  hideTooltip()
+  showLocationImages(currentLocation.pd_id)
+}
 </script>
 
 <template>
@@ -208,6 +215,7 @@ const onGalleryOpenRequest = () => {
         <img :src="STORAGE_BASE_URL + currentLocation.gimg" alt="Gallery Image" />
         <button
           v-if="currentLocation.gimg_cnt > 1"
+          @click="openImageGallery"
           class="absolute bottom-1 right-1 text-sm font-medium text-white px-2 py-1 mr-1 mb-1 bg-primary-600/80 hover:bg-primary-700 rounded"
         >
           {{ $t('mapedit.showmore', 'Show more images') }}
