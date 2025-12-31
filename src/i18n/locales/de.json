@@ -30,8 +30,8 @@
     "username": "Benutzername",
     "button_login": "Login",
     "button_logout": "Abmelden",
-    "reqdesc": "Sie müssen sich anmelden, um auf diese Funktion zugreifen zu können.",
-    "reqhint": "Wenn Sie sich anmelden, können Sie Standorte hinzufügen und ändern, Bilder hinzufügen, abstimmen und vieles mehr.",
+    "reqdesc": "Du musst dich anmelden, um auf diese Funktion zugreifen zu können.",
+    "reqhint": "Wenn du dich anmeldest, kannst du Standorte hinzufügen und ändern, Bilder hinzufügen, abstimmen und vieles mehr.",
     "reqtitle": "Anmeldung erforderlich"
   },
   "message": {
@@ -91,7 +91,8 @@
     "textbox_placeholder": "Füge einige Notizen hinzu ...",
     "save_location": "Standort speichern",
     "imageview": {
-      "title": "Bilder für &raquo;{location}&laquo; auf &raquo;{server}&laquo;"
+      "title": "Bilder für &raquo;{location}&laquo; auf &raquo;{server}&laquo;",
+      "hint": "Klicke auf ein beliebiges Bild, um eine große Ansicht mit Zoom- und Vollbildfunktion zu erhalten."
     },
     "show_images": "Mehr Bilder anzeigen"
   },
@@ -181,7 +182,7 @@
       "max_images_allowed": "Maximal zulässige Anzahl von {max} Bildern",
       "upload_successful": "Bilder erfolgreich hochgeladen!",
       "upload_failed": "Bildhochladen fehlgeschlagen für Datei &raquo;{file}&laquo; mit Fehler: &raquo;{error}&laquo;",
-      "upload_failed_summary": "{count} Bilder konnten nicht hochgeladen werden. Bitte versuchen Sie es später erneut."
+      "upload_failed_summary": "{count} Bilder konnten nicht hochgeladen werden. Bitte versuche es später erneut."
     },
     "description": "Bitte teile deine Gedanken zu deinen Bildern mit (optional)",
     "description_placeholder": "Beschreibung"

@@ -65,7 +65,8 @@
     "save_location": "Save Location",
     "show_images": "Show more Images",
     "imageview": {
-      "title": "Images for &raquo;{location}&laquo; on &raquo;{server}&laquo;"
+      "title": "Images for &raquo;{location}&laquo; on &raquo;{server}&laquo;",
+      "hint": "Click on any image to for a large view with zoom and fullscreen capabilities."
     },
     "info": {
       "copied": "Location shortlink copied to clipboard",

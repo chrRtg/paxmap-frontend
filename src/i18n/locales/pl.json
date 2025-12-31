@@ -23,8 +23,8 @@
     "submit": "Zaloguj się za pomocą nazwy użytkownika i hasła",
     "title": "PaxmaP - Zaloguj się",
     "username": "Nazwa użytkownika",
-    "reqdesc": "Aby uzyskać dostęp do tej funkcji, należy się zalogować.",
-    "reqhint": "Logowanie pozwala dodawać i zmieniać lokalizacje, dodawać obrazy, głosować na nie i nie tylko.",
+    "reqdesc": "Musisz się zalogować, aby uzyskać dostęp do tej funkcji.",
+    "reqhint": "Logowanie pozwala dodawać i zmieniać lokalizacje, dodawać obrazy, głosować na nie i wiele więcej.",
     "reqtitle": "Wymagane logowanie"
   },
   "mapedit": {
@@ -55,7 +55,8 @@
     "textbox_placeholder": "Dodaj kilka notatek...",
     "save_location": "Zapisz lokalizację",
     "imageview": {
-      "title": "Obrazy dla &raquo;{location}&laquo; na &raquo;{server}&laquo;"
+      "title": "Obrazy dla &raquo;{location}&laquo; na &raquo;{server}&laquo;",
+      "hint": "Kliknij dowolny obraz, aby wyświetlić go w powiększeniu i na pełnym ekranie."
     },
     "show_images": "Pokaż więcej zdjęć"
   },

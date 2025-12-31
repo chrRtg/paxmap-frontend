@@ -120,15 +120,18 @@ function getCategoryNameByLocationId(locId: number | undefined) {
         ></p>
       </div>
 
-      <div ref="galleryEl" class="lg-grid overflow-y-auto flex-1 px-5 pb-5" style="min-height: 0">
+      <div ref="galleryEl" class="lg-grid overflow-y-auto flex-1 px-5 pb-2" style="min-height: 0">
         <a
           v-for="img in images"
           :key="STORAGE_BASE_URL + img.path"
           :href="STORAGE_BASE_URL + img.path"
-          :data-sub-html="`<div class='caption'>${img.description ?? ''}</div>`"
+          :data-sub-html="`<div class='caption'>${img.description ?? ''} by ${img.user.name}</div>`"
         >
           <img :src="STORAGE_BASE_URL + img.path" :alt="img.description ?? ''" />
         </a>
+      </div>
+      <div class="text-xs text-neutral-300 m-2 p-2 bg-neutral-700">
+        {{ $t('mapedit.imageview.hint') }}
       </div>
     </div>
   </VueFinalModal>
@@ -138,7 +141,7 @@ function getCategoryNameByLocationId(locId: number | undefined) {
 .lg-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 14px;
   justify-content: space-between;
   grid-auto-rows: min-content;
 }

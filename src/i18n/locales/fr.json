@@ -30,8 +30,8 @@
     "username": "Pseudo",
     "button_login": "Entrer",
     "button_logout": "Déco",
-    "reqdesc": "Vous devez vous connecter pour accéder à cette fonction.",
-    "reqhint": "La connexion vous permet d'ajouter et de modifier des lieux, d'ajouter des images, de les voter et bien plus encore.",
+    "reqdesc": "Tu dois te connecter pour accéder à cette fonction.",
+    "reqhint": "La connexion te permet d'ajouter et de modifier des lieux, d'ajouter des images, de les voter et bien plus encore.",
     "reqtitle": "Connexion requise"
   },
   "message": {
@@ -91,7 +91,8 @@
     "textbox_placeholder": "Ajoute une note...",
     "save_location": "Enregistrer l'emplacement",
     "imageview": {
-      "title": "Images pour &raquo;{location}&laquo; sur &raquo;{server}&laquo;"
+      "title": "Images pour &raquo;{location}&laquo; sur &raquo;{server}&laquo;",
+      "hint": "Clique sur une image pour l'agrandir, avec possibilité de zoom et de plein écran."
     },
     "show_images": "Afficher plus d'images"
   },
@@ -149,7 +150,7 @@
       "zoom_out": "Zoom arrière"
     },
     "dropzone": {
-      "drop_here_or": "Déposez des images ici ou",
+      "drop_here_or": "Dépose des images ici ou",
       "supported_and_limit": "Pris en charge : PNG, JPEG, WebP · Max {max} images"
     },
     "error": {
@@ -160,10 +161,10 @@
       "uppy_addfile_error:": "UPPY : Échec de l'ajout du fichier image :"
     },
     "grid": {
-      "drag_to_reorder": "Faites glisser les images pour les réorganiser",
+      "drag_to_reorder": "Fais glisser les images pour les réorganiser",
       "pasted": "Collé"
     },
-    "hint": "Vous pouvez également coller des images depuis le presse-papiers (Ctrl V / Cmd V).",
+    "hint": "Tu peux aussi coller des images depuis le presse-papiers (Ctrl V / Cmd V).",
     "category_server": "Catégorie : {category} sur le serveur {server}",
     "category_heading": "De quoi parlent tes images ?",
     "categories": {
@@ -181,9 +182,9 @@
       "max_images_allowed": "Maximum de {max} images autorisées",
       "upload_successful": "Images téléchargées avec succès!",
       "upload_failed": "Échec du téléchargement de l'image pour le fichier &raquo;{file}&laquo; avec erreur: &raquo;{error}&laquo;",
-      "upload_failed_summary": "{count} images n'ont pas pu être téléchargées. Veuillez réessayer ultérieurement."
+      "upload_failed_summary": "{count} images n'ont pas pu être téléchargées. Merci de réessayer plus tard."
     },
-    "description": "Pourquoi voulez-vous ajouter ces images à la galerie (facultatif) ?",
+    "description": "Pourquoi veux-tu ajouter ces images à la galerie (facultatif) ?",
     "description_placeholder": "Description"
   }
 }

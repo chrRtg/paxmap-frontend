@@ -1,19 +1,19 @@
 {
   "guild": {
-    "button": "Seleccione su gremio",
+    "button": "Selecciona tu gremio",
     "menu_subtitle": "Si quieres descubrir Pax Dei por tu cuenta o con tu gremio, puedes ocultar todos los marcadores que no hayan sido creados por ti o por tu gremio.",
     "menu_title": "Marcador privado y gremial",
-    "select_guild": "Seleccione su gremio",
+    "select_guild": "Selecciona tu gremio",
     "view_all": "Mostrar todo",
     "view_guild": "mostrar la mía y la de mi gremio",
     "view_own": "mostrar onyl mine",
     "why_footer": "Seleccionando tu gremio se desbloquea para mostrar sólo los marcadores hechos por el gremio.",
-    "your_guild": "su gremio Pax Dei"
+    "your_guild": "tu gremio Pax Dei"
   },
   "language": {
     "current_language": "Idioma actual",
-    "select": "Seleccione su idioma",
-    "title": "Su lengua"
+    "select": "Selecciona tu idioma",
+    "title": "Tu idioma"
   },
   "login": {
     "button_login": "Inicio de sesión",
@@ -23,23 +23,23 @@
     "submit": "Iniciar sesión con nombre de usuario y contraseña",
     "title": "PaxmaP - Inicio de sesión",
     "username": "Nombre de usuario",
-    "reqdesc": "Debe iniciar sesión para acceder a esta función.",
+    "reqdesc": "Debes iniciar sesión para acceder a esta función.",
     "reqhint": "Iniciar sesión te permite añadir y cambiar ubicaciones, añadir imágenes, votarlas y mucho más.",
     "reqtitle": "Inicio de sesión obligatorio"
   },
   "mapedit": {
     "add_marker": "Añadir al mapa",
-    "edit_help": " Arrastre el marcador a su posición o algunas notas, a continuación, haga clic en \"Guardar\".",
+    "edit_help": " Arrastra el marcador a su posición o algunas notas, luego haz clic en \"Guardar\".",
     "edit_marker": "Editar marcador",
     "error": {
       "http_create_err": "Error HTTP al crear ubicación Estado: {msg}",
-      "http_create_err_unspec": "Error al guardar su nuevo marcador &raquo;{msg}&laquo;",
+      "http_create_err_unspec": "Error al guardar tu nuevo marcador &raquo;{msg}&laquo;",
       "http_delete_err": "Error HTTP en la ubicación de borrado Estado: {msg}",
-      "http_delete_err_unspec": "Error al borrar su marcador &raquo;{msg}&laquo;",
+      "http_delete_err_unspec": "Error al borrar tu marcador &raquo;{msg}&laquo;",
       "http_err_fetch": "InitMap, FetchAPI Endpoint {cnt} ha fallado: {msg}",
       "http_err_multifetch": "Error inesperado en composables/useMultiFetch.ts: {msg}",
       "http_update_err": "Error HTTP al actualizar la ubicación Estado: {msg}",
-      "http_update_err_unspec": "Error al guardar su marcador actualizado &raquo;{msg}&laquo;",
+      "http_update_err_unspec": "Error al guardar tu marcador actualizado &raquo;{msg}&laquo;",
       "notapi": "API de portapapeles no compatible",
       "notcopy": "No se ha podido copiar el texto: {msg}"
     },
@@ -55,7 +55,8 @@
     "textbox_placeholder": "Añade algunas notas...",
     "save_location": "Guardar ubicación",
     "imageview": {
-      "title": "Imágenes para &raquo;{location}&laquo; en &raquo;{server}&laquo;"
+      "title": "Imágenes para &raquo;{location}&laquo; en &raquo;{server}&laquo;",
+      "hint": "Haz clic en cualquier imagen para verla en grande con zoom y a pantalla completa."
     },
     "show_images": "Mostrar más imágenes"
   },
@@ -108,8 +109,8 @@
     "select_preset": "Seleccionar preselección"
   },
   "server": {
-    "msg_no_server": "Aún no se ha seleccionado ningún servidor",
-    "select_server": "Por favor seleccione su servidor",
+    "msg_no_server": "Aún no has seleccionado ningún servidor",
+    "select_server": "Selecciona tu servidor",
     "title": "tu servidor Pax Dei",
     "why_footer": "Tu servidor importa: selecciónalo para desbloquear ubicaciones creadas por jugadores.",
     "menu_title": "Servidor Pax Dei que utiliza"
@@ -181,9 +182,9 @@
       "max_images_allowed": "Máximo de {max} imágenes permitidas",
       "upload_successful": "¡Imágenes subidas exitosamente!",
       "upload_failed": "Error al cargar imagen para archivo &raquo;{file}&laquo; con error: &raquo;{error}&laquo;",
-      "upload_failed_summary": "{count} imágenes no se pudieron cargar. Por favor, inténtelo más tarde."
+      "upload_failed_summary": "{count} imágenes no se pudieron cargar. Por favor, inténtalo más tarde."
     },
-    "description": "¿Por qué desea añadir estas imágenes a la galería? (opcional)",
+    "description": "¿Por qué deseas añadir estas imágenes a la galería? (opcional)",
     "description_placeholder": "Descripción"
   }
 }
