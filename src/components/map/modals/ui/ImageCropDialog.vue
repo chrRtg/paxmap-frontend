@@ -21,12 +21,12 @@ const emit = defineEmits<{
   apply: [blob: Blob, meta: { width: number; height: number; aspectRatio: string }]
 }>()
 
-const aspect = ref<'1:1' | '4:3' | '3:4'>('1:1')
+const aspect = ref<'1:1' | '16:9' | '3:4'>('1:1')
 const cropperRef = ref<InstanceType<typeof Cropper> | null>(null)
 
 const aspectValue = computed(() => {
   if (aspect.value === '1:1') return 1
-  if (aspect.value === '4:3') return 4 / 3
+  if (aspect.value === '16:9') return 16 / 9
   return 3 / 4
 })
 
@@ -93,7 +93,7 @@ function handleClose() {
         <label class="text-sm text-gray-400">{{ t('imageupload.crop.aspect_ratio') }}</label>
         <div class="flex gap-2">
           <button
-            v-for="opt in ['1:1', '4:3', '3:4']"
+            v-for="opt in ['1:1', '16:9', '3:4']"
             :key="opt"
             class="px-3 py-1 rounded text-white"
             :class="aspect === opt ? 'bg-primary-500' : 'bg-secondary-600 hover:bg-secondary-800'"
@@ -159,7 +159,7 @@ function handleClose() {
 <style scoped>
 .cropper-container {
   display: flex;
-  gap: 1rem;
+  gap: 2rem;
 }
 
 .cropper-controls {

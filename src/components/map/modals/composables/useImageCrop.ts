@@ -1,7 +1,7 @@
 import { toast } from 'vue3-toastify'
 import i18n from '@/i18n'
 
-export type AspectRatio = '1:1' | '4:3' | '3:4'
+export type AspectRatio = '1:1' | '16:9' | '3:4'
 
 /**
  * Determine best-fitting aspect ratio for given dimensions
@@ -11,7 +11,7 @@ export function getBestAspectRatio(width: number, height: number): AspectRatio {
 
   const ratios: { name: AspectRatio; value: number; diff: number }[] = [
     { name: '1:1', value: 1, diff: Math.abs(ratio - 1) },
-    { name: '4:3', value: 4 / 3, diff: Math.abs(ratio - 4 / 3) },
+    { name: '16:9', value: 16 / 9, diff: Math.abs(ratio - 16 / 9) },
     { name: '3:4', value: 3 / 4, diff: Math.abs(ratio - 3 / 4) },
   ]
 
@@ -50,7 +50,7 @@ export async function cropImageToRatio(
     const img = await createImage(blob)
 
     const bestRatio = getBestAspectRatio(img.width, img.height)
-    const targetRatio = bestRatio === '1:1' ? 1 : bestRatio === '4:3' ? 4 / 3 : 3 / 4
+    const targetRatio = bestRatio === '1:1' ? 1 : bestRatio === '16:9' ? 16 / 9 : 3 / 4
 
     // Calculate crop dimensions (largest possible crop with target ratio)
     let cropWidth: number
