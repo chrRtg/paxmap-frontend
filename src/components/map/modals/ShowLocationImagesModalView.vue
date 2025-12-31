@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, watch, ref, nextTick } from 'vue'
+import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
 import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
-import LightGallery from 'lightgallery/vue'
+import lightGallery from 'lightgallery'
 import lgThumbnail from 'lightgallery/plugins/thumbnail'
 import lgZoom from 'lightgallery/plugins/zoom'
 // Styles
@@ -38,20 +38,27 @@ const props = defineProps<{
 const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
 
 const images = ref<ImageItem[]>([])
-let lg // LightGallery instance
-
-function onInitLightGallery(detail: { instance: any }) {
-  lg = detail.instance
-}
+const galleryEl = ref(null)
+let lg = null // LightGallery instance
 
 watch(
   () => props.location_images,
   async (newVal) => {
     images.value = newVal?.data || []
     await nextTick()
-    lg.refresh()
+    // Init native LightGallery on the DOM node
+    lg = lightGallery(galleryEl.value, {
+      plugins: [lgThumbnail, lgZoom],
+      speed: 400,
+      // If you see a console warning, set a licenseKey per docs:
+      licenseKey: '0000-0000-000-0000',
+    })
   },
 )
+
+onBeforeUnmount(() => {
+  lg?.destroy()
+})
 </script>
 
 <template>
@@ -77,21 +84,7 @@ watch(
         </p>
       </div>
 
-      <LightGallery
-        :plugins="[lgThumbnail, lgZoom]"
-        :settings="{
-          speed: 400,
-          thumbnail: true,
-          animateThumb: true,
-          thumbWidth: 100,
-          thumbHeight: '80px',
-          thumbMargin: 5,
-          showThumbByDefault: true,
-          download: false,
-          licenseKey: 'XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX',
-        }"
-        :onInit="onInitLightGallery"
-      >
+      <div ref="galleryEl" class="lg-grid overflow-y-auto flex-1 px-5 pb-5">
         <a
           v-for="img in images"
           :key="STORAGE_BASE_URL + img.path"
@@ -100,19 +93,40 @@ watch(
         >
           <img :src="STORAGE_BASE_URL + img.path" :alt="img.id" />
         </a>
-      </LightGallery>
+      </div>
     </div>
   </VueFinalModal>
 </template>
 
 <style scoped>
-.gallery-item {
-  width: 150px;
-  height: 150px;
+.lg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  justify-content: space-between;
+}
+@media (min-width: 768px) {
+  .lg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .lg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.lg-grid a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lg-grid a img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  margin: 5px;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: transform 0.2s;
+}
+.caption {
+  padding: 8px;
+  text-align: center;
 }
 </style>
