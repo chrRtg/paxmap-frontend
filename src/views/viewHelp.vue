@@ -191,6 +191,26 @@ onActivated(() => {
           <li><strong>Sharing Locations</strong>: Use the "copy to clipboard" feature in the Marker Detail to copy a direct link of the location to your clipboard. Share this link for direct access to the location.</li>
         </ul>
 
+        <h3>Images</h3>
+        <ul>
+          <li><strong>View Images</strong>: Click on "Show more Images" in the marker details to view all images of a location in a gallery.</li>
+        </ul>
+        <ul>
+          <li><strong>Add Images</strong>: You can add up to 4 images to locations to better describe or illustrate them. You need to be logged in to do this.</li>
+        </ul>
+        <ul>
+          <li><strong>Replace Images</strong>: As soon as you upload a new image for a location, your oldest image will be replaced.</li>
+        </ul>
+        <ul>
+          <li><strong>Image Sources</strong>: You can upload images from your computer, drag & drop them into the upload area, or simply paste them with Ctrl+V from the clipboard.</li>
+        </ul>
+        <ul>
+          <li><strong>Edit Images</strong>: Images are automatically cropped. With the blue button on your images, you can define different crop areas before uploading.</li>
+        </ul>
+        <ul>
+          <li><strong>Image Order</strong>: The most recently uploaded image by anyone is always shown first in the marker details.</li>
+        </ul>
+
         <h3>Roleplay</h3>
         <ul>
           <li>
@@ -341,6 +361,26 @@ onActivated(() => {
         <li><strong>Orte teilen</strong>: Nutze die „In Zwischenablage kopieren“-Funktion in den Marker-Details, um einen direkten Link zu kopieren und zu teilen.</li>
       </ul>
 
+      <h3>Bilder</h3>
+      <ul>
+        <li><strong>Bilder ansehen</strong>: Klicke in den Marker-Details auf „Mehr Bilder anzeigen“, um alle Bilder eines Ortes in einer Galerie anzusehen.</li>
+      </ul>
+      <ul>
+        <li><strong>Bilder hinzufügen</strong>: Du kannst bis zu 4 Bilder zu Orten hinzufügen, um sie besser zu beschreiben oder zu illustrieren. Dazu musst du eingeloggt sein.</li>
+      </ul>
+      <ul>
+        <li><strong>Bilder ersetzen</strong>: Sobald du für einen Ort ein neues Bild hochlädst, wird das älteste deiner Bild ersetzt.</li>
+      </ul>
+      <ul>
+        <li><strong>Bildquellen</strong>: Du kannst Bilder von deinem Computer hochladen, per Drag & Drop in den Upload ziehen oder einfach mit STRG-V aus der Zwischenablage einfügen.</li>
+      </ul>
+      <ul>
+        <li><strong>Bilder bearbeiten</strong>: Bilder werden automatisch zugeschnitten. Mit dem blauen Button auf euren Bildern könnt ihr vor dem Hochladen andere Auschnitte bestimmen.</li>
+      </ul>
+      <ul>
+        <li><strong>Reihenfolge der Bilder</strong>: Immer das von irgend jemand zuletzt hochgeladene Bild wird im Marker Detail zuerst angezeigt.</li>
+      </ul>
+
       <h3>Rollenspiel</h3>
       <ul>
         <li>
@@ -480,7 +520,25 @@ onActivated(() => {
         <li><strong>Numéros d’emplacement</strong> : Cliquez sur n’importe quel emplacement sur la carte pour lire son numéro. Votre ami peut entrer ce numéro dans la boîte de recherche au-dessus des filtres.</li>
         <li><strong>Partager des emplacements</strong> : Utilisez la fonction "copier dans le presse-papiers" dans les détails du marqueur pour copier un lien direct vers l’emplacement et le partager.</li>
       </ul>
-
+      <h3>Images</h3>
+      <ul>
+        <li><strong>Voir les images</strong> : Clique sur « Afficher plus d'images » dans les détails du marqueur pour voir toutes les images d'un lieu dans une galerie.</li>
+      </ul>
+      <ul>
+        <li><strong>Ajouter des images</strong> : Tu peux ajouter jusqu'à 4 images aux lieux pour mieux les décrire ou les illustrer. Tu dois être connecté pour cela.</li>
+      </ul>
+      <ul>
+        <li><strong>Remplacer les images</strong> : Dès que tu télécharges une nouvelle image pour un lieu, ton image la plus ancienne sera remplacée.</li>
+      </ul>
+      <ul>
+        <li><strong>Sources d'images</strong> : Tu peux télécharger des images depuis ton ordinateur, les glisser-déposer dans la zone de téléchargement ou simplement les coller avec Ctrl+V depuis le presse-papiers.</li>
+      </ul>
+      <ul>
+        <li><strong>Modifier les images</strong> : Les images sont automatiquement recadrées. Avec le bouton bleu sur tes images, tu peux définir différents recadrages avant le téléchargement.</li>
+      </ul>
+      <ul>
+        <li><strong>Ordre des images</strong> : L'image téléchargée en dernier par quelqu'un est toujours affichée en premier dans les détails du marqueur.</li>
+      </ul>
       <h3>Roleplay</h3>
       <ul>
         <li>
@@ -620,6 +678,26 @@ onActivated(() => {
         <li><strong>Compartir lugares</strong>: Usa la función "Copiar al portapapeles" en los detalles del marcador para copiar y compartir un enlace directo.</li>
       </ul>
 
+      <h3>Imágenes</h3>
+      <ul>
+        <li><strong>Ver imágenes</strong>: Haz clic en "Mostrar más imágenes" en los detalles del marcador para ver todas las imágenes de un lugar en una galería.</li>
+      </ul>
+      <ul>
+        <li><strong>Añadir imágenes</strong>: Puedes añadir hasta 4 imágenes a los lugares para describirlos o ilustrarlos mejor. Necesitas estar conectado para hacer esto.</li>
+      </ul>
+      <ul>
+        <li><strong>Reemplazar imágenes</strong>: Tan pronto como subas una nueva imagen para un lugar, tu imagen más antigua será reemplazada.</li>
+      </ul>
+      <ul>
+        <li><strong>Fuentes de imágenes</strong>: Puedes subir imágenes desde tu ordenador, arrastrarlas y soltarlas en el área de carga o simplemente pegarlas con Ctrl+V desde el portapapeles.</li>
+      </ul>
+      <ul>
+        <li><strong>Editar imágenes</strong>: Las imágenes se recortan automáticamente. Con el botón azul en tus imágenes, puedes definir diferentes áreas de recorte antes de subirlas.</li>
+      </ul>
+      <ul>
+        <li><strong>Orden de las imágenes</strong>: La imagen subida más recientemente por cualquier persona siempre se muestra primero en los detalles del marcador.</li>
+      </ul>
+
       <h3>Juego de rol</h3>
       <ul>
         <li>
@@ -757,6 +835,26 @@ onActivated(() => {
         </li>
         <li><strong>Numery miejsc</strong>: Kliknij na miejsce na mapie, aby odczytać numer. Twój znajomy może wprowadzić ten numer w pole wyszukiwania nad filtrami.</li>
         <li><strong>Udostępnianie miejsc</strong>: Użyj funkcji „Kopiuj do schowka" w szczegółach znacznika, aby skopiować i udostępnić bezpośredni link.</li>
+      </ul>
+
+      <h3>Obrazy</h3>
+      <ul>
+        <li><strong>Wyświetlanie obrazów</strong>: Kliknij „Pokaż więcej zdjęć" w szczegółach znacznika, aby zobaczyć wszystkie obrazy miejsca w galerii.</li>
+      </ul>
+      <ul>
+        <li><strong>Dodawanie obrazów</strong>: Możesz dodać do 4 obrazy do miejsc, aby lepiej je opisać lub zilustrować. Musisz być zalogowany, aby to zrobić.</li>
+      </ul>
+      <ul>
+        <li><strong>Zastępowanie obrazów</strong>: Gdy tylko prześlesz nowy obraz dla miejsca, twój najstarszy obraz zostanie zastąpiony.</li>
+      </ul>
+      <ul>
+        <li><strong>Źródła obrazów</strong>: Możesz przesyłać obrazy ze swojego komputera, przeciągać i upuszczać je w obszar przesyłania lub po prostu wkleić za pomocą Ctrl+V ze schowka.</li>
+      </ul>
+      <ul>
+        <li><strong>Edycja obrazów</strong>: Obrazy są automatycznie przycinane. Za pomocą niebieskiego przycisku na twoich obrazach możesz zdefiniować inne obszary przycięcia przed przesłaniem.</li>
+      </ul>
+      <ul>
+        <li><strong>Kolejność obrazów</strong>: Obraz przesłany ostatnio przez kogokolwiek jest zawsze wyświetlany jako pierwszy w szczegółach znacznika.</li>
       </ul>
 
       <h3>Gra fabularna</h3>

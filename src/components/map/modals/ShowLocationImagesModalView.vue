@@ -85,9 +85,16 @@ onBeforeUnmount(() => {
  * @param locId
  */
 function getCategoryNameByLocationId(locId: number | undefined) {
+  let localizedCatName = ''
   if (!locId) return ''
-  const loc = mapStore.mapDataFlat[locId] as { cat_name?: string } | undefined
-  return loc?.cat_name || ''
+  const loc = mapStore.mapDataFlat[locId] as { cat_slug: string } | undefined
+  if (loc) {
+    const locCat = (mapStore.mapCategoriesLookup as unknown as Record<string, { name: string }>)[
+      loc.cat_slug
+    ]
+    localizedCatName = locCat ? locCat.name : loc.cat_slug
+  }
+  return localizedCatName
 }
 </script>
 
