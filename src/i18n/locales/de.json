@@ -89,7 +89,11 @@
     "shortlink_title": "Standort-Shortlink in die Zwischenablage kopieren",
     "new_marker": "Neu:",
     "textbox_placeholder": "Füge einige Notizen hinzu ...",
-    "save_location": "Standort speichern"
+    "save_location": "Standort speichern",
+    "imageview": {
+      "title": "Bilder für &raquo;{Ort}&laquo; auf &raquo;{Server}&laquo;"
+    },
+    "show_images": "Mehr Bilder anzeigen"
   },
   "preset": {
     "title_delete": "Lösche diese Voreinstellung",

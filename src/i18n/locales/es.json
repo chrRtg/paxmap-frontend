@@ -53,7 +53,11 @@
     "shortlink_button": "Copiar enlace corto",
     "shortlink_title": "Copiar enlace directo de ubicación al portapapeles",
     "textbox_placeholder": "Añade algunas notas...",
-    "save_location": "Guardar ubicación"
+    "save_location": "Guardar ubicación",
+    "imageview": {
+      "title": "Imágenes para &raquo;{localización}&laquo; en &raquo;{servidor}&laquo;"
+    },
+    "show_images": "Mostrar más imágenes"
   },
   "mapfilter": {
     "filter": "Filtro",

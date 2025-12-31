@@ -2,13 +2,21 @@
 import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
 import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
+import { useUserStore } from '@/stores/userstore'
+import { useMapStore } from '@/stores/mapstore'
 import lightGallery from 'lightgallery'
 import lgThumbnail from 'lightgallery/plugins/thumbnail'
 import lgZoom from 'lightgallery/plugins/zoom'
+import lgFullscreen from 'lightgallery/plugins/fullscreen'
+import type { LightGallery } from 'lightgallery/lightgallery'
 // Styles
 import 'lightgallery/css/lightgallery.css'
 import 'lightgallery/css/lg-thumbnail.css'
 import 'lightgallery/css/lg-zoom.css'
+import 'lightgallery/css/lg-fullscreen.css'
+
+const userStore = useUserStore()
+const mapStore = useMapStore()
 
 const emit = defineEmits<{
   //  submit: [formData: FormData]
@@ -39,26 +47,48 @@ const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
 
 const images = ref<ImageItem[]>([])
 const galleryEl = ref(null)
-let lg = null // LightGallery instance
+let lg: LightGallery | null = null // LightGallery instance
 
+// Watch for changes in location_images prop. If they were loaded
+// after modal open, we init LightGallery here.
 watch(
   () => props.location_images,
   async (newVal) => {
     images.value = newVal?.data || []
     await nextTick()
-    // Init native LightGallery on the DOM node
-    lg = lightGallery(galleryEl.value, {
-      plugins: [lgThumbnail, lgZoom],
-      speed: 400,
-      // If you see a console warning, set a licenseKey per docs:
-      licenseKey: '0000-0000-000-0000',
-    })
+    // Destroy existing gallery if it exists
+    if (lg) {
+      lg.destroy()
+      lg = null
+    }
+    // Init native LightGallery on the DOM node if available
+    if (galleryEl.value) {
+      lg = lightGallery(galleryEl.value, {
+        plugins: [lgThumbnail, lgZoom, lgFullscreen],
+        speed: 400,
+        fullScreen: true,
+        download: false,
+        share: false,
+        addClass: 'pd-lg',
+        licenseKey: '0000-0000-000-0000',
+      })
+    }
   },
 )
 
 onBeforeUnmount(() => {
   lg?.destroy()
 })
+
+/**
+ * Get category name by location PD ID
+ * @param locId
+ */
+function getCategoryNameByLocationId(locId: number | undefined) {
+  if (!locId) return ''
+  const loc = mapStore.mapDataFlat[locId] as { cat_name?: string } | undefined
+  return loc?.cat_name || ''
+}
 </script>
 
 <template>
@@ -78,20 +108,26 @@ onBeforeUnmount(() => {
         <span class="sr-only">{{ $t('message.close_modal') }}</span>
       </button>
 
-      <div class="px-5 pt-5 flex-shrink-0">
-        <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
-          Jede Menge Bilder zu dieser Location
-        </p>
+      <div class="px-5 py-5 flex-shrink-0">
+        <p
+          class="pb-5 text-2xl font-semibold leading-5 text-slate-300"
+          v-html="
+            $t('mapedit.imageview.title', {
+              location: getCategoryNameByLocationId(props.location_id),
+              server: userStore.server.name,
+            })
+          "
+        ></p>
       </div>
 
-      <div ref="galleryEl" class="lg-grid overflow-y-auto flex-1 px-5 pb-5">
+      <div ref="galleryEl" class="lg-grid overflow-y-auto flex-1 px-5 pb-5" style="min-height: 0">
         <a
           v-for="img in images"
           :key="STORAGE_BASE_URL + img.path"
           :href="STORAGE_BASE_URL + img.path"
-          :data-sub-html="`<div class='caption'>${img.description}</div>`"
+          :data-sub-html="`<div class='caption'>${img.description ?? ''}</div>`"
         >
-          <img :src="STORAGE_BASE_URL + img.path" :alt="img.id" />
+          <img :src="STORAGE_BASE_URL + img.path" :alt="img.description ?? ''" />
         </a>
       </div>
     </div>
@@ -102,8 +138,9 @@ onBeforeUnmount(() => {
 .lg-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 20px;
   justify-content: space-between;
+  grid-auto-rows: min-content;
 }
 @media (min-width: 768px) {
   .lg-grid {
@@ -118,15 +155,42 @@ onBeforeUnmount(() => {
 .lg-grid a {
   display: block;
   width: 100%;
-  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid var(--color-secondary-500);
 }
+.lg-grid a:hover {
+  border-color: var(--color-secondary-800);
+}
+
 .lg-grid a img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 200px;
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
+
+.lg-grid a:hover img {
+  transform: scale(1.1);
+}
+
 .caption {
   padding: 8px;
   text-align: center;
+}
+</style>
+
+<style>
+.pd-lg .lg-sub-html .caption {
+  background-color: var(--color-neutral-800);
+  opacity: 0.85;
+}
+.pd-lg .lg-thumb-item {
+  border-color: var(--color-secondary-800);
+}
+.pd-lg .lg-thumb-item.active,
+.pd-lg .lg-thumb-item:hover {
+  border-color: var(--color-secondary-200);
 }
 </style>

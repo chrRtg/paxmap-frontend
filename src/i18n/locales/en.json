@@ -63,6 +63,10 @@
     "new_marker": "New:",
     "textbox_placeholder": "Add some notes...",
     "save_location": "Save Location",
+    "show_images": "Show more Images",
+    "imageview": {
+      "title": "Images for &raquo;{location}&laquo; on &raquo;{server}&laquo;"
+    },
     "info": {
       "copied": "Location shortlink copied to clipboard",
       "location_created": "Location created successfully!",

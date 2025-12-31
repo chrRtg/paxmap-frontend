@@ -136,21 +136,6 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* Custom scoped scrollbar styles */
-::-webkit-scrollbar {
-  width: 3px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-primary-500);
-  border-radius: 20px;
-  border: transparent;
-}
-
 /* Custom transition for sidebar */
 .sidebar-transition {
   transition: margin-left 0.35s ease-in-out;
@@ -180,5 +165,20 @@ body {
 
 #app {
   height: 100%;
+}
+
+/* Custom scoped scrollbar styles */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary-500);
+  border-radius: 20px;
+  border: transparent;
 }
 </style>

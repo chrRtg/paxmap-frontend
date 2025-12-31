@@ -218,7 +218,7 @@ const openImageGallery = () => {
           @click="openImageGallery"
           class="absolute bottom-1 right-1 text-sm font-medium text-white px-2 py-1 mr-1 mb-1 bg-primary-600/80 hover:bg-primary-700 rounded"
         >
-          {{ $t('mapedit.showmore', 'Show more images') }}
+          {{ $t('mapedit.show_images', 'Show more images') }}
         </button>
       </div>
 

@@ -53,7 +53,11 @@
     "shortlink_button": "Skopiuj krótki link",
     "shortlink_title": "Skopiuj skrót lokalizacji do schowka",
     "textbox_placeholder": "Dodaj kilka notatek...",
-    "save_location": "Zapisz lokalizację"
+    "save_location": "Zapisz lokalizację",
+    "imageview": {
+      "title": "Obrazy dla &raquo;{lokalizacja}&laquo; na &raquo;{serwer}&laquo;"
+    },
+    "show_images": "Pokaż więcej zdjęć"
   },
   "mapfilter": {
     "filter": "Filtr",

@@ -89,7 +89,11 @@
     "shortlink_title": "Copier le lien du lieu dans le presse-papiers",
     "new_marker": "Nouveau :",
     "textbox_placeholder": "Ajoute une note...",
-    "save_location": "Enregistrer l'emplacement"
+    "save_location": "Enregistrer l'emplacement",
+    "imageview": {
+      "title": "Images pour &raquo;{location}&laquo ; sur &raquo;{server}&laquo ;"
+    },
+    "show_images": "Afficher plus d'images"
   },
   "preset": {
     "title_delete": "Supprimer ce préréglage",
