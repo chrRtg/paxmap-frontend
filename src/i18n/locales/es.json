@@ -55,7 +55,7 @@
     "textbox_placeholder": "Añade algunas notas...",
     "save_location": "Guardar ubicación",
     "imageview": {
-      "title": "Imágenes para &raquo;{localización}&laquo; en &raquo;{servidor}&laquo;"
+      "title": "Imágenes para &raquo;{location}&laquo; en &raquo;{server}&laquo;"
     },
     "show_images": "Mostrar más imágenes"
   },

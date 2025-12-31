@@ -91,7 +91,7 @@
     "textbox_placeholder": "Füge einige Notizen hinzu ...",
     "save_location": "Standort speichern",
     "imageview": {
-      "title": "Bilder für &raquo;{Ort}&laquo; auf &raquo;{Server}&laquo;"
+      "title": "Bilder für &raquo;{location}&laquo; auf &raquo;{server}&laquo;"
     },
     "show_images": "Mehr Bilder anzeigen"
   },
