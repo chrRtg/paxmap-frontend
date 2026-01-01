@@ -84,7 +84,9 @@
       "http_delete_err": "HTTP error on delete location! Status: {msg}",
       "http_delete_err_unspec": "Error while deleting your marker &raquo;{msg}&laquo;",
       "http_err_multifetch": "Unexpected error in composables/useMultiFetch.ts: {msg}",
-      "http_err_fetch": "InitMap, FetchAPI Endpoint {cnt} failed: {msg}"
+      "http_err_fetch": "InitMap, FetchAPI Endpoint {cnt} failed: {msg}",
+      "http_fetch_err": "Error while fetching a location",
+      "http_fetch_err_unspec": "Runtime Error while fetching an updated location."
     }
   },
   "user": {

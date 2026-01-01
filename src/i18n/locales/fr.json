@@ -77,7 +77,9 @@
       "http_err_fetch": "InitMap, échec du fetchAPI {cnt} : {msg}",
       "http_err_multifetch": "Erreur inattendue dans composables/useMultiFetch.ts : {msg}",
       "http_update_err": "Erreur HTTP en mettant à jour le lieu ! Statut : {msg}",
-      "http_update_err_unspec": "Échec de l’enregistrement du lieu mis à jour &raquo;{msg}&laquo;"
+      "http_update_err_unspec": "Échec de l’enregistrement du lieu mis à jour &raquo;{msg}&laquo;",
+      "http_fetch_err": "Erreur lors de la recherche d'un lieu",
+      "http_fetch_err_unspec": "Erreur d'exécution lors de la recherche d'un emplacement mis à jour."
     },
     "info": {
       "copied": "Lien court copié dans le presse-papiers",

@@ -41,7 +41,9 @@
       "http_update_err": "Błąd HTTP w lokalizacji aktualizacji! \nStan: {wiadomość}",
       "http_update_err_unspec": "Błąd podczas zapisywania zaktualizowanego znacznika",
       "notapi": "Interfejs API schowka nie jest obsługiwany",
-      "notcopy": "Nie udało się skopiować tekstu: {msg}"
+      "notcopy": "Nie udało się skopiować tekstu: {msg}",
+      "http_fetch_err": "Błąd podczas pobierania lokalizacji",
+      "http_fetch_err_unspec": "Błąd uruchomienia podczas pobierania zaktualizowanej lokalizacji."
     },
     "info": {
       "copied": "Krótki link do lokalizacji skopiowany do schowka",

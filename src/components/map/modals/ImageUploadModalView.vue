@@ -8,6 +8,7 @@ import { Icon } from '@iconify/vue'
 import { UploadButton, UppyContextProvider } from '@uppy/vue'
 import { toast } from 'vue3-toastify'
 import { useImageUploadWithUppy } from './composables/useImageUploadWithUppy'
+import { useMapCRUDComposable } from '@/components/map/useMapCRUD.js'
 import ImageFileGrid from './ui/ImageFileGrid.vue'
 import ImageCropDialog from './ui/ImageCropDialog.vue'
 import CustomDropzone from './ui/CustomDropzone.vue'
@@ -31,6 +32,7 @@ const emit = defineEmits<{
 const { uppy, files, removeFile, getFilePreview, getOriginalPreview } = useImageUploadWithUppy()
 const userStore = useUserStore()
 const mapStore = useMapStore()
+const { updateSingleLocation } = useMapCRUDComposable()
 const cropFile = ref<UppyFile<any, any> | null>(null)
 const cropSrc = ref('')
 const cropVisible = ref(false)
@@ -55,6 +57,9 @@ uppy.value.setMeta({
 // Handle successful upload completion
 uppy.value.on('complete', (result) => {
   if (result.successful && result.successful.length > 0) {
+    if (props.locationPdId !== undefined) {
+      updateSingleLocation(props.locationPdId) // Refresh location data to show new images
+    }
     toast.success(i18n.global.t('imageupload.toast.upload_successful'))
     // Close modal after successful upload
     emit('update:modelValue', false)

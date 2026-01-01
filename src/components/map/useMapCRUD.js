@@ -3,12 +3,14 @@ import { useUserStore } from '@/stores/userstore'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
+import { useBuildMapdataComposable } from './useBuildMapdata'
 
 
 export function useMapCRUDComposable() {
   const mapStore = useMapStore()
   const userStore = useUserStore()
   const mapHistory = useMapHistoryComposable()
+  const { addMarkerToMap } = useBuildMapdataComposable()
   const { t } = useI18n()
 
   let lastMarker = null
@@ -106,26 +108,63 @@ export function useMapCRUDComposable() {
         toast.error(t('mapedit.error.http_update_err', { msg: response.status }), { "autoClose": 10000 })
       }
       const result = await response.text();
-      updateLocationCallback(result);
+      updateSingleLocation(location.pd_id);
     } catch (error) {
       toast.error(t('mapedit.error.http_update_err_unspec', { msg: error.message }), { "autoClose": 10000 });
     }
   }
 
+
   /**
-   * Callback function to handle the result of the updateLocation fetch request.
+   * Fetch and update a single location by ID
+   * Removes the old marker and recreates it with updated data
    *
-   * @param {*} result The response text from the fetch request, expected to be a JSON string containing the updated location data.
+   * @param {number} loc_id The location ID to update
+   * @returns {Promise<void>}
+   * @throws Will show a toast error if the HTTP request fails or if there is a network error.
    */
-  function updateLocationCallback(result) {
-    // Optionally parse result if it's JSON
-    const data = JSON.parse(result);
-    if (data.id) {
-      toast.success(t('mapedit.info.location_updated'));
-      // update the map store data
-      mapStore.mapDataFlat[data.id].description = data.description
-      mapStore.mapDataFlat[data.id].lat = data.lat
-      mapStore.mapDataFlat[data.id].lon = data.lon
+  async function updateSingleLocation(loc_id) {
+    const requestOptions = {
+      method: "GET",
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${userStore.atok}`,
+        'Accept': 'application/json',
+      },
+      redirect: "follow"
+    };
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations?l=${loc_id}`, requestOptions);
+      if (!response.ok) {
+        toast.error(t('mapedit.error.http_fetch_err', { msg: response.status }), { "autoClose": 10000 })
+        return;
+      }
+      const result = await response.json();
+
+      if (result && result[0] && result.length > 0) {
+        const location = result[0];
+
+        // Remove old marker if it exists
+        const ctSlug = location.cattype_slug;
+        const cSlug = location.cat_slug;
+
+        // Find and remove the marker from the layer group
+        if (mapStore.mapData[location.mapname]?.['mapdatalayer']?.[ctSlug]?.[cSlug]) {
+          const layerGroup = mapStore.mapData[location.mapname]['mapdatalayer'][ctSlug][cSlug];
+          layerGroup.eachLayer((layer) => {
+            if (layer.options?.locationId === result.id) {
+              mapStore.map.removeLayer(layer);
+            }
+          });
+        }
+
+        // Re-Add the updated marker to the map
+        addMarkerToMap(location);
+      }
+    } catch (error) {
+      console.error('Error fetching updated location:', error);
+      toast.error(t('mapedit.error.http_fetch_err_unspec', { msg: error.message }), { "autoClose": 10000 });
     }
   }
 
@@ -181,6 +220,7 @@ export function useMapCRUDComposable() {
   return {
     createLocation,
     updateLocation,
+    updateSingleLocation,
     deleteLocation,
   }
 }

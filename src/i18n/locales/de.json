@@ -77,7 +77,9 @@
       "http_err_fetch": "InitMap, FetchAPI Endpunkt {cnt} fehlgeschlagen: {msg}",
       "http_err_multifetch": "Unerwarteter Fehler in composables/useMultiFetch.ts: {msg}",
       "http_update_err": "HTTP-Fehler beim Aktualisieren des Standorts! Status: {msg}",
-      "http_update_err_unspec": "Fehler beim Speichern deines aktualisierten Standorts »{msg}«"
+      "http_update_err_unspec": "Fehler beim Speichern deines aktualisierten Standorts »{msg}«",
+      "http_fetch_err": "Fehler beim Abrufen eines Ortes",
+      "http_fetch_err_unspec": "Laufzeitfehler beim Abrufen eines aktualisierten Ortes."
     },
     "info": {
       "copied": "Standort-Shortlink in die Zwischenablage kopiert",

@@ -41,7 +41,9 @@
       "http_update_err": "Error HTTP al actualizar la ubicación Estado: {msg}",
       "http_update_err_unspec": "Error al guardar tu marcador actualizado &raquo;{msg}&laquo;",
       "notapi": "API de portapapeles no compatible",
-      "notcopy": "No se ha podido copiar el texto: {msg}"
+      "notcopy": "No se ha podido copiar el texto: {msg}",
+      "http_fetch_err": "Error al buscar una ubicación",
+      "http_fetch_err_unspec": "Error de ejecución al obtener una ubicación actualizada."
     },
     "info": {
       "copied": "Enlace directo de ubicación copiado en el portapapeles",
