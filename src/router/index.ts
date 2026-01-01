@@ -18,6 +18,14 @@ const routes = [
     },
   },
   {
+    path: '/map/:id(\\d+)',
+    redirect: (to: vueRouter.RouteLocationNormalized) => {
+      const userStore = useUserStore()
+      const target = `/${userStore.getLanguage}/map/${to.params.id}`
+      return target
+    },
+  },
+  {
     path: '/map',
     redirect: () => {
       const userStore = useUserStore()

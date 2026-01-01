@@ -282,6 +282,7 @@ export function useInitMapComposable() {
       return
     }
 
+
     nextTick(() => {
       // This code runs after the DOM has updated to avoid conflcits with other updates and data sources
       // if location is specific to a server and not the current selected server, switch the server
@@ -296,13 +297,21 @@ export function useInitMapComposable() {
       if (mapStore.mapname !== location.mapname) {
         switchMap(location.mapname)
       }
-      mapStore.map.setView([location.lat, location.lon], 4)
 
-      // let the marker blink or some other bg anmation, fire the watcher
-      mapStore.setHighlightLocationId(locid)
+      nextTick(() => {
+        // wait for the map to switch before setting the view
+        mapStore.map.setView([location.lat, location.lon], 4)
 
-      // let the filter know we want to see this location type
-      mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
+        // let the filter know we want to see this location type
+        mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
+
+        mapStore.map.setView([location.lat, location.lon], 4)
+      })
+
+      nextTick(() => {
+        // let the marker blink or some other bg anmation, fire the watcher
+        mapStore.setHighlightLocationId(locid)
+      })
     })
 
     // Remove the id from the URL, staying on the same route/component

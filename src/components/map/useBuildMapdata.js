@@ -3,7 +3,7 @@ import { useUserStore } from '@/stores/userstore'
 import { usePDServerComposable } from '@/components/map/usePDServer'
 import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
-import { watch } from 'vue'
+import { watch, nextTick } from 'vue'
 
 
 export function useBuildMapdataComposable() {
@@ -34,8 +34,10 @@ export function useBuildMapdataComposable() {
     if (newServer.id !== oldServer.id) {
       // server has changed, rebuild map data
       clearMapData()
-      fillMapdata(locationFromApiCache)
-      mapStore.mapDataChanged++  // trigger filter update
+      nextTick(() => {
+        fillMapdata(locationFromApiCache)
+        mapStore.mapDataChanged++  // trigger filter update
+      })
     }
   });
 
@@ -110,6 +112,10 @@ export function useBuildMapdataComposable() {
    */
   function fillMapdata(locations) {
     //console.log(locations)
+
+    if (!locations || !Array.isArray(locations)) {
+      return;
+    }
 
     locations.forEach((location) => {
       // create marker

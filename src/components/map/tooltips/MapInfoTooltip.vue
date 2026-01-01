@@ -232,7 +232,7 @@ const openImageGallery = () => {
       <button
         class="flex items-center text-sm font-medium text-white p-1 bg-secondary-600 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
         :title="$t('mapedit.shortlink_title')"
-        @click="copyToClipboard(`${BASE_URL}${userStore.getLanguage}/map/${currentLocation.pd_id}`)"
+        @click="copyToClipboard(`${BASE_URL}map/${currentLocation.pd_id}`)"
       >
         <Icon icon="lucide:clipboard-copy" width="20" height="20" class="m-1 color-primary-500" />
         {{ $t('mapedit.shortlink_button') }}
