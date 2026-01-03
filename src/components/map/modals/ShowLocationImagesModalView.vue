@@ -127,7 +127,11 @@ function getCategoryNameByLocationId(locId: number | undefined) {
         ></p>
       </div>
 
-      <div ref="galleryEl" class="lg-grid overflow-y-auto flex-1 px-5 pb-2" style="min-height: 0">
+      <div
+        ref="galleryEl"
+        class="lg-justified overflow-y-auto flex-1 px-5 pb-2"
+        style="min-height: 0"
+      >
         <a
           v-for="img in images"
           :key="STORAGE_BASE_URL + img.path"
@@ -145,44 +149,57 @@ function getCategoryNameByLocationId(locId: number | undefined) {
 </template>
 
 <style scoped>
-.lg-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+.lg-justified {
+  display: flex;
+  flex-wrap: wrap;
   gap: 14px;
-  justify-content: space-between;
-  grid-auto-rows: min-content;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
-@media (min-width: 768px) {
-  .lg-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-@media (min-width: 1024px) {
-  .lg-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.lg-grid a {
-  display: block;
-  width: 100%;
+
+.lg-justified a {
+  flex-grow: 1;
+  height: 250px;
   overflow: hidden;
   cursor: pointer;
   border: 2px solid var(--color-secondary-500);
+  transition: border-color 0.3s ease;
 }
-.lg-grid a:hover {
+
+.lg-justified a:hover {
   border-color: var(--color-secondary-800);
 }
 
-.lg-grid a img {
+.lg-justified a img {
   width: 100%;
-  height: auto;
-  min-height: 200px;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.3s ease;
+  display: block;
 }
 
-.lg-grid a:hover img {
-  transform: scale(1.1);
+.lg-justified a:hover img {
+  transform: scale(1.05);
+}
+
+/* Force last item in each row to fill remaining space */
+.lg-justified a:last-child {
+  flex-grow: 10;
+}
+
+/* Prevent images from being too narrow */
+.lg-justified a {
+  min-width: 200px;
+  max-width: 100%;
+}
+
+/* On smaller screens, allow images to be narrower */
+@media (max-width: 768px) {
+  .lg-justified a {
+    height: 200px;
+    min-width: 150px;
+  }
 }
 
 .caption {
