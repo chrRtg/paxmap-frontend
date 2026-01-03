@@ -211,12 +211,12 @@ const openImageGallery = () => {
       </div>
       <div class="font-semibold text-sm mb-1">{{ currentLocation.cat_name }}</div>
 
-      <div v-if="currentLocation.gimg" class="relative">
+      <div v-if="currentLocation.gimg" class="relative group" @click="openImageGallery">
         <img :src="STORAGE_BASE_URL + currentLocation.gimg" alt="Gallery Image" />
         <button
           v-if="currentLocation.gimg_cnt > 1"
           @click="openImageGallery"
-          class="absolute bottom-1 right-1 text-sm font-medium text-white px-2 py-1 mr-1 mb-1 bg-primary-600/80 hover:bg-primary-700 rounded"
+          class="absolute bottom-1 right-1 text-sm font-medium text-white px-2 py-1 mr-1 mb-1 bg-primary-600/80 group-hover:bg-primary-700 rounded"
         >
           {{ $t('mapedit.show_images', 'Show more images') }}
         </button>
@@ -230,6 +230,13 @@ const openImageGallery = () => {
       </div>
 
       <button
+        @click="onGalleryOpenRequest"
+        class="flex items-center text-sm font-medium text-white p-1 bg-primary-600 hover:bg-primary-800 focus:outline-none w-full rounded-lg mt-2"
+      >
+        <Icon icon="tabler:camera" width="20" height="20" class="m-1 color-primary-500" />
+        {{ $t('pages.addgallery.button') }}
+      </button>
+      <button
         class="flex items-center text-sm font-medium text-white p-1 bg-secondary-600 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
         :title="$t('mapedit.shortlink_title')"
         @click="copyToClipboard(`${BASE_URL}map/${currentLocation.pd_id}`)"
@@ -237,13 +244,6 @@ const openImageGallery = () => {
         <Icon icon="lucide:clipboard-copy" width="20" height="20" class="m-1 color-primary-500" />
         {{ $t('mapedit.shortlink_button') }}
         &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
-      </button>
-      <button
-        @click="onGalleryOpenRequest"
-        class="flex items-center text-sm font-medium text-white p-1 bg-primary-600 hover:bg-primary-800 focus:outline-none w-full rounded-lg mt-2"
-      >
-        <Icon icon="tabler:camera" width="20" height="20" class="m-1 color-primary-500" />
-        {{ $t('pages.addgallery.button') }}
       </button>
     </div>
   </div>
