@@ -60,7 +60,8 @@ export function useBuildMapdataComposable() {
           tid: categories[key].cattype_id,
           slug: ct_slug,
           name: categories[key]['cattype_name_' + userStore.language] ? categories[key]['cattype_name_' + userStore.language] : categories[key]['cattype_name'],
-          mapspec: categories[key].cattype_mapspec
+          mapspec: categories[key].cattype_mapspec,
+          order: categories[key].cattype_order,
         };
         mapCategories[ct_slug]['categories'] = new Object();
         // add a map layer for this category into each map

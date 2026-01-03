@@ -149,8 +149,10 @@ const filteredCategories = computed(() => {
   // Guard: userStore.server must be set up
   if (!userStore.server || typeof userStore.server.id !== 'number') return []
 
-  // Convert object to array and filter by checkMapSpec
-  return Object.values(mapStore.mapCategories).filter((group) => checkIfMapSpec(group.mapspec))
+  // Convert object to array, filter by checkMapSpec, and sort by order
+  return Object.values(mapStore.mapCategories)
+    .filter((group) => checkIfMapSpec(group.mapspec))
+    .sort((a, b) => (a.order || 0) - (b.order || 0))
 })
 </script>
 
