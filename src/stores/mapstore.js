@@ -18,6 +18,9 @@ export const useMapStore = defineStore('map', {
     mapDataChanged: ref(0), // if data has changed (add/remove marker or selected a server) increment this to trigger updates
     mapCategories: ([]), // hierachical categories of map data
     mapCategoriesLookup: shallowRef([]), // flat
+    /**
+     * @type {Array<{id: number, region: string, name: string, created_at: string, updated_at: string, position: number | null}>}
+     */
     pdServerList: shallowRef([]), // list of available map servers
     // lookup table for categories by slug
     mapLoaded: ref(false), // whether the map data has been loaded

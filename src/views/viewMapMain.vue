@@ -44,7 +44,6 @@ const getloc_params = new URLSearchParams({
 const urls = [
   import.meta.env.VITE_API_URL + 'categories',
   import.meta.env.VITE_API_URL + `pdlocations?${getloc_params}`,
-  import.meta.env.VITE_API_URL + 'pdservers',
 ]
 
 const { results, fetchData } = useMultiFetch(urls)
@@ -140,12 +139,7 @@ async function fetchApi() {
   if (allSuccessful) {
     initMapLocation()
     initMap()
-    buildMapData(
-      toRaw(allData.value[0]),
-      toRaw(allData.value[1]),
-      toRaw(allData.value[2]),
-      routeparam_id ? true : false,
-    )
+    buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), routeparam_id ? true : false)
     const locationToRequest = routeparam_id || userStore.getDirectlocation
     if (locationToRequest) {
       // if the map route contains a location id or userStore contains a directlocation id, show that location / map / server

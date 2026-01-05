@@ -30,7 +30,13 @@ export function useLanguageComposable() {
     open()
   }
 
+  function getLanguageName(langId) {
+    let lang = PDLanguages.find((l) => l.id === langId)
+    return lang ? lang.name : 'Unknown'
+  }
+
   return {
     langSelect,
+    getLanguageName,
   }
 }

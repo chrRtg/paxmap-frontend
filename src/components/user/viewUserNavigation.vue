@@ -3,7 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useModal } from 'vue-final-modal'
 import LoginModalView from '@/components/user/modals/LoginModalView.vue'
-import { usePDServerComposable } from '@/components/map/usePDServer.js'
+import { usePDServerComposable } from '@/components/map/usePDServer.ts'
 import { useLanguageComposable } from '@/components/map/useLanguage.js'
 import { useUserRegisterComposable } from '@/components/user/useUserRegister'
 import { useGuildComposable } from '@/components/map/useGuild'
@@ -13,7 +13,7 @@ import { Icon } from '@iconify/vue'
 const { getFirstAndNextCapital } = useStringUtils()
 const { login, logout } = useUserRegisterComposable()
 const { pdServerSelect } = usePDServerComposable()
-const { langSelect } = useLanguageComposable()
+const { langSelect, getLanguageName } = useLanguageComposable()
 const { guildSelect } = useGuildComposable()
 
 const userStore = useUserStore()
@@ -203,15 +203,23 @@ watch(
         class="flex items-center text-sm font-medium text-white p-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon icon="streamline-plump:world" color="var(--color-stone-200)" class="size-6 mr-2" />
-        {{ $t('server.title') }}
+        <div class="flex flex-col">
+          <div class="text-left">{{ $t('server.title') }}</div>
+          <div class="text-xs text-neutral-300 text-left">{{ serverName }}</div>
+        </div>
       </button>
 
       <button
         @click="() => doLanguageSelect()"
-        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-5"
+        class="flex items-center text-sm font-medium text-white p-2 bg-secondary-700 hover:bg-secondary-800 focus:outline-none w-full rounded-lg mt-2"
       >
         <Icon icon="mdi:language" color="var(--color-stone-200)" class="size-6 mr-2" />
-        {{ $t('language.title') }}
+        <div class="flex flex-col">
+          <div class="text-left">{{ $t('language.title') }}</div>
+          <div class="text-xs text-neutral-300 text-left">
+            {{ getLanguageName(userStore.getLanguage) }}
+          </div>
+        </div>
       </button>
 
       <span v-if="hasUser">
@@ -282,7 +290,12 @@ watch(
               color="var(--color-stone-200)"
               class="size-6 mr-2"
             />
-            {{ userStore.getGuildName }}
+            <div class="flex flex-col">
+              <div class="text-left">{{ $t('guild.your_guild') }}</div>
+              <div class="text-xs text-neutral-300 text-left">
+                {{ userStore.getGuildName }}
+              </div>
+            </div>
           </a>
         </span>
       </span>

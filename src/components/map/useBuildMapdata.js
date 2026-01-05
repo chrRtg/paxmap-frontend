@@ -1,6 +1,6 @@
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
-import { usePDServerComposable } from '@/components/map/usePDServer'
+import { usePDServerComposable } from '@/components/map/usePDServer.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
 import { watch, nextTick } from 'vue'
@@ -18,11 +18,9 @@ export function useBuildMapdataComposable() {
   function buildMapData(
     categoriesFromApi = null,
     locationFromApi = null,
-    serversFromApi = null,
     skipServerCheck = false
   ) {
     locationFromApiCache = locationFromApi // we need this later for rebuilds
-    mapStore.pdServerList = serversFromApi
     if (skipServerCheck === false) {
       pdServerCheck()
     }
