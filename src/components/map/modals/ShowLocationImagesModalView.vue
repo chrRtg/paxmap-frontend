@@ -9,6 +9,8 @@ import lgThumbnail from 'lightgallery/plugins/thumbnail'
 import lgZoom from 'lightgallery/plugins/zoom'
 import lgFullscreen from 'lightgallery/plugins/fullscreen'
 import type { LightGallery } from 'lightgallery/lightgallery'
+import type { PdGalleryItem } from '@/interfaces/pdgallery'
+
 // Styles
 import 'lightgallery/css/lightgallery.css'
 import 'lightgallery/css/lg-thumbnail.css'
@@ -23,20 +25,7 @@ const emit = defineEmits<{
   'update:modelValue': [val: boolean]
 }>()
 
-type ImageItem = {
-  id: number
-  path: string
-  filename: string
-  user_id: number
-  pdserver_id: number
-  pdlocation_id: number
-  description?: string
-  created_at: string
-  updated_at: string
-  user: { id: number; name: string }
-}
-
-type LocationImagesPayload = { data: ImageItem[] }
+type LocationImagesPayload = { data: PdGalleryItem[] }
 
 const props = defineProps<{
   location_id: number
@@ -45,7 +34,7 @@ const props = defineProps<{
 
 const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
 
-const images = ref<ImageItem[]>([])
+const images = ref<PdGalleryItem[]>([])
 const galleryEl = ref(null)
 let lg: LightGallery | null = null // LightGallery instance
 
@@ -54,7 +43,7 @@ let lg: LightGallery | null = null // LightGallery instance
 watch(
   () => props.location_images,
   async (newVal) => {
-    images.value = newVal?.data || []
+    images.value = newVal || []
     await nextTick()
     // Destroy existing gallery if it exists
     if (lg) {
