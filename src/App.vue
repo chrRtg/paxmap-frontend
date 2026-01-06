@@ -4,10 +4,12 @@ import { ModalsContainer } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
+import { useDataLoaderComposable } from '@/components/map/useDataLoader'
 import UserMenu from '@/components/user/viewUserNavigation.vue'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
+const { fetchCLFromApi } = useDataLoaderComposable()
 
 const checkSidebarVisibility = () => {
   if (window.innerWidth >= 1024) {
@@ -21,6 +23,7 @@ const checkSidebarVisibility = () => {
 onMounted(() => {
   // Check sidebar visibility on mount
   checkSidebarVisibility()
+  fetchCLFromApi()
 
   // Add resize listener
   window.addEventListener('resize', checkSidebarVisibility)

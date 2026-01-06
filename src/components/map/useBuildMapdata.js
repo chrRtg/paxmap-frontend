@@ -1,9 +1,9 @@
+import { watch, nextTick, toRaw } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { usePDServerComposable } from '@/components/map/usePDServer.ts'
 import { useStringUtils } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
-import { watch, nextTick } from 'vue'
 
 
 export function useBuildMapdataComposable() {
@@ -13,19 +13,16 @@ export function useBuildMapdataComposable() {
   const { reduceString } = useStringUtils()
 
 
-  let locationFromApiCache = null;
-
   function buildMapData(
-    categoriesFromApi = null,
-    locationFromApi = null,
     skipServerCheck = false
   ) {
-    locationFromApiCache = locationFromApi // we need this later for rebuilds
     if (skipServerCheck === false) {
       pdServerCheck()
     }
-    CreateMapCategorystorage(categoriesFromApi)
-    fillMapdata(locationFromApiCache)
+    CreateMapCategorystorage()
+    //console.log('CreateMapCategorystorage', toRaw(mapStore.mapCategories));
+    fillMapdata()
+    console.log('fillMapdata', toRaw(mapStore.mapData));
   }
 
   watch(() => userStore.server, (newServer, oldServer) => {
@@ -33,7 +30,7 @@ export function useBuildMapdataComposable() {
       // server has changed, rebuild map data
       clearMapData()
       nextTick(() => {
-        fillMapdata(locationFromApiCache)
+        fillMapdata()
         mapStore.mapDataChanged++  // trigger filter update
       })
     }
@@ -41,27 +38,24 @@ export function useBuildMapdataComposable() {
 
   /**
    * Creates a structured object we finally keep all map-layers, markers and text, build from API categories and the basemaps object.
-   * @param {Array} categories - The API categories.
-   * @returns {Object} The structured category object.
+   * @returns void
    */
-  function CreateMapCategorystorage(categories) {
+  function CreateMapCategorystorage() {
     let mapCategories = new Object();
-    for (let key in categories) {
-      var c_slug = reduceString(categories[key].cat_slug);
-      var ct_slug = reduceString(categories[key].cattype_slug);
-
+    for (let key in mapStore.mapCategoriesLookup) {
+      let fcat = mapStore.mapCategoriesLookup[key];
       // create category and subcategories in mapCategories
 
       // category type in object? Otherwise add him
-      if (!mapCategories.hasOwnProperty(ct_slug)) {
-        mapCategories[ct_slug] = {
-          tid: categories[key].cattype_id,
-          slug: ct_slug,
-          name: categories[key]['cattype_name_' + userStore.language] ? categories[key]['cattype_name_' + userStore.language] : categories[key]['cattype_name'],
-          mapspec: categories[key].cattype_mapspec,
-          order: categories[key].cattype_order,
+      if (!mapCategories.hasOwnProperty(fcat.ct)) {
+        mapCategories[fcat.ct] = {
+          tid: fcat.raw.cattype_id,
+          slug: fcat.ct,
+          name: fcat.ctname,
+          mapspec: fcat.raw.cattype_mapspec,
+          order: fcat.raw.cattype_order,
         };
-        mapCategories[ct_slug]['categories'] = new Object();
+        mapCategories[fcat.ct]['categories'] = new Object();
         // add a map layer for this category into each map
         mapStore.basemaps.forEach((mapval) => {
           let mapname = reduceString(mapval.name);
@@ -71,31 +65,23 @@ export function useBuildMapdataComposable() {
           if (!mapStore.mapData[mapname].mapdatalayer) {
             mapStore.mapData[mapname].mapdatalayer = {};  // create mapdatalayer if missing
           }
-          mapStore.mapData[mapname].mapdatalayer[ct_slug] = {};
+          mapStore.mapData[mapname].mapdatalayer[fcat.ct] = {};
         });
       }
       // add category entry
-      if (!mapCategories[ct_slug]['categories'].hasOwnProperty(c_slug)) {
-        mapCategories[ct_slug]['categories'][c_slug] = {
-          tid: categories[key].cattype_id,
-          id: categories[key].cat_id,
-          type: categories[key].loc_type,
-          slug: c_slug,
-          name: categories[key]['cat_name_' + userStore.language] ? categories[key]['cat_name_' + userStore.language] : categories[key]['cat_name'],
-          icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
-        };
-        mapStore.mapCategoriesLookup[c_slug] = {
-          id: categories[key].cat_id,
-          type: categories[key].loc_type,
-          name: categories[key]['cat_name_' + userStore.language] ? categories[key]['cat_name_' + userStore.language] : categories[key]['cat_name'],
-          slug: c_slug,
-          ct: ct_slug,
-          icon: (categories[key].cat_icon ? `${import.meta.env.VITE_MAPTILES_URL}storage/` + categories[key].cat_icon : 'images/icons/img404.png'),
+      if (!mapCategories[fcat.ct]['categories'].hasOwnProperty(fcat.slug)) {
+        mapCategories[fcat.ct]['categories'][fcat.slug] = {
+          tid: fcat.raw.cattype_id,
+          id: fcat.id,
+          type: fcat.raw.loc_type,
+          slug: fcat.slug,
+          name: fcat.name,
+          icon: fcat.icon,
         };
         // add a map layer for this subcategory into each map
         mapStore.basemaps.forEach((mapval) => {
           let mapname = reduceString(mapval.name);
-          mapStore.mapData[mapname]['mapdatalayer'][ct_slug][c_slug] = L.layerGroup();
+          mapStore.mapData[mapname]['mapdatalayer'][fcat.ct][fcat.slug] = L.layerGroup();
         });
       }
     }
@@ -106,17 +92,14 @@ export function useBuildMapdataComposable() {
   /**
    * Fill map data with markers from locations.
    * parse locations into data structure "Mapdata" and map markers to the layer
-   *
-   * @param {Object[]} locations - Array of location objects.
    */
-  function fillMapdata(locations) {
-    //console.log(locations)
+  function fillMapdata() {
 
-    if (!locations || !Array.isArray(locations)) {
+    if (!mapStore.mapDataFlat || !Array.isArray(mapStore.mapDataFlat)) {
       return;
     }
 
-    locations.forEach((location) => {
+    mapStore.mapDataFlat.forEach((location) => {
       // create marker
       addMarkerToMap(location);
     });
@@ -138,6 +121,15 @@ export function useBuildMapdataComposable() {
    */
   function addMarkerToMap(location) {
 
+    // console.log('addMarkerToMap', toRaw(location));
+
+    // ###tbd check if functionality is still implemented after the useDataLoader refactor
+    // // prepare the parameters for the location fetch based on user marker visibility settings
+    // const getloc_params = new URLSearchParams({
+    //   scope: userStore.markervisibility,  me clan public
+    //   clan_id: userStore.getGuildId ? userStore.getGuildId : null,
+    // })
+
     const ctSlug = reduceString(location.cattype_slug);
     const cSlug = reduceString(location.cat_slug);
 
@@ -153,6 +145,17 @@ export function useBuildMapdataComposable() {
     if (!mapStore.mapData[mapStore.mapname]['mapdatalayer'][ctSlug][cSlug]) {
       return;
     }
+
+    // clan chack
+    if (userStore.markervisibility === 'clan' && location.iamowner !== 1 && location.clan_id != userStore.getGuildId) {
+      // location belongs to another clan, skip
+      return;
+    } else if (userStore.markervisibility === 'me' && location.iamowner !== 1) {
+      // location belongs to another user, skip
+      return;
+    }
+
+
 
     let marker = null;
     switch (location.loc_type) {

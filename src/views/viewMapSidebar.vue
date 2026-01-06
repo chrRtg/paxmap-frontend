@@ -138,6 +138,7 @@ function onFocusTypeAhead() {
 
 // Computed property to filter categories based on mapspec and user server selection
 const filteredCategories = computed(() => {
+  console.log('Computing filteredCategories', mapStore.mapCategories)
   // Guard: mapStore.mapCategories must be an object
   if (
     !mapStore.mapCategories ||

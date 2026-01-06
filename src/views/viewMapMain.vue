@@ -1,15 +1,13 @@
 <!-- eslint-disable vue/block-lang -->
 <script setup>
-import { onMounted, computed, toRaw, ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { vResizeObserver } from '@vueuse/components'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { useInitMapComposable } from '@/components/map/useInitMap'
 import { useBuildMapdataComposable } from '@/components/map/useBuildMapdata'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory'
-import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useRoute } from 'vue-router'
-import { toast } from 'vue3-toastify'
 import MapInfoTooltip from '@/components/map/tooltips/MapInfoTooltip.vue'
 import MapEditTooltip from '@/components/map/tooltips/MapEditTooltip.vue'
 import MapCreateTooltip from '@/components/map/tooltips/MapCreateTooltip.vue'
@@ -34,20 +32,6 @@ const showSpinner = ref(true)
 
 const route = useRoute()
 const routeparam_id = route.params.id
-
-// prepare the parameters for the location fetch based on user marker visibility settings
-const getloc_params = new URLSearchParams({
-  scope: userStore.markervisibility,
-  clan_id: userStore.getGuildId ? userStore.getGuildId : null,
-})
-
-const urls = [
-  import.meta.env.VITE_API_URL + 'categories',
-  import.meta.env.VITE_API_URL + `pdlocations?${getloc_params}`,
-]
-
-const { results, fetchData } = useMultiFetch(urls)
-const allData = computed(() => results.value.map((r) => r.data))
 
 const pageTitle = t('pages.map.title')
 const pageDescription = t('pages.map.desc')
@@ -109,10 +93,17 @@ useHead({
 
 onMounted(() => {
   checkOldPaxMapVersion()
-  fetchApi()
 })
 
-// wait until the map data has been fetched from the API and processed
+// wait until the map data has been loaded from the api
+watch(
+  () => mapStore.mapDataLoaded,
+  () => {
+    initMapDatastructures()
+  },
+)
+
+// wait until the map data has been processed in order to create the map
 watch(
   () => mapStore.mapLoaded,
   () => {
@@ -120,36 +111,22 @@ watch(
   },
 )
 
-async function fetchApi() {
-  // fetch all data from the API
-  await fetchData()
-
-  // log errors from within the component
-  results.value.forEach((r, i) => {
-    if (!r.success) {
-      console.error(`InitMap, FetchAPI Endpoint ${i + 1} failed:`, r.error)
-      toast.error(t('mapedit.error.http_err_fetch', { cnt: i + 1, msg: r.error.message }), {
-        autoClose: 10000,
-      })
-    }
-  })
-
+/**
+ * Initialize the map data structures after the map data has been loaded from the API and preprepared in useDataLoader.
+ */
+async function initMapDatastructures() {
   // only call loadMap if ALL were successful
-  const allSuccessful = results.value.every((r) => r.success)
-  if (allSuccessful) {
-    initMapLocation()
-    initMap()
-    buildMapData(toRaw(allData.value[0]), toRaw(allData.value[1]), routeparam_id ? true : false)
-    const locationToRequest = routeparam_id || userStore.getDirectlocation
-    if (locationToRequest) {
-      // if the map route contains a location id or userStore contains a directlocation id, show that location / map / server
-      reqestMapLocation(locationToRequest)
-      userStore.setDirectlocation(null) // reset directlocation after use
-    }
-    mapStore.mapDataLoaded = true
-    mapStore.mapLoaded = true
-    showSpinner.value = false
+  initMapLocation()
+  initMap()
+  buildMapData(routeparam_id ? true : false)
+  const locationToRequest = routeparam_id || userStore.getDirectlocation
+  if (locationToRequest) {
+    // if the map route contains a location id or userStore contains a directlocation id, show that location / map / server
+    reqestMapLocation(locationToRequest)
+    userStore.setDirectlocation(null) // reset directlocation after use
   }
+  mapStore.mapLoaded = true
+  showSpinner.value = false
 }
 
 /**
