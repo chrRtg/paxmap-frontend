@@ -9,6 +9,8 @@ import { useUserStore } from '@/stores/userstore'
 import { Icon } from '@iconify/vue'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
+import dayjs from 'dayjs'
+import { useUserPermissionsComposable } from '@/components/user/useUserPermissions'
 import { useImageUploadModal } from '@/components/map/useImageUpload'
 import { useLoginRequiredModal } from '@/components/user/useLoginRequired'
 import { useLocationImageViewComposable } from '@/components/map/useLocationImageView.js'
@@ -26,6 +28,7 @@ const { t } = useI18n()
 const { openImageUploadModal } = useImageUploadModal()
 const { openLoginRequiredModal } = useLoginRequiredModal()
 const { showLocationImages } = useLocationImageViewComposable()
+const { hasPermission } = useUserPermissionsComposable()
 
 const tooltipVisible = ref(false)
 const tooltipEl = ref(null)
@@ -245,6 +248,13 @@ const openImageGallery = () => {
         {{ $t('mapedit.shortlink_button') }}
         &nbsp;<span class="font-semibold">{{ currentLocation.pd_id }}</span>
       </button>
+    </div>
+    <div
+      v-if="hasPermission('delete_any_pdlocation')"
+      class="mt-2 p-2 bg-neutral-700 text-white text-sm"
+    >
+      {{ currentLocation.user_id }}&nbsp; (
+      {{ dayjs(currentLocation.created_at).format('dd DD.MM.YYYY HH:mm') }} )
     </div>
   </div>
 </template>
