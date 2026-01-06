@@ -77,7 +77,7 @@
     },
     "info": {
       "loc_not_found": "Nie znaleziono identyfikatora lokalizacji {msg}",
-      "loc_switched": "Serwer przełączył się na {msg}, aby pokazać żądaną lokalizację konkretnego serwera"
+      "loc_switched": "PaxMap przełączył się na serwer &laquo;{msg}&raquo;, aby pokazać żądaną lokalizację"
     },
     "save": "Ratować"
   },

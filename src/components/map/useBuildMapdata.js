@@ -22,7 +22,6 @@ export function useBuildMapdataComposable() {
     CreateMapCategorystorage()
     //console.log('CreateMapCategorystorage', toRaw(mapStore.mapCategories));
     fillMapdata()
-    console.log('fillMapdata', toRaw(mapStore.mapData));
   }
 
   watch(() => userStore.server, (newServer, oldServer) => {
@@ -120,15 +119,6 @@ export function useBuildMapdataComposable() {
    * @returns
    */
   function addMarkerToMap(location) {
-
-    // console.log('addMarkerToMap', toRaw(location));
-
-    // ###tbd check if functionality is still implemented after the useDataLoader refactor
-    // // prepare the parameters for the location fetch based on user marker visibility settings
-    // const getloc_params = new URLSearchParams({
-    //   scope: userStore.markervisibility,  me clan public
-    //   clan_id: userStore.getGuildId ? userStore.getGuildId : null,
-    // })
 
     const ctSlug = reduceString(location.cattype_slug);
     const cSlug = reduceString(location.cat_slug);

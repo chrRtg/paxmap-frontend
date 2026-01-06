@@ -93,6 +93,12 @@ useHead({
 
 onMounted(() => {
   checkOldPaxMapVersion()
+  if (mapStore.mapDataLoaded) {
+    initMapDatastructures()
+  }
+  if (mapStore.mapLoaded) {
+    addMapAltClick()
+  }
 })
 
 // wait until the map data has been loaded from the api

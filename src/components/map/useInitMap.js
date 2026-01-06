@@ -278,19 +278,18 @@ export function useInitMapComposable() {
 
     const location = mapStore.mapDataFlat[locid]
     if (!location) {
-      toast.warning(t('message.info.loc_not_found', { msg: locid }))
+      toast.error(t('message.info.loc_not_found', { msg: locid }))
       return
     }
 
 
-    nextTick(() => {
+    nextTick(async () => {
       // This code runs after the DOM has updated to avoid conflcits with other updates and data sources
       // if location is specific to a server and not the current selected server, switch the server
-      if (location.pdserver_id && userStore.server.id !== location.pdserver_id) {
+      let serverSwitched = false
+      if (location.pdserver_id && location.cattype_mapspec && userStore.server.id !== location.pdserver_id) {
         pdServerSet(location.pdserver_id)
-        toast.info(t('message.info.loc_switched', { msg: userStore.server.name }), {
-          "autoClose": 10000
-        })
+        serverSwitched = true
       }
 
 
@@ -306,11 +305,22 @@ export function useInitMapComposable() {
         mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
 
         mapStore.map.setView([location.lat, location.lon], 4)
+
       })
 
-      nextTick(() => {
+      nextTick(async () => {
         // let the marker blink or some other bg anmation, fire the watcher
         mapStore.setHighlightLocationId(locid)
+
+        // Show toast after all DOM updates are complete
+        if (serverSwitched) {
+          setTimeout(() => {
+            toast.warning(t('message.info.loc_switched', { msg: userStore.server.name }), {
+              autoClose: 15000
+            })
+          }, 100)
+        }
+
       })
     })
 

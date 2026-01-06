@@ -77,7 +77,7 @@
     },
     "info": {
       "loc_not_found": "ID de ubicación {msg} no encontrado",
-      "loc_switched": "Servidor cambiado a {msg} para mostrar la ubicación específica del servidor solicitado"
+      "loc_switched": "PaxMap cambió al servidor &laquo;{msg}&raquo; para mostrar tu ubicación específica solicitada"
     },
     "save": "Guardar"
   },

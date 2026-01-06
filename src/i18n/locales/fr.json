@@ -44,7 +44,7 @@
     },
     "info": {
       "loc_not_found": "Lieu ID {msg} introuvable",
-      "loc_switched": "Serveur changé sur {msg} pour afficher le lieu demandé"
+      "loc_switched": "PaxMap a basculé vers le serveur &laquo;{msg}&raquo; pour afficher votre emplacement spécifique demandé"
     }
   },
   "guild": {

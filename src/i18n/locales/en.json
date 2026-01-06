@@ -13,7 +13,7 @@
     "delete": "Delete",
     "info": {
       "loc_not_found": "Location ID {msg} not found",
-      "loc_switched": "Server switched to {msg} to show requested server specific location"
+      "loc_switched": "PaxMap  switched to Server &laquo;{msg}&raquo; to show your requested specific location"
     },
     "error": {
       "title": "Error"
