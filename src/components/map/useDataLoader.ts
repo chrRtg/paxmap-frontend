@@ -5,6 +5,7 @@ import { useMultiFetch } from '@/composables/useMultiFetch'
 import { useStringUtils } from '@/composables/useStringUtils'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
+import type { PdGalleryCategory } from '@/interfaces/pdgallerycategory'
 
 export function useDataLoaderComposable() {
   const mapStore = useMapStore()
@@ -15,6 +16,7 @@ export function useDataLoaderComposable() {
   const urls = [
     import.meta.env.VITE_API_URL + 'categories',
     import.meta.env.VITE_API_URL + 'pdlocations',
+    import.meta.env.VITE_API_URL + 'pdgallery_categories',
   ]
 
   const { results, fetchData } = useMultiFetch(urls)
@@ -45,17 +47,37 @@ export function useDataLoaderComposable() {
     // only if ALL endpoints were successfully fetched
     const allSuccessful = results.value.every((r) => r.success)
     if (allSuccessful) {
+      // store map categories flat
+      if (fetchedData.value[0]) {
+        createMapCategoriesLookup(fetchedData.value[0] as unknown as Record<string, unknown>[])
+      }
+      // store location data flat
       if (fetchedData.value[1]) {
         flattenLocations(fetchedData.value[1] as unknown as Record<string, unknown>[])
       }
-      if (fetchedData.value[0]) {
-        createMapCategoriesLookup(fetchedData.value[0] as unknown as Record<string, unknown>[])
+      if (fetchedData.value[2]) {
+        createGalleryCategoriesLookup(fetchedData.value[2] as unknown as PdGalleryCategory[])
       }
       // console.log('categorie', toRaw(mapStore.mapCategoriesLookup))
       // console.log('locations', toRaw(mapStore.mapDataFlat))
 
       mapStore.mapDataLoaded = true
     }
+  }
+
+  /**
+   * Create a lookup object 'mapStore.mapGalleryCategories' for gallery categories
+   * with the localized name of the gallerycategory
+   * @param gallerycategories
+   */
+  function createGalleryCategoriesLookup(gallerycategories: PdGalleryCategory[]) {
+    gallerycategories.forEach((gallerycategory: PdGalleryCategory) => {
+      const gc = gallerycategory as unknown as Record<string, unknown>
+      ;(mapStore.mapGalleryCategories as unknown as Record<string, unknown>)[gc.slug as string] = {
+        id: gallerycategory.id,
+        name: gc['name_' + userStore.language] ? gc['name_' + userStore.language] : gc['name_en'],
+      }
+    })
   }
 
   /**

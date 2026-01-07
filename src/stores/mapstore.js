@@ -21,6 +21,7 @@ export const useMapStore = defineStore('map', {
     /**
      * @type {Array<{id: number, region: string, name: string, created_at: string, updated_at: string, position: number | null}>}
      */
+    mapGalleryCategories: shallowRef([]), // flat gallery categories
     pdServerList: shallowRef([]), // list of available map servers
     // lookup table for categories by slug
     mapLoaded: ref(false), // whether the map data has been loaded
@@ -93,6 +94,7 @@ export const useMapStore = defineStore('map', {
     getMapDataChanged: (state) => state.mapDataChanged,
     getMapCategories: (state) => state.mapCategories,
     getMapCategoriesLookup: (state) => state.mapCategoriesLookup,
+    getMapGalleryCategories: (state) => state.mapGalleryCategories,
     getFilterState: (state) => state.filterstate,
   },
 })

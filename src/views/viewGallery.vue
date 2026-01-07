@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { ref, onActivated } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
+import { useMapStore } from '@/stores/mapstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import type { PdGalleryItem } from '@/interfaces/pdgallery'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore()
+const mapStore = useMapStore()
 const route = useRoute()
 const PdGalleryData = ref<PdGalleryItem[]>([])
 
@@ -41,11 +43,22 @@ useHead({
   ],
 })
 
-onActivated(async () => {
+onMounted(async () => {
   asideStore.setHasNoAside()
-  const data = await loadGalleryImages()
-  PdGalleryData.value = (data || []) as PdGalleryItem[]
+  if (mapStore.mapDataLoaded) {
+    const data = await loadGalleryImages()
+    PdGalleryData.value = (data || []) as PdGalleryItem[]
+  }
 })
+
+// wait until the basic data has been loaded from the api
+watch(
+  () => mapStore.mapDataLoaded,
+  async () => {
+    const data = await loadGalleryImages()
+    PdGalleryData.value = (data || []) as PdGalleryItem[]
+  },
+)
 
 async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | null> {
   try {
@@ -116,9 +129,11 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
             />
           </div>
           <div class="gallery-caption">
-            <div class="text-neutral-400 text-sm">
-              {{ galleryitem.description }}
-            </div>
+            <ul>
+              <li v-for="category in galleryitem.categories" :key="category.id">
+                {{ mapStore.mapGalleryCategories[category.slug].name }}
+              </li>
+            </ul>
             {{ galleryitem.pdserver.name }}
             <span class="text-neutral-400">({{ galleryitem.pdserver.region }})</span><br />
             User: {{ galleryitem.user.name }}
