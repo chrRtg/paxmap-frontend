@@ -62,6 +62,10 @@ watch(
   },
 )
 
+/**
+ * load gallery images from the API
+ * @param offset
+ */
 async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | null> {
   try {
     const response = await fetch(`${import.meta.env.VITE_API_URL}pdgallery?offset=${offset}`, {
@@ -96,14 +100,58 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
   }
 }
 
-function selectGalleryItem(item: PdGalleryItem) {
+/**
+ * Select a gallery item to show in detail panel
+ * @param item
+ */
+function selectGalleryItem(item: PdGalleryItem, event: MouseEvent) {
   selectedGalleryItem.value = item
-  // Delay panel slide-in by 300ms to allow gallery width change first
+
+  // Store the clicked element and its position
+  const clickedElement = event.currentTarget as HTMLElement
+  const galleryContainer = clickedElement.closest('.overflow-y-auto') as HTMLElement
+
+  if (galleryContainer && clickedElement) {
+    // Get the position before width change
+    const elementRect = clickedElement.getBoundingClientRect()
+    const containerRect = galleryContainer.getBoundingClientRect()
+    const scrollBefore = galleryContainer.scrollTop
+
+    // Wait for gallery width to change
+    requestAnimationFrame(() => {
+      // Get new position after width change
+      const newElementRect = clickedElement.getBoundingClientRect()
+      const newContainerRect = galleryContainer.getBoundingClientRect()
+
+      // Calculate how much the element moved
+      const scrollAdjustment = newElementRect.top - elementRect.top
+
+      // Adjust scroll to keep element visible
+      galleryContainer.scrollTop = scrollBefore + scrollAdjustment
+
+      // If element is now below the fold, scroll it into view with some padding
+      const isVisible =
+        newElementRect.top >= newContainerRect.top &&
+        newElementRect.bottom <= newContainerRect.bottom
+
+      if (!isVisible) {
+        clickedElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        })
+      }
+    })
+  }
+
+  // Delay panel slide-in by 200ms to allow gallery width change first
   setTimeout(() => {
     showPanel.value = true
-  }, 300)
+  }, 200)
 }
 
+/**
+ * Close the detail panel
+ */
 function closeDetailPanel() {
   // Start hiding panel with opacity fade
   showPanel.value = false
@@ -139,16 +187,16 @@ function closeDetailPanel() {
       <!-- Gallery Section -->
       <div
         :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
-        class="md:transition-none transition-all duration-300 pr- mr-1 overflow-y-auto"
+        class="md:transition-none transition-all duration-300 mt-5 mr-1 overflow-y-auto"
       >
-        <div class="w-full p-4">
+        <div class="w-full p-2">
           <div class="gallery-grid">
             <!-- Iterates over PdGalleryData, rendering each PdGalleryItem in a div keyed by its id with the gallery-item class -->
             <div
               v-for="galleryitem in PdGalleryData"
               :key="galleryitem.id"
-              class="gallery-item cursor-pointer"
-              @click="selectGalleryItem(galleryitem)"
+              class="gallery-item cursor-pointer flex flex-col gap-2"
+              @click="selectGalleryItem(galleryitem, $event)"
             >
               <div class="gallery-image-wrapper">
                 <img
@@ -156,20 +204,27 @@ function closeDetailPanel() {
                   :alt="galleryitem.description || 'Gallery item'"
                 />
               </div>
-              <div class="gallery-caption">
+              <div class="gallery-caption pb-2">
+                {{ console.log(galleryitem) }}
                 <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
                   <li
                     v-for="category in galleryitem.categories"
                     :key="category.id"
-                    class="text-white px-2 py-1 rounded text-xs whitespace-nowrap"
+                    class="text-white px-2 py-1 mt-1 rounded text-sm whitespace-nowrap"
                     :class="'gcbadge-' + category.slug"
                   >
                     {{ mapStore.mapGalleryCategories[category.slug].name }}
                   </li>
+                  <li
+                    class="text-white px-2 py-1 mt-1 rounded text-sm whitespace-nowrap gcbadge-cat"
+                  >
+                    <span class="text-neutral-400">{{
+                      galleryitem.pdlocation.categorie.categorytype.name
+                    }}</span
+                    >&nbsp;
+                    {{ galleryitem.pdlocation.categorie.name }}
+                  </li>
                 </ul>
-                {{ galleryitem.pdserver.name }}
-                <span class="text-neutral-400">({{ galleryitem.pdserver.region }})</span><br />
-                User: {{ galleryitem.user.name }}
               </div>
             </div>
           </div>
@@ -180,7 +235,7 @@ function closeDetailPanel() {
       <transition name="slide">
         <div
           v-if="selectedGalleryItem && showPanel"
-          class="md:relative md:w-1/3 fixed right-0 md:top-0 top-35 w-full max-w-md md:max-w-none min-w-80 bg-neutral-900 border-l border-neutral-700 rounded-3xl my-5 mx-5 md:max-h-[calc(100%-5rem)] max-h-[calc(100vh-10rem)] z-50 shadow-panel flex flex-col"
+          class="md:relative md:w-1/3 fixed right-0 md:top-5 top-35 w-full max-w-md md:max-w-none min-w-80 bg-neutral-900 border-2 border-neutral-600 rounded-3xl my-3 mx-5 md:max-h-[calc(100%-3em)] max-h-[calc(100vh-10rem)] z-50 shadow-panel flex flex-col"
         >
           <div class="p-6 flex-shrink-0">
             <div class="panel-navigation">
@@ -270,6 +325,9 @@ function closeDetailPanel() {
 .gcbadge-other {
   background-color: #666666;
 }
+.gcbadge-cat {
+  background-color: #333333;
+}
 
 .shadow-panel {
   box-shadow: 0 0 10px 9px rgba(255, 255, 255, 0.1);
@@ -281,15 +339,9 @@ function closeDetailPanel() {
   gap: 1.5rem;
 }
 
-.gallery-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
 .gallery-image-wrapper {
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   transition: box-shadow 0.3s ease;
   cursor: pointer;
 }
@@ -309,12 +361,6 @@ function closeDetailPanel() {
 
 .gallery-image-wrapper:hover img {
   transform: scale(1.05);
-}
-
-.gallery-caption {
-  padding: 0.5rem 0;
-  font-size: 0.9rem;
-  color: var(--color-neutral-200);
 }
 
 .slide-enter-active {
