@@ -12,6 +12,7 @@ const userStore = useUserStore()
 const mapStore = useMapStore()
 const route = useRoute()
 const PdGalleryData = ref<PdGalleryItem[]>([])
+const selectedGalleryItem = ref<PdGalleryItem | null>(null)
 
 const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
 
@@ -93,63 +94,169 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
     return null
   }
 }
+
+function selectGalleryItem(item: PdGalleryItem) {
+  selectedGalleryItem.value = item
+}
+
+function closeDetailPanel() {
+  selectedGalleryItem.value = null
+}
 </script>
 
 <template>
-  <div class="bg-neutral-800">
+  <div class="bg-neutral-800 h-screen flex flex-col">
     <h1>Gallery View</h1>
-    <button
-      @click="asideStore.toggle()"
-      class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
-    >
-      Toggle Aside
-    </button>
-    <button
-      @click="asideStore.setHasAside()"
-      class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
-    >
-      Has Aside
-    </button>
-    <button
-      @click="asideStore.setHasNoAside()"
-      class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
-    >
-      NO Aside
-    </button>
-
-    <div class="gallery-wrapper">
-      <div class="gallery-grid">
-        <!-- Iterates over PdGalleryData, rendering each PdGalleryItem in a div keyed by its id with the gallery-item class -->
-        <div v-for="galleryitem in PdGalleryData" :key="galleryitem.id" class="gallery-item">
-          <div class="gallery-image-wrapper">
-            {{ console.log(galleryitem) }}
-            <img
-              :src="STORAGE_BASE_URL + galleryitem.path"
-              :alt="galleryitem.description || 'Gallery item'"
-            />
-          </div>
-          <div class="gallery-caption">
-            <ul>
-              <li v-for="category in galleryitem.categories" :key="category.id">
-                {{ mapStore.mapGalleryCategories[category.slug].name }}
-              </li>
-            </ul>
-            {{ galleryitem.pdserver.name }}
-            <span class="text-neutral-400">({{ galleryitem.pdserver.region }})</span><br />
-            User: {{ galleryitem.user.name }}
+    <div id="top-row" class="sticky top-0 z-40 bg-primary-900 flex items-center gap-2 px-4 py-3">
+      <button
+        @click="asideStore.toggle()"
+        class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+      >
+        Toggle Aside
+      </button>
+      <button
+        @click="asideStore.setHasAside()"
+        class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+      >
+        Has Aside
+      </button>
+      <button
+        @click="asideStore.setHasNoAside()"
+        class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+      >
+        NO Aside
+      </button>
+    </div>
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Gallery Section -->
+      <div
+        :class="selectedGalleryItem ? 'w-2/3' : 'w-full'"
+        class="transition-all duration-300 pr-4 overflow-y-auto"
+      >
+        <div class="w-full p-4">
+          <div class="gallery-grid">
+            <!-- Iterates over PdGalleryData, rendering each PdGalleryItem in a div keyed by its id with the gallery-item class -->
+            <div
+              v-for="galleryitem in PdGalleryData"
+              :key="galleryitem.id"
+              class="gallery-item cursor-pointer"
+              @click="selectGalleryItem(galleryitem)"
+            >
+              <div class="gallery-image-wrapper">
+                <img
+                  :src="STORAGE_BASE_URL + galleryitem.path"
+                  :alt="galleryitem.description || 'Gallery item'"
+                />
+              </div>
+              <div class="gallery-caption">
+                <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+                  <li
+                    v-for="category in galleryitem.categories"
+                    :key="category.id"
+                    class="text-white px-2 py-1 rounded text-xs whitespace-nowrap"
+                    :class="'gcbadge-' + category.slug"
+                  >
+                    {{ mapStore.mapGalleryCategories[category.slug].name }}
+                  </li>
+                </ul>
+                {{ galleryitem.pdserver.name }}
+                <span class="text-neutral-400">({{ galleryitem.pdserver.region }})</span><br />
+                User: {{ galleryitem.user.name }}
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Image Detail Panel -->
+      <transition name="slide">
+        <div
+          v-if="selectedGalleryItem"
+          class="w-1/3 min-w-80 bg-neutral-900 border-l border-neutral-700 overflow-y-auto my-5 mx-5 max-h-[calc(100%-5rem)]"
+        >
+          <div class="p-6">
+            <button
+              @click="closeDetailPanel"
+              class="mb-4 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
+            >
+              Close
+            </button>
+
+            <img
+              :src="STORAGE_BASE_URL + selectedGalleryItem.path"
+              :alt="selectedGalleryItem.description || 'Gallery item'"
+              class="w-full rounded-lg mb-4"
+            />
+
+            <div class="space-y-4">
+              <div>
+                <h2 class="text-xl font-bold text-white mb-2">Categories</h2>
+                <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+                  <li
+                    v-for="category in selectedGalleryItem.categories"
+                    :key="category.id"
+                    class="text-white px-2 py-1 rounded text-xs whitespace-nowrap"
+                    :class="'gcbadge-' + category.slug"
+                  >
+                    {{ mapStore.mapGalleryCategories[category.slug].name }}
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-white">Location</h3>
+                <p class="text-neutral-300">
+                  {{ selectedGalleryItem.pdserver.name }}
+                </p>
+                <p class="text-neutral-400 text-sm">({{ selectedGalleryItem.pdserver.region }})</p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-white">User</h3>
+                <p class="text-neutral-300">{{ selectedGalleryItem.user.name }}</p>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-semibold text-white">Description</h3>
+                <p class="text-neutral-300">{{ selectedGalleryItem.description }}</p>
+                <p>
+                  sjfl asjdhflasjhdflkjasdöfl ajsdö lfjasödlfkj asöldkfjasöldkjföasldjfölsakjdf
+                  ölkasjdfölkasjdföl jasdöflkjas öldfkrjLKDRJ oweijdÜ OASDJRÄlakjsdäLAKJS
+                  DÖlakjsdlAKSJD ÖLKasjdölKASJD LkajsdfLAÖKJSFD aljfdASJHDLAksjf lfdsjksalkd
+                  faÖLSKDJ alksdj AÖLKSDJ aölksdj ÖALKSJD ÖLAKSJDsjfl asjdhflasjhdflkjasdöfl ajsdö
+                  lfjasödlfkj asöldkfjasöldkjföasldjfölsakjdf ölkasjdfölkasjdföl jasdöflkjas
+                  öldfkrjLKDRJ oweijdÜ OASDJRÄlakjsdäLAKJS DÖlakjsdlAKSJD ÖLKasjdölKASJD
+                  LkajsdfLAÖKJSFD aljfdASJHDLAksjf lfdsjksalkd faÖLSKDJ alksdj AÖLKSDJ aölksdj
+                  ÖALKSJD ÖLAKSJD dj AÖLKSDJ aölksdj ÖALKSJD ÖLAKSJDsjfl asjdhflasjhdflkjasdöfl
+                  ajsdö lfjasödlfkj asöldkfjasöldkjföasldjfölsakjdf ölkasjdfölkasjdföl jasdöflkjas
+                  öldfkrjLKDRJ oweijdÜ OASDJRÄlakjsdäLAKJS DÖlakjsdlAKSJD ÖLKasjdölKASJD
+                  LkajsdfLAÖKJSFD aljfdASJHDLAksjf lfdsjksalkd faÖLSKDJ alksdj AÖLKSDJ aölksdj
+                  ÖALKSJD ÖLAKSJD
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </transition>
     </div>
   </div>
 </template>
 
 <style scoped>
-.gallery-wrapper {
-  width: 100%;
-  padding: 1rem;
-  overflow-y: auto;
-  max-height: calc(100vh - 100px);
+.gcbadge-architecture {
+  background-color: #45527a;
+}
+.gcbadge-clan {
+  background-color: #7a538a;
+}
+.gcbadge-combat {
+  background-color: #da5358;
+}
+.gcbadge-nature {
+  background-color: #00721e;
+}
+.gcbadge-other {
+  background-color: #666666;
 }
 
 .gallery-grid {
@@ -192,5 +299,16 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
   padding: 0.5rem 0;
   font-size: 0.9rem;
   color: var(--color-neutral-200);
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
 }
 </style>
