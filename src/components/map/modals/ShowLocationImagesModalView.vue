@@ -25,11 +25,9 @@ const emit = defineEmits<{
   'update:modelValue': [val: boolean]
 }>()
 
-type LocationImagesPayload = { data: PdGalleryItem[] }
-
 const props = defineProps<{
   location_id: number
-  location_images: LocationImagesPayload | null
+  location_images: PdGalleryItem[] | null
 }>()
 
 const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
@@ -43,7 +41,8 @@ let lg: LightGallery | null = null // LightGallery instance
 watch(
   () => props.location_images,
   async (newVal) => {
-    images.value = newVal || []
+    images.value = newVal ? newVal : []
+    console.log('Images updated in modal:', newVal)
     await nextTick()
     // Destroy existing gallery if it exists
     if (lg) {
