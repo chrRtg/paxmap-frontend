@@ -13,6 +13,7 @@ const mapStore = useMapStore()
 const route = useRoute()
 const PdGalleryData = ref<PdGalleryItem[]>([])
 const selectedGalleryItem = ref<PdGalleryItem | null>(null)
+const showPanel = ref(false)
 
 const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
 
@@ -97,9 +98,16 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
 
 function selectGalleryItem(item: PdGalleryItem) {
   selectedGalleryItem.value = item
+  // Delay panel slide-in by 300ms to allow gallery width change first
+  setTimeout(() => {
+    showPanel.value = true
+  }, 300)
 }
 
 function closeDetailPanel() {
+  // Start hiding panel with opacity fade
+  showPanel.value = false
+  // Clear selectedGalleryItem immediately to expand gallery
   selectedGalleryItem.value = null
 }
 </script>
@@ -127,11 +135,11 @@ function closeDetailPanel() {
         NO Aside
       </button>
     </div>
-    <div class="flex flex-1 overflow-hidden">
+    <div class="flex flex-1 overflow-hidden relative">
       <!-- Gallery Section -->
       <div
-        :class="selectedGalleryItem ? 'w-2/3' : 'w-full'"
-        class="transition-all duration-300 pr-4 overflow-y-auto"
+        :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
+        class="md:transition-none transition-all duration-300 pr- mr-1 overflow-y-auto"
       >
         <div class="w-full p-4">
           <div class="gallery-grid">
@@ -171,17 +179,20 @@ function closeDetailPanel() {
       <!-- Image Detail Panel -->
       <transition name="slide">
         <div
-          v-if="selectedGalleryItem"
-          class="w-1/3 min-w-80 bg-neutral-900 border-l border-neutral-700 overflow-y-auto my-5 mx-5 max-h-[calc(100%-5rem)]"
+          v-if="selectedGalleryItem && showPanel"
+          class="md:relative md:w-1/3 fixed right-0 md:top-0 top-35 w-full max-w-md md:max-w-none min-w-80 bg-neutral-900 border-l border-neutral-700 rounded-3xl my-5 mx-5 md:max-h-[calc(100%-5rem)] max-h-[calc(100vh-10rem)] z-50 shadow-panel flex flex-col"
         >
-          <div class="p-6">
-            <button
-              @click="closeDetailPanel"
-              class="mb-4 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
-            >
-              Close
-            </button>
-
+          <div class="p-6 flex-shrink-0">
+            <div class="panel-navigation">
+              <button
+                @click="closeDetailPanel"
+                class="mb-4 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+          <div id="panel-content" class="px-6 pb-6 overflow-y-auto flex-1">
             <img
               :src="STORAGE_BASE_URL + selectedGalleryItem.path"
               :alt="selectedGalleryItem.description || 'Gallery item'"
@@ -236,6 +247,7 @@ function closeDetailPanel() {
               </div>
             </div>
           </div>
+          <div class="panel-footer text-sm">&nbsp;</div>
         </div>
       </transition>
     </div>
@@ -257,6 +269,10 @@ function closeDetailPanel() {
 }
 .gcbadge-other {
   background-color: #666666;
+}
+
+.shadow-panel {
+  box-shadow: 0 0 10px 9px rgba(255, 255, 255, 0.1);
 }
 
 .gallery-grid {
@@ -288,7 +304,7 @@ function closeDetailPanel() {
   object-fit: cover;
   display: block;
   object-position: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s ease;
 }
 
 .gallery-image-wrapper:hover img {
@@ -301,14 +317,20 @@ function closeDetailPanel() {
   color: var(--color-neutral-200);
 }
 
-.slide-enter-active,
-.slide-leave-active {
-  transition: all 0.3s ease;
+.slide-enter-active {
+  transition: all 0.2s ease;
 }
 
-.slide-enter-from,
-.slide-leave-to {
+.slide-leave-active {
+  transition: opacity 0s;
+}
+
+.slide-enter-from {
   transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-leave-to {
   opacity: 0;
 }
 </style>
