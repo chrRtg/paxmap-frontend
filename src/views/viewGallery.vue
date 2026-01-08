@@ -6,6 +6,8 @@ import { useMapStore } from '@/stores/mapstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import type { PdGalleryItem } from '@/interfaces/pdgallery'
+import ViewDetailPanel from '@/components/gallery/ui/viewDetailPanel.vue'
+import { compute } from 'compute-scroll-into-view'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore()
@@ -102,51 +104,52 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
 
 /**
  * Select a gallery item to show in detail panel
- * @param item
+ * Auto-scroll only after the gallery width has shrunk to make room for the panel.
  */
 function selectGalleryItem(item: PdGalleryItem, event: MouseEvent) {
   selectedGalleryItem.value = item
+  showPanel.value = true
 
-  // Store the clicked element and its position
   const clickedElement = event.currentTarget as HTMLElement
-  const galleryContainer = clickedElement.closest('.overflow-y-auto') as HTMLElement
+  const galleryContainer = document.querySelector('#gallery > div') as HTMLElement
+  if (!galleryContainer || !clickedElement) return
 
-  if (galleryContainer && clickedElement) {
-    // Get the position before width change
-    const elementRect = clickedElement.getBoundingClientRect()
-    const containerRect = galleryContainer.getBoundingClientRect()
-    const scrollBefore = galleryContainer.scrollTop
-
-    // Wait for gallery width to change
-    requestAnimationFrame(() => {
-      // Get new position after width change
-      const newElementRect = clickedElement.getBoundingClientRect()
-      const newContainerRect = galleryContainer.getBoundingClientRect()
-
-      // Calculate how much the element moved
-      const scrollAdjustment = newElementRect.top - elementRect.top
-
-      // Adjust scroll to keep element visible
-      galleryContainer.scrollTop = scrollBefore + scrollAdjustment
-
-      // If element is now below the fold, scroll it into view with some padding
-      const isVisible =
-        newElementRect.top >= newContainerRect.top &&
-        newElementRect.bottom <= newContainerRect.bottom
-
-      if (!isVisible) {
-        clickedElement.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-        })
-      }
+  const scrollToClicked = () => {
+    const actions = compute(clickedElement, {
+      scrollMode: 'if-needed',
+      block: 'center',
+      inline: 'nearest',
+      boundary: galleryContainer,
     })
+    const containerAction = actions.find((a) => a.el === galleryContainer)
+    if (containerAction) {
+      galleryContainer.scrollTo({
+        top: containerAction.top,
+        left: containerAction.left,
+        behavior: 'smooth',
+      })
+    }
   }
 
-  // Delay panel slide-in by 200ms to allow gallery width change first
+  let didResize = false
+  const ro = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.target === galleryContainer) {
+        didResize = true
+        ro.disconnect()
+        requestAnimationFrame(scrollToClicked)
+      }
+    }
+  })
+
+  ro.observe(galleryContainer)
+
   setTimeout(() => {
-    showPanel.value = true
-  }, 200)
+    if (!didResize) {
+      ro.disconnect()
+      requestAnimationFrame(scrollToClicked)
+    }
+  }, 300)
 }
 
 /**
@@ -183,11 +186,11 @@ function closeDetailPanel() {
         NO Aside
       </button>
     </div>
-    <div class="flex flex-1 overflow-hidden relative">
+    <div id="gallery" class="flex flex-1 overflow-hidden relative">
       <!-- Gallery Section -->
       <div
         :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
-        class="md:transition-none transition-all duration-300 mt-5 mr-1 overflow-y-auto"
+        class="md:transition-none transition-all duration-300 px-4 mt-5 mr-1 overflow-y-auto scroll-smooth"
       >
         <div class="w-full p-2">
           <div class="gallery-grid">
@@ -205,7 +208,6 @@ function closeDetailPanel() {
                 />
               </div>
               <div class="gallery-caption pb-2">
-                {{ console.log(galleryitem) }}
                 <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
                   <li
                     v-for="category in galleryitem.categories"
@@ -233,77 +235,12 @@ function closeDetailPanel() {
 
       <!-- Image Detail Panel -->
       <transition name="slide">
-        <div
+        <ViewDetailPanel
           v-if="selectedGalleryItem && showPanel"
-          class="md:relative md:w-1/3 fixed right-0 md:top-5 top-35 w-full max-w-md md:max-w-none min-w-80 bg-neutral-900 border-2 border-neutral-600 rounded-3xl my-3 mx-5 md:max-h-[calc(100%-3em)] max-h-[calc(100vh-10rem)] z-50 shadow-panel flex flex-col"
-        >
-          <div class="p-6 flex-shrink-0">
-            <div class="panel-navigation">
-              <button
-                @click="closeDetailPanel"
-                class="mb-4 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-          <div id="panel-content" class="px-6 pb-6 overflow-y-auto flex-1">
-            <img
-              :src="STORAGE_BASE_URL + selectedGalleryItem.path"
-              :alt="selectedGalleryItem.description || 'Gallery item'"
-              class="w-full rounded-lg mb-4"
-            />
-
-            <div class="space-y-4">
-              <div>
-                <h2 class="text-xl font-bold text-white mb-2">Categories</h2>
-                <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
-                  <li
-                    v-for="category in selectedGalleryItem.categories"
-                    :key="category.id"
-                    class="text-white px-2 py-1 rounded text-xs whitespace-nowrap"
-                    :class="'gcbadge-' + category.slug"
-                  >
-                    {{ mapStore.mapGalleryCategories[category.slug].name }}
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 class="text-lg font-semibold text-white">Location</h3>
-                <p class="text-neutral-300">
-                  {{ selectedGalleryItem.pdserver.name }}
-                </p>
-                <p class="text-neutral-400 text-sm">({{ selectedGalleryItem.pdserver.region }})</p>
-              </div>
-
-              <div>
-                <h3 class="text-lg font-semibold text-white">User</h3>
-                <p class="text-neutral-300">{{ selectedGalleryItem.user.name }}</p>
-              </div>
-
-              <div>
-                <h3 class="text-lg font-semibold text-white">Description</h3>
-                <p class="text-neutral-300">{{ selectedGalleryItem.description }}</p>
-                <p>
-                  sjfl asjdhflasjhdflkjasdöfl ajsdö lfjasödlfkj asöldkfjasöldkjföasldjfölsakjdf
-                  ölkasjdfölkasjdföl jasdöflkjas öldfkrjLKDRJ oweijdÜ OASDJRÄlakjsdäLAKJS
-                  DÖlakjsdlAKSJD ÖLKasjdölKASJD LkajsdfLAÖKJSFD aljfdASJHDLAksjf lfdsjksalkd
-                  faÖLSKDJ alksdj AÖLKSDJ aölksdj ÖALKSJD ÖLAKSJDsjfl asjdhflasjhdflkjasdöfl ajsdö
-                  lfjasödlfkj asöldkfjasöldkjföasldjfölsakjdf ölkasjdfölkasjdföl jasdöflkjas
-                  öldfkrjLKDRJ oweijdÜ OASDJRÄlakjsdäLAKJS DÖlakjsdlAKSJD ÖLKasjdölKASJD
-                  LkajsdfLAÖKJSFD aljfdASJHDLAksjf lfdsjksalkd faÖLSKDJ alksdj AÖLKSDJ aölksdj
-                  ÖALKSJD ÖLAKSJD dj AÖLKSDJ aölksdj ÖALKSJD ÖLAKSJDsjfl asjdhflasjhdflkjasdöfl
-                  ajsdö lfjasödlfkj asöldkfjasöldkjföasldjfölsakjdf ölkasjdfölkasjdföl jasdöflkjas
-                  öldfkrjLKDRJ oweijdÜ OASDJRÄlakjsdäLAKJS DÖlakjsdlAKSJD ÖLKasjdölKASJD
-                  LkajsdfLAÖKJSFD aljfdASJHDLAksjf lfdsjksalkd faÖLSKDJ alksdj AÖLKSDJ aölksdj
-                  ÖALKSJD ÖLAKSJD
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="panel-footer text-sm">&nbsp;</div>
-        </div>
+          :item="selectedGalleryItem!"
+          :storage-base-url="STORAGE_BASE_URL"
+          @close="closeDetailPanel"
+        />
       </transition>
     </div>
   </div>
@@ -378,5 +315,9 @@ function closeDetailPanel() {
 
 .slide-leave-to {
   opacity: 0;
+}
+
+#gallery > div {
+  overscroll-behavior: contain;
 }
 </style>

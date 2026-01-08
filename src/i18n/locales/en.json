@@ -188,5 +188,11 @@
       "paste_image_failed": "Failed to add pasted image",
       "uppy_addfile_error:": "UPPY: Failed to add image file:"
     }
+  },
+  "gallery": {
+    "title": "PaxmaP :: Gallery - User Submitted Images for Pax Dei MMO",
+    "desc": "PaxmaP Gallery for Pax Dei :: Browse user submitted images showcasing the beauty and adventures within the Pax Dei MMO world.",
+    "load_more": "Load More Images",
+    "panel_close": "Close"
   }
 }
