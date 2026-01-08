@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, computed } from 'vue'
+import { ref, watch, onMounted, onActivated, computed } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
-import type { PdGalleryItem } from '@/interfaces/pdgallery'
+import type { PdGalleryItem, PdGalleryAPIResponse } from '@/interfaces/pdgallery'
 import ViewDetailPanel from '@/components/gallery/ui/viewDetailPanel.vue'
 import { compute } from 'compute-scroll-into-view'
 import { useI18n } from 'vue-i18n'
@@ -53,25 +53,41 @@ useHead({
 onMounted(async () => {
   asideStore.setHasNoAside()
   if (mapStore.mapDataLoaded) {
-    const data = await loadGalleryImages()
-    PdGalleryData.value = (data || []) as PdGalleryItem[]
+    const apiresponse = await loadGalleryImages()
+    const payload = apiresponse ? apiresponse.data : null
+    PdGalleryData.value = (payload || []) as PdGalleryItem[]
+    apicnt.value = apiresponse ? apiresponse.cnt : 0
+    apipos.value = apiresponse ? apiresponse.pos : 0
   }
 })
+
+onActivated(async () => {
+  asideStore.setHasNoAside()
+})
+
+const apicnt = ref(0)
+const apipos = ref(0)
+const apioffset = ref(0)
 
 // wait until the basic data has been loaded from the api
 watch(
   () => mapStore.mapDataLoaded,
   async () => {
-    const data = await loadGalleryImages()
-    PdGalleryData.value = (data || []) as PdGalleryItem[]
+    const apiresponse = await loadGalleryImages(0)
+    const payload = apiresponse ? apiresponse.data : null
+    PdGalleryData.value = (payload || []) as PdGalleryItem[]
+
+    apicnt.value = apiresponse ? apiresponse.cnt : 0
+    apipos.value = apiresponse ? apiresponse.pos : 0
   },
 )
 
 /**
  * load gallery images from the API
  * @param offset
+ * @returns PdGalleryAPIResponse | null
  */
-async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | null> {
+async function loadGalleryImages(offset: number = 0): Promise<PdGalleryAPIResponse | null> {
   try {
     const response = await fetch(`${import.meta.env.VITE_API_URL}pdgallery?offset=${offset}`, {
       method: 'GET',
@@ -91,7 +107,7 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
     if (!response.headers.get('content-type')?.includes('application/json')) {
       throw new Error('Invalid response format')
     }
-    const data = (await response.json()) as PdGalleryItem[]
+    const data = (await response.json()) as PdGalleryAPIResponse
     return data
   } catch (error) {
     if (error instanceof TypeError) {
@@ -250,6 +266,23 @@ const hasNext = computed(() => {
   )
   return currentIndex < PdGalleryData.value.length - 1
 })
+
+// Use apicnt to determine if there are more items available
+const hasMore = computed(() => PdGalleryData.value.length < apicnt.value)
+
+/**
+ * Load more images from the API and append to PdGalleryData
+ */
+async function loadMoreImages() {
+  apioffset.value++
+  const apiresponse = await loadGalleryImages(apioffset.value)
+  const payload = apiresponse ? apiresponse.data : null
+  if (payload && payload.length) {
+    PdGalleryData.value = PdGalleryData.value.concat(payload as PdGalleryItem[])
+    apicnt.value = apiresponse ? apiresponse.cnt : apicnt.value
+    apipos.value = apiresponse ? apiresponse.pos : apipos.value
+  }
+}
 </script>
 
 <template>
@@ -279,7 +312,7 @@ const hasNext = computed(() => {
       <!-- Gallery Section -->
       <div
         :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
-        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto scroll-smooth flex-1 min-h-0"
+        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto scroll-smooth flex-1 min-h-0 h-[calc(100vh-8rem)]"
       >
         <div class="w-full pt-5 pb-15">
           <div class="gallery-grid">
@@ -334,6 +367,16 @@ const hasNext = computed(() => {
               </div>
             </div>
           </div>
+
+          <!-- Show More button -->
+          <div class="w-full flex justify-center mt-6" v-if="hasMore">
+            <button
+              @click="loadMoreImages"
+              class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+            >
+              {{ $t('gallery.load_more') }}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -354,7 +397,7 @@ const hasNext = computed(() => {
   </div>
 </template>
 
-<style scoped>
+<style>
 .gcbadge-architecture {
   background-color: #45527a;
 }
@@ -373,7 +416,9 @@ const hasNext = computed(() => {
 .gcbadge-cat {
   background-color: #333333;
 }
+</style>
 
+<style scoped>
 .shadow-panel {
   box-shadow: 0 0 10px 9px rgba(255, 255, 255, 0.1);
 }

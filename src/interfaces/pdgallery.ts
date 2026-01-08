@@ -65,4 +65,8 @@ export interface PdGalleryItem {
   categories: PdGalleryCategory[]
 }
 
-export type PdGalleryAPIResponse = PdGalleryItem[]
+export interface PdGalleryAPIResponse {
+  data: PdGalleryItem[]
+  cnt: number
+  pos: number
+}
