@@ -8,10 +8,14 @@ const mapStore = useMapStore()
 const props = defineProps<{
   item: PdGalleryItem
   storageBaseUrl: string
+  hasPrev: boolean
+  hasNext: boolean
 }>()
 
 const emit = defineEmits<{
   (e: 'close'): void
+  (e: 'prev'): void
+  (e: 'next'): void
 }>()
 </script>
 
@@ -21,13 +25,35 @@ const emit = defineEmits<{
   >
     <div class="p-6 flex-shrink-0">
       <div class="panel-navigation flex items-center gap-3">
+        <button
+          type="button"
+          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-600"
+          :disabled="!hasPrev"
+          @click="emit('prev')"
+          aria-label="$t('gallery.alt_previous')"
+          title="$t('gallery.alt_previous')"
+        >
+          <Icon icon="material-symbols:chevron-left" width="24" height="24" />
+        </button>
+        <button
+          type="button"
+          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-600"
+          :disabled="!hasNext"
+          @click="emit('next')"
+          aria-label="$t('gallery.alt_next')"
+          title="$t('gallery.alt_next')"
+        >
+          <Icon icon="material-symbols:chevron-right" width="24" height="24" />
+        </button>
+
         <div class="flex-1"></div>
+
         <button
           type="button"
           class="ml-auto text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center popup-close"
           @click="emit('close')"
-          aria-label="Close"
-          title="Close"
+          aria-label="$t('gallery.panel_close')"
+          title="$t('gallery.panel_close')"
         >
           <span class="px-2 text-gray-200">{{ $t('gallery.panel_close') }}</span>
           <Icon icon="material-symbols:close" width="24" height="24" />
@@ -47,7 +73,10 @@ const emit = defineEmits<{
           <h2 class="text-xl font-bold text-white mb-2">Categories</h2>
           <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
             <li
-              v-for="category in props.item.categories"
+              v-for="category in props.item.categories as Array<{
+                id: string | number
+                slug: string
+              }>"
               :key="category.id"
               class="text-white px-2 py-1 rounded text-xs whitespace-nowrap"
               :class="'gcbadge-' + category.slug"

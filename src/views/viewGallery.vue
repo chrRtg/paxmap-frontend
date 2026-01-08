@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch, onMounted, computed } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
@@ -8,20 +8,23 @@ import { useHead } from '@unhead/vue'
 import type { PdGalleryItem } from '@/interfaces/pdgallery'
 import ViewDetailPanel from '@/components/gallery/ui/viewDetailPanel.vue'
 import { compute } from 'compute-scroll-into-view'
+import { useI18n } from 'vue-i18n'
+import { Icon } from '@iconify/vue'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore()
 const mapStore = useMapStore()
 const route = useRoute()
+const { t } = useI18n()
 const PdGalleryData = ref<PdGalleryItem[]>([])
 const selectedGalleryItem = ref<PdGalleryItem | null>(null)
 const showPanel = ref(false)
 
 const STORAGE_BASE_URL = import.meta.env.VITE_MAPTILES_URL + 'storage/'
 
-const pageTitle = 'PaxmaP Gallery - Gallery for Pax Dei MMO'
-const pageDescription =
-  'PaxmaP Gallery for Pax Dei MMO. User generated images of buildings, landmarks, sights and points of interest in Merrie, Kerys, Inis Gallia, Lyonesse, and Ancien.'
+const pageTitle = t('gallery.title')
+const pageDescription = t('gallery.desc')
+
 useHead({
   title: pageTitle,
   htmlAttrs: {
@@ -103,6 +106,42 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryItem[] | 
 }
 
 /**
+ * Scroll to the selected gallery item in the grid
+ */
+function scrollToSelectedItem() {
+  if (!selectedGalleryItem.value) return
+
+  const galleryContainer = document.querySelector('#gallery > div') as HTMLElement
+  if (!galleryContainer) return
+
+  // Find the DOM element for the selected item
+  const selectedElement = galleryContainer.querySelector(
+    `[data-item-id="${selectedGalleryItem.value.id}"]`,
+  ) as HTMLElement
+
+  if (!selectedElement) return
+
+  const scrollToClicked = () => {
+    const actions = compute(selectedElement, {
+      scrollMode: 'if-needed',
+      block: 'center',
+      inline: 'nearest',
+      boundary: galleryContainer,
+    })
+    const containerAction = actions.find((a) => a.el === galleryContainer)
+    if (containerAction) {
+      galleryContainer.scrollTo({
+        top: containerAction.top,
+        left: containerAction.left,
+        behavior: 'smooth',
+      })
+    }
+  }
+
+  requestAnimationFrame(scrollToClicked)
+}
+
+/**
  * Select a gallery item to show in detail panel
  * Auto-scroll only after the gallery width has shrunk to make room for the panel.
  */
@@ -161,6 +200,56 @@ function closeDetailPanel() {
   // Clear selectedGalleryItem immediately to expand gallery
   selectedGalleryItem.value = null
 }
+
+/**
+ * Navigate to previous gallery item
+ */
+function navigatePrev() {
+  if (!selectedGalleryItem.value) return
+  const currentIndex = PdGalleryData.value.findIndex(
+    (item) => item.id === selectedGalleryItem.value!.id,
+  )
+  if (currentIndex > 0) {
+    selectedGalleryItem.value = PdGalleryData.value[currentIndex - 1]
+    scrollToSelectedItem()
+  }
+}
+
+/**
+ * Navigate to next gallery item
+ */
+function navigateNext() {
+  if (!selectedGalleryItem.value) return
+  const currentIndex = PdGalleryData.value.findIndex(
+    (item) => item.id === selectedGalleryItem.value!.id,
+  )
+  if (currentIndex < PdGalleryData.value.length - 1) {
+    selectedGalleryItem.value = PdGalleryData.value[currentIndex + 1]
+    scrollToSelectedItem()
+  }
+}
+
+/**
+ * Check if previous item is available
+ */
+const hasPrev = computed(() => {
+  if (!selectedGalleryItem.value) return false
+  const currentIndex = PdGalleryData.value.findIndex(
+    (item) => item.id === selectedGalleryItem.value!.id,
+  )
+  return currentIndex > 0
+})
+
+/**
+ * Check if next item is available
+ */
+const hasNext = computed(() => {
+  if (!selectedGalleryItem.value) return false
+  const currentIndex = PdGalleryData.value.findIndex(
+    (item) => item.id === selectedGalleryItem.value!.id,
+  )
+  return currentIndex < PdGalleryData.value.length - 1
+})
 </script>
 
 <template>
@@ -190,18 +279,22 @@ function closeDetailPanel() {
       <!-- Gallery Section -->
       <div
         :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
-        class="md:transition-none transition-all duration-300 px-4 mt-5 mr-1 overflow-y-auto scroll-smooth"
+        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto scroll-smooth flex-1 min-h-0"
       >
-        <div class="w-full p-2">
+        <div class="w-full pt-5 pb-15">
           <div class="gallery-grid">
             <!-- Iterates over PdGalleryData, rendering each PdGalleryItem in a div keyed by its id with the gallery-item class -->
             <div
               v-for="galleryitem in PdGalleryData"
               :key="galleryitem.id"
+              :data-item-id="galleryitem.id"
               class="gallery-item cursor-pointer flex flex-col gap-2"
               @click="selectGalleryItem(galleryitem, $event)"
             >
-              <div class="gallery-image-wrapper">
+              <div
+                class="gallery-image-wrapper"
+                :class="{ selected: selectedGalleryItem?.id === galleryitem.id }"
+              >
                 <img
                   :src="STORAGE_BASE_URL + galleryitem.path"
                   :alt="galleryitem.description || 'Gallery item'"
@@ -226,6 +319,17 @@ function closeDetailPanel() {
                     >&nbsp;
                     {{ galleryitem.pdlocation.categorie.name }}
                   </li>
+                  <li
+                    v-if="galleryitem.description"
+                    class="bg-neutral-600 text-white px-2 py-2 mt-1 rounded text-sm whitespace-nowrap"
+                  >
+                    <Icon
+                      icon="garden:speech-bubble-typing-stroke-12"
+                      width="12"
+                      height="12"
+                      :aria-labelledby="t('gallery.has_description')"
+                    />
+                  </li>
                 </ul>
               </div>
             </div>
@@ -239,7 +343,11 @@ function closeDetailPanel() {
           v-if="selectedGalleryItem && showPanel"
           :item="selectedGalleryItem!"
           :storage-base-url="STORAGE_BASE_URL"
+          :has-prev="hasPrev"
+          :has-next="hasNext"
           @close="closeDetailPanel"
+          @prev="navigatePrev"
+          @next="navigateNext"
         />
       </transition>
     </div>
@@ -279,12 +387,18 @@ function closeDetailPanel() {
 .gallery-image-wrapper {
   overflow: hidden;
   border-radius: 0.5rem;
-  transition: box-shadow 0.3s ease;
+  transition: all 0.3s ease;
   cursor: pointer;
+  border: 3px solid transparent;
 }
 
-.gallery-image-wrapper:hover {
-  box-shadow: 0 2px 12px 0 rgba(221, 117, 30, 0.3);
+.gallery-image-wrapper:hover,
+.gallery-image-wrapper.selected {
+  border-color: var(--color-secondary-700);
+}
+.gallery-image-wrapper.selected {
+  box-shadow: 0 0 8px 7px rgba(255, 255, 255, 0.2);
+  border-color: var(--color-secondary-600);
 }
 
 .gallery-item img {

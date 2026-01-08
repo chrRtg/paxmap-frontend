@@ -191,8 +191,11 @@
   },
   "gallery": {
     "title": "PaxmaP :: Gallery - User Submitted Images for Pax Dei MMO",
-    "desc": "PaxmaP Gallery for Pax Dei :: Browse user submitted images showcasing the beauty and adventures within the Pax Dei MMO world.",
+    "desc": "PaxmaP Gallery for Pax Dei :: Browse images showcasing the beauty, architecture and adventures within the Pax Dei MMO world.",
     "load_more": "Load More Images",
-    "panel_close": "Close"
+    "panel_close": "Close",
+    "alt_previous": "Previous Image",
+    "alt_next": "Next Image",
+    "has_description": "This image has a description"
   }
 }
