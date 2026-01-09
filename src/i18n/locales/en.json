@@ -199,6 +199,8 @@
     "has_description": "This image has a description",
     "show_in_lightbox": "Enlarge this image | Show {count} images for this location in a lightbox",
     "open_on_map": "Open location on map",
+    "like": "Like",
+    "dislike": "Dislike",
     "toast": {
       "location_images_fetch_error": "Error while fetching images for location: {error}"
     }

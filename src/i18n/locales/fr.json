@@ -201,6 +201,8 @@
     "title": "PaxmaP : : Galerie - Images soumises par les utilisateurs pour Pax Dei MMO",
     "toast": {
       "location_images_fetch_error": "Erreur lors de la recherche d'images pour l'emplacement : {erreur}"
-    }
+    },
+    "dislike": "Je n’aime",
+    "like": "J’aime"
   }
 }

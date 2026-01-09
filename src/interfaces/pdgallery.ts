@@ -60,6 +60,10 @@ export interface PdGalleryItem {
   description: string | null
   path: string
   pgimgcnt: number
+  minusvotes: number
+  plusvotes: number
+  uservote: number
+  views: number
   user: PdUser
   pdserver: PdServer
   pdlocation: PdLocation

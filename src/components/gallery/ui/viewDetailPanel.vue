@@ -10,6 +10,7 @@ import lgZoom from 'lightgallery/plugins/zoom'
 import lgFullscreen from 'lightgallery/plugins/fullscreen'
 import type { LightGallery } from 'lightgallery/lightgallery'
 import i18n from '@/i18n'
+import GalleryVoteButtons from '@/components/gallery/ui/GalleryVoteButtons.vue'
 
 // Styles
 import 'lightgallery/css/lightgallery.css'
@@ -30,6 +31,7 @@ const emit = defineEmits<{
   (e: 'close'): void
   (e: 'prev'): void
   (e: 'next'): void
+  (e: 'vote', id: number, vote: -1 | 1): void
 }>()
 
 let lg: LightGallery | null = null // LightGallery instance
@@ -149,6 +151,13 @@ function getMap1024Url(locationId: number): string | null {
   }
   return null
 }
+
+/**
+ * Handle vote from GalleryVoteButtons component
+ */
+function handleVote(id: number, vote: number) {
+  emit('vote', id, vote as -1 | 1)
+}
 </script>
 
 <template>
@@ -216,20 +225,29 @@ function getMap1024Url(locationId: number): string | null {
           </span>
         </div>
 
-        <div v-if="props.item.categories.length >= 1">
-          <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+        <div class="flex justify-between items-start gap-2">
+          <ul class="flex flex-wrap gap-2 list-none p-0 m-0 flex-1">
             <li
-              v-for="category in props.item.categories as Array<{
-                id: string | number
-                slug: string
-              }>"
+              v-for="category in props.item.categories"
               :key="category.id"
-              class="text-white px-2 py-1 rounded text-xs whitespace-nowrap"
+              class="text-white px-2 py-1 mt-1 rounded text-sm"
               :class="'gcbadge-' + category.slug"
             >
               {{ mapStore.mapGalleryCategories[category.slug].name }}
             </li>
+            <li
+              v-if="props.item.description"
+              class="bg-neutral-600 text-white px-2 py-2 mt-1 rounded text-sm"
+            >
+              <Icon
+                icon="garden:speech-bubble-typing-stroke-12"
+                width="12"
+                height="12"
+                :aria-labelledby="i18n.global.t('gallery.has_description')"
+              />
+            </li>
           </ul>
+          <GalleryVoteButtons :item="props.item" @vote="handleVote" />
         </div>
 
         <div class="pt-4">

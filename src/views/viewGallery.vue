@@ -6,6 +6,7 @@ import { useMapStore } from '@/stores/mapstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import ViewDetailPanel from '@/components/gallery/ui/viewDetailPanel.vue'
+import GalleryVoteButtons from '@/components/gallery/ui/GalleryVoteButtons.vue'
 import { compute } from 'compute-scroll-into-view'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
@@ -94,19 +95,20 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryAPIRespon
       method: 'GET',
       headers: {
         Accept: 'application/json',
+        Authorization: `Bearer ${userStore.atok}`, // if logged in, resolve the userID  on the backend
       },
     })
 
     if (!response.ok) {
       if (response.status === 404) {
-        console.warn('PdGallery List not found')
+        console.warn('PdGallery List API not found')
         return null
       }
       throw new Error(`Failed to fetch PdGallery list: ${response.status}`)
     }
 
     if (!response.headers.get('content-type')?.includes('application/json')) {
-      throw new Error('Invalid response format')
+      throw new Error('Invalid response format on loading gallery images')
     }
     const data = (await response.json()) as PdGalleryAPIResponse
     return data
@@ -114,7 +116,102 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryAPIRespon
     if (error instanceof TypeError) {
       console.error('Network error:', error)
     } else if (error instanceof SyntaxError) {
-      console.error('JSON parse error:', error)
+      console.error('JSON parse error on loading gallery images:', error)
+    } else {
+      console.error('Fetch error on loading gallery images:', error)
+    }
+    return null
+  }
+}
+
+function isPdGalleryItem(payload: unknown): payload is PdGalleryItem {
+  return typeof payload === 'object' && payload !== null && 'id' in payload
+}
+
+/**
+ * Vote for an image
+ * Updates PdGalleryData with the new vote counts
+ * @param pdlocation_id
+ * @param vote
+ */
+async function voteImage(pdlocation_id: number, vote: number): Promise<void> {
+  if (vote !== 1 && vote !== -1) {
+    console.warn('Invalid vote value:', vote)
+    return
+  }
+  await voteImageImpl(pdlocation_id, vote)
+}
+
+/**
+ * Internal implementation of vote for an image
+ * @param pdlocation_id
+ * @param vote
+ */
+async function voteImageImpl(pdlocation_id: number, vote: -1 | 1): Promise<void> {
+  const apiresponse = await voteImageToAPI(pdlocation_id, vote)
+  const payload = apiresponse?.data
+
+  //console.log('voteImage payload:', payload)
+
+  if (!isPdGalleryItem(payload)) {
+    console.warn('No valid payload received from voteImageToAPI')
+    return
+  }
+
+  const index = PdGalleryData.value.findIndex((item) => item.id === payload.id)
+  if (index !== -1) {
+    // use splice to keep Vue reactivity guarantees
+    PdGalleryData.value.splice(index, 1, payload)
+  }
+
+  // if payload has the same id as selectedGalleryItem update it too
+  if (selectedGalleryItem.value && selectedGalleryItem.value.id === payload.id) {
+    selectedGalleryItem.value = payload
+  }
+}
+
+/**
+ * Vote for an image via API
+ * @param pdlocation_id
+ * @param vote
+ */
+async function voteImageToAPI(
+  pdlocation_id: number,
+  vote: -1 | 1,
+): Promise<PdGalleryAPIResponse | null> {
+  // Placeholder for voting logic
+
+  try {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}pdgalleryvote/vote/${pdlocation_id}/${vote}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${userStore.atok}`,
+          Accept: 'application/json',
+        },
+      },
+    )
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        console.warn('PdGalleryVote API not found')
+        return null
+      }
+      throw new Error(`Failed to fetch PdGalleryVote: ${response.status}`)
+    }
+
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      throw new Error('Invalid response format on voting')
+    }
+    const data = (await response.json()) as PdGalleryAPIResponse
+    return data
+  } catch (error) {
+    if (error instanceof TypeError) {
+      console.error('Network error on voting:', error)
+    } else if (error instanceof SyntaxError) {
+      console.error('JSON parse error on voting:', error)
     } else {
       console.error('Fetch error:', error)
     }
@@ -325,36 +422,37 @@ async function loadMoreImages() {
                 />
               </div>
               <div class="gallery-caption pb-2">
-                <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
-                  <li
-                    v-for="category in galleryitem.categories"
-                    :key="category.id"
-                    class="text-white px-2 py-1 mt-1 rounded text-sm whitespace-nowrap"
-                    :class="'gcbadge-' + category.slug"
-                  >
-                    {{ mapStore.mapGalleryCategories[category.slug].name }}
-                  </li>
-                  <li
-                    class="text-white px-2 py-1 mt-1 rounded text-sm whitespace-nowrap gcbadge-cat"
-                  >
-                    <span class="text-neutral-400">{{
-                      galleryitem.pdlocation.categorie.categorytype.name
-                    }}</span
-                    >&nbsp;
-                    {{ galleryitem.pdlocation.categorie.name }}
-                  </li>
-                  <li
-                    v-if="galleryitem.description"
-                    class="bg-neutral-600 text-white px-2 py-2 mt-1 rounded text-sm whitespace-nowrap"
-                  >
-                    <Icon
-                      icon="garden:speech-bubble-typing-stroke-12"
-                      width="12"
-                      height="12"
-                      :aria-labelledby="t('gallery.has_description')"
-                    />
-                  </li>
-                </ul>
+                <div class="flex justify-between items-start gap-2">
+                  <ul class="flex flex-wrap gap-2 list-none p-0 m-0 flex-1">
+                    <li class="text-white px-2 py-1 mt-1 rounded text-sm gcbadge-cat">
+                      <span class="text-neutral-400">{{
+                        galleryitem.pdlocation.categorie.categorytype.name
+                      }}</span
+                      >&nbsp;
+                      {{ galleryitem.pdlocation.categorie.name }}
+                    </li>
+                    <li
+                      v-for="category in galleryitem.categories"
+                      :key="category.id"
+                      class="text-white px-2 py-1 mt-1 rounded text-sm"
+                      :class="'gcbadge-' + category.slug"
+                    >
+                      {{ mapStore.mapGalleryCategories[category.slug].name }}
+                    </li>
+                    <li
+                      v-if="galleryitem.description"
+                      class="bg-neutral-600 text-white px-2 py-2 mt-1 rounded text-sm"
+                    >
+                      <Icon
+                        icon="garden:speech-bubble-typing-stroke-12"
+                        width="12"
+                        height="12"
+                        :aria-labelledby="t('gallery.has_description')"
+                      />
+                    </li>
+                  </ul>
+                  <GalleryVoteButtons :item="galleryitem" @vote="voteImage" />
+                </div>
               </div>
             </div>
           </div>
@@ -382,6 +480,7 @@ async function loadMoreImages() {
           @close="closeDetailPanel"
           @prev="navigatePrev"
           @next="navigateNext"
+          @vote="voteImage"
         />
       </transition>
     </div>
@@ -416,7 +515,7 @@ async function loadMoreImages() {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
   gap: 1.5rem;
 }
 
