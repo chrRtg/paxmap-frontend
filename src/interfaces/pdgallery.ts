@@ -59,6 +59,7 @@ export interface PdGalleryItem {
   created_at: string
   description: string | null
   path: string
+  pgimgcnt: number
   user: PdUser
   pdserver: PdServer
   pdlocation: PdLocation

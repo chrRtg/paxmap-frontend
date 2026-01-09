@@ -31,8 +31,8 @@ export function useLocationImageViewComposable() {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`)
       }
-      const data = await response.json()
-      handleFetchLocationImagesResponse(data)
+      const apiResult = await response.json()
+      handleFetchLocationImagesResponse(apiResult.data)
     } catch (error) {
       console.error('Error fetching location images:', error)
       patchOptions({ attrs: { location_images: [] } })

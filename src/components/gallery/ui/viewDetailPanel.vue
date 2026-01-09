@@ -1,7 +1,21 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
+import { ref, onMounted } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import type { PdGalleryItem } from '@/interfaces/pdgallery'
+import { Icon } from '@iconify/vue'
+import { toast } from 'vue3-toastify'
+import lightGallery from 'lightgallery'
+import lgThumbnail from 'lightgallery/plugins/thumbnail'
+import lgZoom from 'lightgallery/plugins/zoom'
+import lgFullscreen from 'lightgallery/plugins/fullscreen'
+import type { LightGallery } from 'lightgallery/lightgallery'
+import i18n from '@/i18n'
+
+// Styles
+import 'lightgallery/css/lightgallery.css'
+import 'lightgallery/css/lg-thumbnail.css'
+import 'lightgallery/css/lg-zoom.css'
+import 'lightgallery/css/lg-fullscreen.css'
 
 const mapStore = useMapStore()
 
@@ -18,12 +32,34 @@ const emit = defineEmits<{
   (e: 'next'): void
 }>()
 
+let lg: LightGallery | null = null // LightGallery instance
+const panelEl = ref(null)
+
+onMounted(() => {
+  // Initialize LightGallery when the panel is activated
+  if (panelEl.value) {
+    lg = lightGallery(panelEl.value, {
+      dynamic: true,
+      plugins: [lgThumbnail, lgZoom, lgFullscreen],
+      speed: 400,
+      fullScreen: true,
+      download: false,
+      share: false,
+      addClass: 'pd-lg',
+      licenseKey: '0000-0000-000-0000',
+    })
+  }
+})
+
+// const galleryEl = ref(panelEl)
+// const lg: LightGallery | null = null // LightGallery instance
+
 /**
  * Get the left position percentage for the location marker on the map
  * @param locationId
  */
 function getLocationMarkerLeft(locationId: number): number {
-  const locationData = mapStore.mapDataFlat[locationId] as any
+  const locationData = mapStore.mapDataFlat[locationId] as { lon: number } | undefined
   if (locationData) {
     return (locationData.lon / 4096) * 100
   }
@@ -35,7 +71,7 @@ function getLocationMarkerLeft(locationId: number): number {
  * @param locationId
  */
 function getLocationMarkerTop(locationId: number): number {
-  const locationData = mapStore.mapDataFlat[locationId] as any
+  const locationData = mapStore.mapDataFlat[locationId] as { lat: number } | undefined
   if (locationData) {
     return (locationData.lat / 4096) * 100
   }
@@ -43,11 +79,71 @@ function getLocationMarkerTop(locationId: number): number {
 }
 
 /**
+ * Open the lightbox for the current location
+ */
+function openLightbox() {
+  fetchLocationImages(props.item.pdlocation_id)
+}
+
+/**
+ * Handle the response from fetching location images
+ * Dynamically load images into LightGallery and open it
+ * @param gallery_data
+ */
+function handleFetchLocationImagesResponse(gallery_data: PdGalleryItem[]) {
+  // if gallery_data is empty, show a toast error
+  if (gallery_data.length === 0) {
+    toast.info('No images found for this location.', { autoClose: 5000 })
+    return
+  }
+  // Prepare items for LightGallery
+  const lgItems = gallery_data.map((item) => ({
+    src: props.storageBaseUrl + item.path,
+    thumb: props.storageBaseUrl + item.path,
+    subHtml: `<span>${props.item.pdlocation.categorie.name} (${props.item.pdlocation.categorie.categorytype.name}) :: ${props.item.pdlocation.map.name} (${props.item.pdserver.name} - ${props.item.pdserver.region})</span>`,
+  }))
+
+  if (lgItems.length > 0) {
+    // Open LightGallery with the fetched items
+    if (lg) {
+      lg.refresh(lgItems)
+      lg.openGallery()
+    } else {
+      toast.error('LightGallery instance is not initialized.', { autoClose: 10000 })
+    }
+  } else {
+    toast.error('Error preparing images for lightbox.', { autoClose: 10000 })
+  }
+}
+
+/**
+ * Fetch location images from the api
+ * http://localhost:8008/api/pdgallery/<location_id>
+ * @param {*} location_id
+ */
+async function fetchLocationImages(location_id: number) {
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}pdgallery/${location_id}`)
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`)
+    }
+    const gallery_data = await response.json()
+    handleFetchLocationImagesResponse(gallery_data.data)
+  } catch (error) {
+    console.error('Error fetching location images:', error)
+    const message = error instanceof Error ? error.message : 'Unknown error'
+    toast.error(i18n.global.t('gallery.toast.location_images_fetch_error', { msg: message }), {
+      autoClose: 10000,
+    })
+  }
+}
+
+/**
  *  Get the URL for the 1024px map tile image for the given location ID
  * @param locationId
  */
 function getMap1024Url(locationId: number): string | null {
-  const locationData = mapStore.mapDataFlat[locationId] as any
+  const locationData = mapStore.mapDataFlat[locationId] as { mapname: string } | undefined
   if (locationData) {
     return `${import.meta.env.VITE_MAPTILES_URL}map_tiles/1024/${locationData.mapname}.webp`
   }
@@ -56,16 +152,15 @@ function getMap1024Url(locationId: number): string | null {
 </script>
 
 <template>
-  {{ console.log('Rendering ViewDetailPanel for item:', props.item) }}
-
   <div
+    ref="panelEl"
     class="md:relative md:w-1/3 fixed right-0 md:top-2 top-42 w-full max-w-md md:max-w-none min-w-80 bg-neutral-900 border-2 border-neutral-600 rounded-3xl my-3 mx-5 h-[calc(100vh-12rem)] md:h-[calc(100vh-11rem)] z-50 shadow-panel flex flex-col"
   >
     <div class="p-6 flex-shrink-0">
       <div class="panel-navigation flex items-center gap-3">
         <button
           type="button"
-          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-600"
+          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-600 cursor-pointer"
           :disabled="!hasPrev"
           @click="emit('prev')"
           aria-label="$t('gallery.alt_previous')"
@@ -75,7 +170,7 @@ function getMap1024Url(locationId: number): string | null {
         </button>
         <button
           type="button"
-          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-600"
+          class="text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-neutral-600 cursor-pointer"
           :disabled="!hasNext"
           @click="emit('next')"
           aria-label="$t('gallery.alt_next')"
@@ -88,7 +183,7 @@ function getMap1024Url(locationId: number): string | null {
 
         <button
           type="button"
-          class="ml-auto text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center popup-close"
+          class="ml-auto text-gray-400 bg-neutral-600 hover:bg-neutral-700 hover:text-white rounded-lg text-sm p-1.5 inline-flex items-center popup-close cursor-pointer"
           @click="emit('close')"
           aria-label="$t('gallery.panel_close')"
           title="$t('gallery.panel_close')"
@@ -101,14 +196,24 @@ function getMap1024Url(locationId: number): string | null {
 
     <div id="panel-content" class="px-6 pb-6 overflow-y-auto flex-1 min-h-0">
       <img
+        @click="openLightbox"
         :src="props.storageBaseUrl + props.item.path"
         :alt="props.item.description || 'Gallery item'"
-        class="w-full rounded-lg mb-4"
+        class="w-full rounded-lg mb-4 border-1 border-transparent hover:border-primary-500 cursor-zoom-in"
       />
 
       <div class="space-y-4">
-        <div v-if="props.item.description">
-          <p class="text-white text-base">{{ props.item.description }}</p>
+        <div
+          v-if="props.item.description"
+          class="flex items-center gap-x-2 text-gray-200 text-normal"
+        >
+          <Icon
+            icon="garden:speech-bubble-typing-stroke-12"
+            class="w-4 h-4 flex-shrink-0 text-gray-200"
+          />
+          <span>
+            {{ props.item.description }}
+          </span>
         </div>
 
         <div v-if="props.item.categories.length >= 1">
@@ -127,50 +232,63 @@ function getMap1024Url(locationId: number): string | null {
           </ul>
         </div>
 
-        <div>
-          <div class="text-sm text-primary-500">Location</div>
+        <div class="pt-4">
+          <div class="text-sm text-secondary-400">Location</div>
           <h2 class="text-neutral-300 text-lg font-semibold">
             <span>{{ props.item.pdlocation.categorie.name }}</span>
             <span class="text-neutral-400 font-normal px-3">{{
               props.item.pdlocation.categorie.categorytype.name
             }}</span>
           </h2>
-          <ul class="text-white">
-            <li>
-              <a>
-                <Icon icon="ic:round-arrow-right" width="24" height="24" style="color: #fff" /> Show
-                all images for the location in a lightbox</a
+          <ul class="text-white text-lg">
+            <li class="flex items-center gap-x-2 group">
+              <Icon icon="fa:chevron-right" class="w-4 h-4 flex-shrink-0 text-gray-300" />
+              <a
+                @click="openLightbox"
+                class="text-primary-500 hover:text-primary-300 hover:underline transition-colors cursor-pointer"
+              >
+                {{
+                  $t('gallery.show_in_lightbox', {
+                    count: props.item.pgimgcnt,
+                  })
+                }}</a
               >
             </li>
-            <li><a>Open Location on interactive map</a></li>
+            <li class="flex items-center gap-x-2 group">
+              <Icon icon="fa:chevron-right" class="w-4 h-4 flex-shrink-0 text-gray-300" />
+              <a
+                :href="`/map/${props.item.pdlocation_id}`"
+                class="text-primary-500 hover:text-primary-300 hover:underline transition-colors cursor-pointer"
+              >
+                {{ $t('gallery.open_on_map') }}</a
+              >
+            </li>
           </ul>
         </div>
-        <div>
-          <div class="text-sm text-primary-500">Map</div>
+        <div class="pt-3">
+          <div class="text-sm text-secondary-400">Map</div>
           <h2 class="text-neutral-300 text-lg font-semibold">
             <span>{{ props.item.pdlocation.map.name }}</span>
             <span class="text-neutral-400 font-normal px-3"
               >{{ props.item.pdserver.name }} / {{ props.item.pdserver.region }}</span
             >
           </h2>
-          <div class="text-sm text-gray-400 bg-gray-800 p-1">
-            Click into the map to open the location on the interactive map
-          </div>
         </div>
         <div
           v-if="mapStore.mapDataFlat[props.item.pdlocation_id]"
-          class="relative w-full"
+          class="relative w-full group"
           style="aspect-ratio: 1 / 1"
         >
-          <img
-            :src="getMap1024Url(props.item.pdlocation_id) || ''"
-            class="absolute inset-0 w-full h-full object-cover rounded-lg"
-          />
+          <a :href="`/map/${props.item.pdlocation_id}`">
+            <img
+              :src="getMap1024Url(props.item.pdlocation_id) || ''"
+              class="absolute inset-0 w-full h-full object-cover rounded-lg border-1 border-transparent hover:border-primary-500"
+          /></a>
           <img
             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 1536 1536'><path fill='%23112a93' d='M1024 768q0 106-75 181t-181 75t-181-75t-75-181t75-181t181-75t181 75t75 181M768 224q-148 0-273 73T297 495t-73 273t73 273t198 198t273 73t273-73t198-198t73-273t-73-273t-198-198t-273-73m768 544q0 209-103 385.5T1153.5 1433T768 1536t-385.5-103T103 1153.5T0 768t103-385.5T382.5 103T768 0t385.5 103T1433 382.5T1536 768' stroke-width='65' stroke='%231a43f4'/></svg>"
             width="24"
             height="24"
-            class="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
+            class="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none transition-transform duration-200 ease-out group-hover:scale-120 origin-center"
             :style="{
               left: `${getLocationMarkerLeft(props.item.pdlocation_id)}%`,
               top: `${getLocationMarkerTop(props.item.pdlocation_id)}%`,

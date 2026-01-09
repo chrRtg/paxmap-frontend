@@ -5,11 +5,12 @@ import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
-import type { PdGalleryItem, PdGalleryAPIResponse } from '@/interfaces/pdgallery'
 import ViewDetailPanel from '@/components/gallery/ui/viewDetailPanel.vue'
 import { compute } from 'compute-scroll-into-view'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
+
+import type { PdGalleryItem, PdGalleryAPIResponse } from '@/interfaces/pdgallery'
 
 const asideStore = useAsideStore()
 const userStore = useUserStore()
@@ -122,6 +123,31 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryAPIRespon
 }
 
 /**
+ * Helper function to scroll an element into view within a container
+ * @param element - The element to scroll to
+ * @param container - The container to scroll
+ */
+function scrollElementIntoView(element: HTMLElement, container: HTMLElement) {
+  const scrollToElement = () => {
+    const actions = compute(element, {
+      scrollMode: 'if-needed',
+      block: 'center',
+      inline: 'nearest',
+      boundary: container,
+    })
+    const containerAction = actions.find((a) => a.el === container)
+    if (containerAction) {
+      container.scrollTo({
+        top: containerAction.top,
+        left: containerAction.left,
+        behavior: 'smooth',
+      })
+    }
+  }
+  requestAnimationFrame(scrollToElement)
+}
+
+/**
  * Scroll to the selected gallery item in the grid
  */
 function scrollToSelectedItem() {
@@ -130,31 +156,13 @@ function scrollToSelectedItem() {
   const galleryContainer = document.querySelector('#gallery > div') as HTMLElement
   if (!galleryContainer) return
 
-  // Find the DOM element for the selected item
   const selectedElement = galleryContainer.querySelector(
     `[data-item-id="${selectedGalleryItem.value.id}"]`,
   ) as HTMLElement
 
   if (!selectedElement) return
 
-  const scrollToClicked = () => {
-    const actions = compute(selectedElement, {
-      scrollMode: 'if-needed',
-      block: 'center',
-      inline: 'nearest',
-      boundary: galleryContainer,
-    })
-    const containerAction = actions.find((a) => a.el === galleryContainer)
-    if (containerAction) {
-      galleryContainer.scrollTo({
-        top: containerAction.top,
-        left: containerAction.left,
-        behavior: 'smooth',
-      })
-    }
-  }
-
-  requestAnimationFrame(scrollToClicked)
+  scrollElementIntoView(selectedElement, galleryContainer)
 }
 
 /**
@@ -169,30 +177,13 @@ function selectGalleryItem(item: PdGalleryItem, event: MouseEvent) {
   const galleryContainer = document.querySelector('#gallery > div') as HTMLElement
   if (!galleryContainer || !clickedElement) return
 
-  const scrollToClicked = () => {
-    const actions = compute(clickedElement, {
-      scrollMode: 'if-needed',
-      block: 'center',
-      inline: 'nearest',
-      boundary: galleryContainer,
-    })
-    const containerAction = actions.find((a) => a.el === galleryContainer)
-    if (containerAction) {
-      galleryContainer.scrollTo({
-        top: containerAction.top,
-        left: containerAction.left,
-        behavior: 'smooth',
-      })
-    }
-  }
-
   let didResize = false
   const ro = new ResizeObserver((entries) => {
     for (const entry of entries) {
       if (entry.target === galleryContainer) {
         didResize = true
         ro.disconnect()
-        requestAnimationFrame(scrollToClicked)
+        scrollElementIntoView(clickedElement, galleryContainer)
       }
     }
   })
@@ -202,7 +193,7 @@ function selectGalleryItem(item: PdGalleryItem, event: MouseEvent) {
   setTimeout(() => {
     if (!didResize) {
       ro.disconnect()
-      requestAnimationFrame(scrollToClicked)
+      scrollElementIntoView(clickedElement, galleryContainer)
     }
   }, 300)
 }
@@ -312,7 +303,7 @@ async function loadMoreImages() {
       <!-- Gallery Section -->
       <div
         :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
-        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto scroll-smooth flex-1 min-h-0 h-[calc(100vh-8rem)]"
+        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto flex-1 min-h-0 h-[calc(100vh-8rem)]"
       >
         <div class="w-full pt-5 pb-15">
           <div class="gallery-grid">

@@ -42,7 +42,6 @@ watch(
   () => props.location_images,
   async (newVal) => {
     images.value = newVal ? newVal : []
-    console.log('Images updated in modal:', newVal)
     await nextTick()
     // Destroy existing gallery if it exists
     if (lg) {

@@ -196,6 +196,11 @@
     "panel_close": "Close",
     "alt_previous": "Previous Image",
     "alt_next": "Next Image",
-    "has_description": "This image has a description"
+    "has_description": "This image has a description",
+    "show_in_lightbox": "Enlarge this image | Show {count} images for this location in a lightbox",
+    "open_on_map": "Open location on map",
+    "toast": {
+      "location_images_fetch_error": "Error while fetching images for location: {error}"
+    }
   }
 }

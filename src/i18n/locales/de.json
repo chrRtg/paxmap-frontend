@@ -188,5 +188,19 @@
     },
     "description": "Bitte teile deine Gedanken zu deinen Bildern mit (optional)",
     "description_placeholder": "Beschreibung"
+  },
+  "gallery": {
+    "alt_next": "Nächstes Bild",
+    "alt_previous": "Vorheriges Bild",
+    "desc": "PaxmaP Galerie für Pax Dei :: Stöbern Sie in Bildern, die die Schönheit, die Architektur und die Abenteuer in der Pax Dei MMO Welt zeigen.",
+    "has_description": "Dieses Bild hat eine Beschreibung",
+    "load_more": "Mehr Bilder laden",
+    "open_on_map": "Standort auf der Karte öffnen",
+    "panel_close": "Schließen Sie",
+    "show_in_lightbox": "Dieses Bild vergrößern | {Anzahl} Bilder für diesen Ort in einem Leuchtkasten anzeigen",
+    "title": "PaxmaP :: Galerie - Von Benutzern eingereichte Bilder für Pax Dei MMO",
+    "toast": {
+      "location_images_fetch_error": "Fehler beim Abrufen von Bildern für den Standort: {Fehler}"
+    }
   }
 }
