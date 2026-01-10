@@ -19,7 +19,7 @@ export const useMapStore = defineStore('map', {
     mapCategories: ([]), // hierachical categories of map data
     mapCategoriesLookup: shallowRef([]), // flat
     /**
-     * @type {Record<string, {id: number, name: string}>}
+     * @type {Record<string, {id: number, name: string, slug: string}>}
      */
     mapGalleryCategories: shallowRef({}), // flat gallery categories
     pdServerList: shallowRef([]), // list of available map servers

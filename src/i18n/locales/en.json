@@ -149,7 +149,8 @@
       "combat": "Combat",
       "nature": "Nature & Scenery",
       "other": "Other",
-      "other_hint": "please specify in the description"
+      "other_hint": "please specify in the description",
+      "gathering": "Gathering"
     },
     "dropzone": {
       "drop_here_or": "Drop images here or",
@@ -199,6 +200,7 @@
     "has_description": "This image has a description",
     "show_in_lightbox": "Enlarge this image | Show {count} images for this location in a lightbox",
     "open_on_map": "Open location on map",
+    "subtitle_location": "Location",
     "like": "Like",
     "dislike": "Dislike",
     "toast": {

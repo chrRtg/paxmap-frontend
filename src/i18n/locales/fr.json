@@ -175,7 +175,8 @@
       "combat": "Combat",
       "nature": "Nature et paysages",
       "other": "Autre",
-      "other_hint": "merci de le préciser dans la description"
+      "other_hint": "merci de le préciser dans la description",
+      "gathering": "Récolte"
     },
     "toast": {
       "added_from_clipboard": "Ajout d'une image du presse-papiers | \nAjout de {count} images du presse-papiers",
@@ -196,6 +197,7 @@
     "has_description": "Cette image a une description",
     "load_more": "Charger plus d'images",
     "open_on_map": "Localisation de l'ouverture sur la carte",
+    "subtitle_location": "Emplacement",
     "panel_close": "Fermer",
     "show_in_lightbox": "Agrandir cette image | Afficher {count} images pour ce lieu dans une boîte à lumière",
     "title": "PaxmaP : : Galerie - Images soumises par les utilisateurs pour Pax Dei MMO",

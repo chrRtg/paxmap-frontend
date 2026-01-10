@@ -175,7 +175,8 @@
       "combat": "Kampf",
       "nature": "Natur & Landschaft",
       "other": "Sonstiges",
-      "other_hint": "bitte in der Beschreibung angeben"
+      "other_hint": "bitte in der Beschreibung angeben",
+      "gathering": "Sammeln"
     },
     "toast": {
       "added_from_clipboard": "1 Bild aus der Zwischenablage hinzugefügt | {Anzahl} Bilder aus der Zwischenablage hinzugefügt",
@@ -196,6 +197,7 @@
     "has_description": "Dieses Bild hat eine Beschreibung",
     "load_more": "Mehr Bilder laden",
     "open_on_map": "Standort auf der Karte öffnen",
+    "subtitle_location": "Ort",
     "panel_close": "Schließen Sie",
     "show_in_lightbox": "Dieses Bild vergrößern | {Anzahl} Bilder für diesen Ort in einem Leuchtkasten anzeigen",
     "title": "PaxmaP :: Galerie - Von Benutzern eingereichte Bilder für Pax Dei MMO",

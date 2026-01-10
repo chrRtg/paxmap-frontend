@@ -175,7 +175,8 @@
       "combat": "Combate",
       "nature": "Naturaleza y paisajes",
       "other": "Otro",
-      "other_hint": "especifícalo en la descripción"
+      "other_hint": "especifícalo en la descripción",
+      "gathering": "Recolección"
     },
     "toast": {
       "added_from_clipboard": "Añadida 1 imagen desde el portapapeles | Añadidas {count} imágenes desde el portapapeles",
@@ -196,6 +197,7 @@
     "has_description": "Esta imagen tiene una descripción",
     "load_more": "Cargar más imágenes",
     "open_on_map": "Abrir ubicación en el mapa",
+    "subtitle_location": "Punto de interés",
     "panel_close": "Cerrar",
     "show_in_lightbox": "Ampliar esta imagen | Mostrar {count} imágenes de esta ubicación en un lightbox",
     "title": "PaxmaP :: Galería - Imágenes enviadas por los usuarios para Pax Dei MMO",

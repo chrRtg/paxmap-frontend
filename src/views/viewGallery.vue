@@ -53,19 +53,19 @@ useHead({
 })
 
 onMounted(async () => {
-  asideStore.setHasNoAside()
-  if (mapStore.mapDataLoaded) {
-    const apiresponse = await loadGalleryImages()
-    const payload = apiresponse ? apiresponse.data : null
-    PdGalleryData.value = (payload || []) as PdGalleryItem[]
-    apicnt.value = apiresponse ? apiresponse.cnt : 0
-    apipos.value = apiresponse ? apiresponse.pos : 0
-  }
+  initGallery()
 })
 
 onActivated(async () => {
-  asideStore.setHasNoAside()
+  initGallery()
 })
+
+async function initGallery() {
+  asideStore.setHasNoAside()
+  if (mapStore.mapDataLoaded) {
+    await loadGalleryImages()
+  }
+}
 
 const apicnt = ref(0)
 const apipos = ref(0)
@@ -75,23 +75,55 @@ const apioffset = ref(0)
 watch(
   () => mapStore.mapDataLoaded,
   async () => {
-    const apiresponse = await loadGalleryImages(0)
-    const payload = apiresponse ? apiresponse.data : null
-    PdGalleryData.value = (payload || []) as PdGalleryItem[]
-
-    apicnt.value = apiresponse ? apiresponse.cnt : 0
-    apipos.value = apiresponse ? apiresponse.pos : 0
+    await loadGalleryImages()
   },
 )
+
+const searchMode = ref('newest')
+const filterCategory = ref<number | null>(null)
+
+/**
+ * Load gallery images from the API
+ * @param append - whether to append to existing data or replace
+ */
+async function loadGalleryImages(append: boolean = false) {
+  if (append) {
+    apioffset.value++
+  } else {
+    apioffset.value = 0
+    // Reset view state: close panel and scroll to top
+    closeDetailPanel()
+    const galleryContainer = document.querySelector('#gallery > div') as HTMLElement
+    if (galleryContainer) {
+      galleryContainer.scrollTop = 0
+    }
+  }
+
+  const apiresponse = await loadGalleryImagesFromAPI(apioffset.value)
+  const payload = apiresponse ? apiresponse.data : null
+  const items = (payload || []) as PdGalleryItem[]
+
+  apicnt.value = apiresponse ? apiresponse.cnt : 0
+  apipos.value = apiresponse ? apiresponse.pos : 0
+
+  if (append) {
+    PdGalleryData.value.push(...items)
+  } else {
+    PdGalleryData.value = items
+  }
+}
 
 /**
  * load gallery images from the API
  * @param offset
  * @returns PdGalleryAPIResponse | null
  */
-async function loadGalleryImages(offset: number = 0): Promise<PdGalleryAPIResponse | null> {
+async function loadGalleryImagesFromAPI(offset: number = 0): Promise<PdGalleryAPIResponse | null> {
+  const apiUrl = `${import.meta.env.VITE_API_URL}pdgallery?offset=${offset}&searchmode=${searchMode.value}${
+    filterCategory.value ? `&filterpiccategory=${filterCategory.value}` : ''
+  }`
   try {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}pdgallery?offset=${offset}`, {
+    const response = await fetch(`${apiUrl}`, {
       method: 'GET',
       headers: {
         Accept: 'application/json',
@@ -124,8 +156,28 @@ async function loadGalleryImages(offset: number = 0): Promise<PdGalleryAPIRespon
   }
 }
 
+/**
+ * Type guard to check if payload is a PdGalleryItem
+ * @param payload
+ */
 function isPdGalleryItem(payload: unknown): payload is PdGalleryItem {
   return typeof payload === 'object' && payload !== null && 'id' in payload
+}
+
+function setSearchMode(mode: string) {
+  searchMode.value = mode
+  // always reset other filters
+  filterCategory.value = null
+  loadGalleryImages()
+}
+
+function setFilterPicCategory(piccatId: number | null) {
+  if (filterCategory.value == piccatId) {
+    filterCategory.value = null
+  } else {
+    filterCategory.value = piccatId
+  }
+  loadGalleryImages()
 }
 
 /**
@@ -362,38 +414,35 @@ const hasMore = computed(() => PdGalleryData.value.length < apicnt.value)
  * Load more images from the API and append to PdGalleryData
  */
 async function loadMoreImages() {
-  apioffset.value++
-  const apiresponse = await loadGalleryImages(apioffset.value)
-  const payload = apiresponse ? apiresponse.data : null
-  if (payload && payload.length) {
-    PdGalleryData.value = PdGalleryData.value.concat(payload as PdGalleryItem[])
-    apicnt.value = apiresponse ? apiresponse.cnt : apicnt.value
-    apipos.value = apiresponse ? apiresponse.pos : apipos.value
-  }
+  await loadGalleryImages(true)
 }
 </script>
 
 <template>
   <div class="bg-neutral-800 h-screen flex flex-col">
-    <h1>Gallery View</h1>
-    <div id="top-row" class="sticky top-0 z-40 bg-primary-900 flex items-center gap-2 px-4 py-3">
+    <div id="top-row" class="sticky top-0 z-40 bg-neutral-700 flex items-center gap-2 px-4 py-3">
       <button
-        @click="asideStore.toggle()"
-        class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+        @click="setSearchMode('newest')"
+        class="px-4 py-2 border-1 border-primary-500 hover:border-primary-700 text-white rounded hover:bg-primary-600"
+        :class="` ${searchMode === 'newest' ? 'bg-primary-600' : ''}`"
       >
-        Toggle Aside
+        Newest
       </button>
       <button
-        @click="asideStore.setHasAside()"
-        class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+        @click="setSearchMode('highestrated')"
+        class="mr-8 px-4 py-2 border-1 border-secondary-500 hover:border-secondary-700 text-white rounded hover:bg-secondary-600"
+        :class="` ${searchMode === 'highestrated' ? 'bg-secondary-600' : ''}`"
       >
-        Has Aside
+        Highest Rated
       </button>
       <button
-        @click="asideStore.setHasNoAside()"
-        class="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
+        v-for="pgcat in mapStore.mapGalleryCategories"
+        :key="pgcat.slug"
+        @click="setFilterPicCategory(pgcat.id)"
+        class="px-4 py-2 text-white rounded border-1"
+        :class="`gcbutton-${pgcat.slug} ${pgcat.id === filterCategory ? 'active' : ''}`"
       >
-        NO Aside
+        {{ pgcat.name }}
       </button>
     </div>
     <div id="gallery" class="flex flex-1 overflow-hidden relative">
@@ -489,18 +538,63 @@ async function loadMoreImages() {
 
 <style>
 .gcbadge-architecture {
-  background-color: #45527a;
+  background-color: #566eb6;
+}
+.gcbutton-architecture {
+  border-color: #566eb6;
+}
+.gcbutton-architecture:hover,
+.gcbutton-architecture.active {
+  background-color: #566eb6;
 }
 .gcbadge-clan {
-  background-color: #7a538a;
+  background-color: #7c217a;
+}
+.gcbutton-clan {
+  border-color: #7c217a;
+}
+.gcbutton-clan:hover,
+.gcbutton-clan.active {
+  background-color: #7c217a;
 }
 .gcbadge-combat {
-  background-color: #da5358;
+  background-color: #a24144;
+}
+.gcbutton-combat {
+  border-color: #a24144;
+}
+.gcbutton-combat:hover,
+.gcbutton-combat.active {
+  background-color: #a24144;
 }
 .gcbadge-nature {
   background-color: #00721e;
 }
+.gcbutton-nature {
+  border-color: #00721e;
+}
+.gcbutton-nature:hover,
+.gcbutton-nature.active {
+  background-color: #00721e;
+}
+.gcbadge-gathering {
+  background-color: #9e8014;
+}
+.gcbutton-gathering {
+  border-color: #9e8014;
+}
+.gcbutton-gathering:hover,
+.gcbutton-gathering.active {
+  background-color: #9e8014;
+}
 .gcbadge-other {
+  background-color: #666666;
+}
+.gcbutton-other {
+  border-color: #666666;
+}
+.gcbutton-other:hover,
+.gcbutton-other.active {
   background-color: #666666;
 }
 .gcbadge-cat {

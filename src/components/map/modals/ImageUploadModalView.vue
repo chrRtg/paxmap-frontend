@@ -37,13 +37,14 @@ const cropFile = ref<UppyFile<any, any> | null>(null)
 const cropSrc = ref('')
 const cropVisible = ref(false)
 const description = ref('')
-const categoryOptions = ['architecture', 'clan', 'combat', 'nature', 'other']
+const categoryOptions = ['architecture', 'clan', 'combat', 'nature', 'gathering', 'other']
 const selectedCategories = ref<string[]>([])
 const categoryIdMap: Record<string, number> = {
   architecture: 1,
   clan: 2,
   combat: 3,
   nature: 4,
+  gathering: 100,
   other: 99,
 }
 

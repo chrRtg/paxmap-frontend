@@ -175,7 +175,8 @@
       "combat": "Walka",
       "nature": "Przyroda i krajobrazy",
       "other": "Inne",
-      "other_hint": "podaj to w opisie"
+      "other_hint": "podaj to w opisie",
+      "gathering": "Zbieractwo"
     },
     "toast": {
       "added_from_clipboard": "Dodano 1 obraz ze schowka | \nDodano {count} obrazów ze schowka",
@@ -196,6 +197,7 @@
     "has_description": "Ten obraz ma opis",
     "load_more": "Załaduj więcej obrazów",
     "open_on_map": "Otwarta lokalizacja na mapie",
+    "subtitle_location": "Punkt",
     "panel_close": "Zamknij",
     "show_in_lightbox": "Powiększ ten obraz | Pokaż {liczbę} obrazów dla tej lokalizacji w lightboxie",
     "title": "PaxmaP :: Galeria - Obrazy nadesłane przez użytkowników dla Pax Dei MMO",

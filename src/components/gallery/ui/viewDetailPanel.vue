@@ -251,7 +251,7 @@ function handleVote(id: number, vote: number) {
         </div>
 
         <div class="pt-4">
-          <div class="text-sm text-secondary-400">Location</div>
+          <div class="text-sm text-secondary-400">{{ $t('gallery.subtitle_location') }}</div>
           <h2 class="text-neutral-300 text-lg font-semibold">
             <span>{{ props.item.pdlocation.categorie.name }}</span>
             <span class="text-neutral-400 font-normal px-3">{{
@@ -284,7 +284,7 @@ function handleVote(id: number, vote: number) {
           </ul>
         </div>
         <div class="pt-3">
-          <div class="text-sm text-secondary-400">Map</div>
+          <div class="text-sm text-secondary-400">{{ $t('nav.map') }}</div>
           <h2 class="text-neutral-300 text-lg font-semibold">
             <span>{{ props.item.pdlocation.map.name }}</span>
             <span class="text-neutral-400 font-normal px-3"

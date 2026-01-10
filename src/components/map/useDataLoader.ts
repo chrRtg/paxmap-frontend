@@ -76,6 +76,7 @@ export function useDataLoaderComposable() {
       ;(mapStore.mapGalleryCategories as unknown as Record<string, unknown>)[gc.slug as string] = {
         id: gallerycategory.id,
         name: gc['name_' + userStore.language] ? gc['name_' + userStore.language] : gc['name_en'],
+        slug: gallerycategory.slug,
       }
     })
   }
