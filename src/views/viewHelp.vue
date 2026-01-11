@@ -17,12 +17,17 @@ import GalleryDe from '@/components/help/DeGallery.vue'
 import GalleryFr from '@/components/help/FrGallery.vue'
 import GalleryEs from '@/components/help/EsGallery.vue'
 import GalleryPl from '@/components/help/PlGallery.vue'
+import AddImagesEn from '@/components/help/EnAddImages.vue'
+import AddImagesDe from '@/components/help/DeAddImages.vue'
+import AddImagesFr from '@/components/help/FrAddImages.vue'
+import AddImagesEs from '@/components/help/EsAddImages.vue'
+import AddImagesPl from '@/components/help/PlAddImages.vue'
 const asideStore = useAsideStore()
 const userStore = useUserStore() // pinia store for user state management
 const route = useRoute()
 const { t } = useI18n()
 
-const currentTab = ref('map') // 'map' or 'gallery'
+const currentTab = ref('images') // 'map' or 'gallery'
 
 const pageTitle = t('pages.help.title')
 const pageDescription = t('pages.help.desc')
@@ -101,6 +106,17 @@ onActivated(() => {
 
     <div class="flex border-b border-neutral-600 my-6">
       <button
+        @click="currentTab = 'images'"
+        :class="[
+          'px-6 py-2 font-medium text-lg transition-colors border-b-2',
+          currentTab === 'images'
+            ? 'border-primary-500 text-primary-500'
+            : 'border-transparent text-neutral-400 hover:text-white',
+        ]"
+      >
+        Add Images
+      </button>
+      <button
         @click="currentTab = 'map'"
         :class="[
           'px-6 py-2 font-medium text-lg transition-colors border-b-2',
@@ -124,6 +140,8 @@ onActivated(() => {
       </button>
     </div>
 
+    <AddImagesEn v-if="currentTab === 'images'" />
+
     <!-- Map Help Content -->
     <HelpEn v-if="currentTab === 'map'" />
 
@@ -143,6 +161,17 @@ onActivated(() => {
     </div>
 
     <div class="flex border-b border-neutral-600 my-6">
+      <button
+        @click="currentTab = 'images'"
+        :class="[
+          'px-6 py-2 font-medium text-lg transition-colors border-b-2',
+          currentTab === 'images'
+            ? 'border-primary-500 text-primary-500'
+            : 'border-transparent text-neutral-400 hover:text-white',
+        ]"
+      >
+        Bilder hinzufügen
+      </button>
       <button
         @click="currentTab = 'map'"
         :class="[
@@ -167,6 +196,8 @@ onActivated(() => {
       </button>
     </div>
 
+    <AddImagesDe v-if="currentTab === 'images'" />
+
     <HelpDe v-if="currentTab === 'map'" />
 
     <GalleryDe v-if="currentTab === 'gallery'" />
@@ -184,6 +215,17 @@ onActivated(() => {
     </div>
 
     <div class="flex border-b border-neutral-600 my-6">
+      <button
+        @click="currentTab = 'images'"
+        :class="[
+          'px-6 py-2 font-medium text-lg transition-colors border-b-2',
+          currentTab === 'images'
+            ? 'border-primary-500 text-primary-500'
+            : 'border-transparent text-neutral-400 hover:text-white',
+        ]"
+      >
+        Ajouter des images
+      </button>
       <button
         @click="currentTab = 'map'"
         :class="[
@@ -208,6 +250,8 @@ onActivated(() => {
       </button>
     </div>
 
+    <AddImagesFr v-if="currentTab === 'images'" />
+
     <HelpFr v-if="currentTab === 'map'" />
 
     <GalleryFr v-if="currentTab === 'gallery'" />
@@ -225,6 +269,17 @@ onActivated(() => {
     </div>
 
     <div class="flex border-b border-neutral-600 my-6">
+      <button
+        @click="currentTab = 'images'"
+        :class="[
+          'px-6 py-2 font-medium text-lg transition-colors border-b-2',
+          currentTab === 'images'
+            ? 'border-primary-500 text-primary-500'
+            : 'border-transparent text-neutral-400 hover:text-white',
+        ]"
+      >
+        Añadir imágenes
+      </button>
       <button
         @click="currentTab = 'map'"
         :class="[
@@ -249,6 +304,8 @@ onActivated(() => {
       </button>
     </div>
 
+    <AddImagesEs v-if="currentTab === 'images'" />
+
     <HelpEs v-if="currentTab === 'map'" />
 
     <GalleryEs v-if="currentTab === 'gallery'" />
@@ -266,6 +323,17 @@ onActivated(() => {
     </div>
 
     <div class="flex border-b border-neutral-600 my-6">
+      <button
+        @click="currentTab = 'images'"
+        :class="[
+          'px-6 py-2 font-medium text-lg transition-colors border-b-2',
+          currentTab === 'images'
+            ? 'border-primary-500 text-primary-500'
+            : 'border-transparent text-neutral-400 hover:text-white',
+        ]"
+      >
+        Dodaj obrazy
+      </button>
       <button
         @click="currentTab = 'map'"
         :class="[
@@ -289,6 +357,8 @@ onActivated(() => {
         Galeria
       </button>
     </div>
+
+    <AddImagesPl v-if="currentTab === 'images'" />
 
     <HelpPl v-if="currentTab === 'map'" />
 
