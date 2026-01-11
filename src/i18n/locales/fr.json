@@ -109,7 +109,9 @@
     "title": "Ton serveur Pax Dei",
     "why_footer": "Ton serveur est important – choisis-le pour voir les lieux créés dessus (clans, villes, lieux, ...)",
     "menu_title": "Serveur Pax Dei utilisé",
-    "msg_no_server": "Pas encore de serveur choisi"
+    "msg_no_server": "Pas encore de serveur choisi",
+    "select_server_req": "Pour utiliser les fonctions spécifiques à Map, veuillez sélectionner votre serveur Pax Dei.",
+    "title_req": "Serveur Pax Dei requis"
   },
   "pages": {
     "help": {

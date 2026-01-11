@@ -10,6 +10,7 @@ const emit = defineEmits<{
 
 const props = defineProps<{
   serverlist: { id: string; name: string; region: string }[]
+  serverreq: boolean
 }>()
 </script>
 
@@ -31,9 +32,9 @@ const props = defineProps<{
       <div class="p-5">
         <div class="">
           <p class="mb-3 text-2xl font-semibold leading-5 text-slate-300">
-            {{ $t('server.title') }}
+            {{ props.serverreq ? $t('server.title_req') : $t('server.title') }}
           </p>
-          <p>{{ $t('server.select_server') }}</p>
+          <p>{{ props.serverreq ? $t('server.select_server_req') : $t('server.select_server') }}</p>
         </div>
         <ul class="mt-5">
           <li v-for="server in props.serverlist" :key="server.id">

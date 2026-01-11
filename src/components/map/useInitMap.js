@@ -37,7 +37,7 @@ export function useInitMapComposable() {
           elements[i].classList.add('marker_ripple');
           setTimeout(() => {
             elements[i].classList.remove('marker_ripple');
-          }, 5000); // remove highlight after 5 seconds
+          }, 10000); // remove highlight after 5 seconds
         }
       });
     }
@@ -299,12 +299,12 @@ export function useInitMapComposable() {
 
       nextTick(() => {
         // wait for the map to switch before setting the view
-        mapStore.map.setView([location.lat, location.lon], 4)
+        //mapStore.map.setView([location.lat, location.lon], 4)
 
         // let the filter know we want to see this location type
         mapStore.setFilterForceShow(location.cattype_slug, location.cat_slug)
 
-        mapStore.map.setView([location.lat, location.lon], 4)
+        mapStore.map.setView([location.lat, location.lon], 6)
 
       })
 

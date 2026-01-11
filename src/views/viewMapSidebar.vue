@@ -9,6 +9,7 @@ import { Icon } from '@iconify/vue'
 import { useMapFilterComposable } from '@/components/map/useMapFilter.js'
 import { useInitMapComposable } from '@/components/map/useInitMap.js'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory.js'
+import { usePDServerComposable } from '@/components/map/usePDServer.ts'
 import PercentageIcon from '@/components/ui/PercentageIcon.vue'
 import FilterItem from '@/components/ui/FilterItem.vue'
 import PresetItem from '@/components/ui/PresetItem.vue'
@@ -20,6 +21,7 @@ const userStore = useUserStore()
 const { initMapFilter, toggleFilterCategorySelection, renderFilterState } = useMapFilterComposable()
 const { reqestMapLocation } = useInitMapComposable()
 const { addMapHistoryEntry } = useMapHistoryComposable()
+const { pdServerSelect } = usePDServerComposable()
 
 const catLookup = ref(null) // data source for typeahead search
 const isPrerender = window.navigator.userAgent.includes('Prerender') // for prerender.io expand all categories for SEO
@@ -54,6 +56,22 @@ const expanded = ref(new Set())
  * @param tid
  */
 function toggleFilterCategoryVisibility(tid) {
+  // first check if the category group is map specific and if a server is selected
+  const fcitem = filteredCategories.value.find((item) => item.tid === tid)
+  if (!fcitem) {
+    console.warn('Category group with tid', tid, 'not found in filteredCategories')
+    return
+  }
+  if (
+    fcitem.mapspec !== 0 &&
+    (!userStore.server || userStore.server.length === 0 || userStore.server.id === 0)
+  ) {
+    // if the category group is map specific and no server is selected, force server selection
+    pdServerSelect(true) // force server selection if mapspec
+    return false
+  }
+
+  // now perform expand/collapse
   if (expanded.value.has(tid)) {
     expanded.value.delete(tid)
   } else {
@@ -61,6 +79,24 @@ function toggleFilterCategoryVisibility(tid) {
   }
   // Force reactivity because Set is not deeply reactive
   expanded.value = new Set(expanded.value)
+}
+
+function doToggleFilterCategorySelection(slug) {
+  const fcitem = filteredCategories.value.find((item) => item.slug === slug)
+  if (!fcitem) {
+    console.warn('Category group with tid', tid, 'not found in filteredCategories')
+    return
+  }
+  if (
+    fcitem.mapspec !== 0 &&
+    (!userStore.server || userStore.server.length === 0 || userStore.server.id === 0)
+  ) {
+    // if the category group is map specific and no server is selected, force server selection
+    pdServerSelect(true) // force server selection if mapspec
+    return false
+  }
+
+  toggleFilterCategorySelection(group.slug)
 }
 
 const allFiltersToggleP = ref(100)
@@ -89,17 +125,17 @@ function toggleFilterAll() {
  * If no server is selected, hide map specific categories
  * @param mapspec - mapspec of a category group
  */
-function checkIfMapSpec(mapspec) {
-  if (mapspec) {
-    if (userStore.server.id > 0) {
-      return true
-    } else {
-      return false
-    }
-  } else {
-    return true
-  }
-}
+// function checkIfMapSpec(mapspec) {
+//   if (mapspec) {
+//     if (userStore.server.id > 0) {
+//       return true
+//     } else {
+//       return false
+//     }
+//   } else {
+//     return true
+//   }
+// }
 
 const typeAhead = ref(null)
 const lastTypeAheadInput = ref('')
@@ -150,9 +186,11 @@ const filteredCategories = computed(() => {
   if (!userStore.server || typeof userStore.server.id !== 'number') return []
 
   // Convert object to array, filter by checkMapSpec, and sort by order
-  return Object.values(mapStore.mapCategories)
-    .filter((group) => checkIfMapSpec(group.mapspec))
-    .sort((a, b) => (a.order || 0) - (b.order || 0))
+  return (
+    Object.values(mapStore.mapCategories)
+      //    .filter((group) => checkIfMapSpec(group.mapspec))
+      .sort((a, b) => (a.order || 0) - (b.order || 0))
+  )
 })
 </script>
 
@@ -228,7 +266,7 @@ const filteredCategories = computed(() => {
         <li v-for="group in filteredCategories" :key="group.tid" class="mt-2">
           <div class="flex items-center gap-1 text-neutral-300">
             <button
-              @click="toggleFilterCategoryVisibility(group.tid)"
+              @click.stop="toggleFilterCategoryVisibility(group.tid)"
               aria-label="Toggle category list"
             >
               <Icon
@@ -239,13 +277,13 @@ const filteredCategories = computed(() => {
             </button>
             <a
               href="#"
-              @click.prevent="toggleFilterCategoryVisibility(group.tid)"
+              @click.stop="toggleFilterCategoryVisibility(group.tid)"
               class="hover:underline hover:decoration-dotted hover:decoration-primary-500"
               >{{ group.name }}</a
             >
 
             <button
-              @click="toggleFilterCategorySelection(group.slug)"
+              @click="doToggleFilterCategorySelection(group.slug)"
               aria-label="Show/Hide all in category"
             >
               <PercentageIcon

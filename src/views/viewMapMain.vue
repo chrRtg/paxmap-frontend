@@ -344,7 +344,7 @@ function checkOldPaxMapVersion() {
 }
 
 .marker_ripple {
-  animation: ripple-effect 1s linear 0s infinite;
+  animation: ripple-effect 1s linear 1s infinite;
 }
 
 @keyframes ripple-effect {

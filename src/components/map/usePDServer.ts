@@ -22,6 +22,7 @@ export function usePDServerComposable() {
   let serverlist: ServerAPI[] = []
 
   onMounted(async () => {
+    if (mapStore.pdServerList.length > 0) return // already loaded
     const serversList = await loadServerData()
     if (serversList) {
       mapStore.pdServerList = serversList
@@ -32,6 +33,7 @@ export function usePDServerComposable() {
     component: ServerModalView,
     attrs: {
       serverlist: [],
+      serverreq: false,
       onSelectedserver(sid: string) {
         pdServerSet(Number(sid))
         close()
@@ -60,7 +62,7 @@ export function usePDServerComposable() {
     }
   }
 
-  function pdServerSelect() {
+  function pdServerSelect(serverreq: boolean = false) {
     patchOptions({
       attrs: {
         serverlist: mapStore.pdServerList.map((server) => ({
@@ -68,6 +70,7 @@ export function usePDServerComposable() {
           name: server.name,
           region: server.region,
         })),
+        serverreq: serverreq,
       },
     })
     open()

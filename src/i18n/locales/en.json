@@ -114,7 +114,9 @@
   "server": {
     "menu_title": "Pax Dei Server you use",
     "title": "your Pax Dei Server",
+    "title_req": "Pax Dei Server required",
     "select_server": "Please select your server",
+    "select_server_req": "To use Map specific features, please select your Pax Dei server.",
     "why_footer": "Your server matters — select it to unlock player made locations.",
     "msg_no_server": "No server selected yet"
   },

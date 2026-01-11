@@ -115,7 +115,9 @@
     "msg_no_server": "Nie wybrano jeszcze żadnego serwera",
     "select_server": "Wybierz swój serwer",
     "title": "Twój serwer Pax Dei",
-    "why_footer": "Twój serwer ma znaczenie — wybierz go, aby odblokować lokalizacje stworzone przez graczy."
+    "why_footer": "Twój serwer ma znaczenie — wybierz go, aby odblokować lokalizacje stworzone przez graczy.",
+    "select_server_req": "Aby korzystać z funkcji Map, wybierz swój serwer Pax Dei.",
+    "title_req": "Wymagany serwer Pax Dei"
   },
   "user": {
     "config_title": "skonfiguruj swoje doświadczenie PaxmaP",

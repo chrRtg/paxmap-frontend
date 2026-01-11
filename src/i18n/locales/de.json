@@ -109,7 +109,9 @@
     "title": "Dein Pax Dei Server",
     "why_footer": "Dein Server ist wichtig – wähle ihn aus, um nur auf diesem Server erstellte Orte freizuschalten. (Clans, Städte, Sehenswürdigkeiten, ...)",
     "menu_title": "Pax Dei Server, den du verwendest",
-    "msg_no_server": "Noch kein Server ausgewählt"
+    "msg_no_server": "Noch kein Server ausgewählt",
+    "select_server_req": "Um kartenspezifische Funktionen zu nutzen, wählen Sie bitte Ihren Pax Dei Server aus.",
+    "title_req": "Pax Dei Server erforderlich"
   },
   "pages": {
     "help": {

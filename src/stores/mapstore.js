@@ -22,6 +22,7 @@ export const useMapStore = defineStore('map', {
      * @type {Record<string, {id: number, name: string, slug: string}>}
      */
     mapGalleryCategories: shallowRef({}), // flat gallery categories
+    /** @type {import('vue').ShallowRef<any[]>} */
     pdServerList: shallowRef([]), // list of available map servers
     // lookup table for categories by slug
     mapLoaded: ref(false), // whether the map data has been loaded

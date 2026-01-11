@@ -115,7 +115,9 @@
     "select_server": "Selecciona tu servidor",
     "title": "tu servidor Pax Dei",
     "why_footer": "Tu servidor importa: selecciónalo para desbloquear ubicaciones creadas por jugadores.",
-    "menu_title": "Servidor Pax Dei que utiliza"
+    "menu_title": "Servidor Pax Dei que utiliza",
+    "select_server_req": "Para utilizar las funciones específicas de Mapas, seleccione su servidor Pax Dei.",
+    "title_req": "Se requiere servidor Pax Dei"
   },
   "user": {
     "config_title": "configura tu experiencia PaxmaP",
