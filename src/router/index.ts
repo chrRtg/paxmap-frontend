@@ -14,7 +14,7 @@ const routes = [
     path: '/',
     redirect: () => {
       const userStore = useUserStore()
-      return `/${userStore.getLanguage}/map`
+      return `/${userStore.getLanguage}/gallery`
     },
   },
   {
