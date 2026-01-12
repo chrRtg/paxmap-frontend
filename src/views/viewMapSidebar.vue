@@ -95,8 +95,8 @@ function doToggleFilterCategorySelection(slug) {
     pdServerSelect(true) // force server selection if mapspec
     return false
   }
-
-  toggleFilterCategorySelection(group.slug)
+  console.log('Toggling filter category selection for', slug)
+  toggleFilterCategorySelection(slug)
 }
 
 const allFiltersToggleP = ref(100)

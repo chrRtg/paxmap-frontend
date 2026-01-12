@@ -2,7 +2,6 @@
 import * as vueRouter from 'vue-router'
 import MapMain from '@/views/viewMapMain.vue'
 import MapSidebar from '@/views/viewMapSidebar.vue'
-import Gallery from '@/views/viewGallery.vue'
 import NotFound from '@/views/viewNotFound.vue'
 import { useUserStore } from '@/stores/userstore'
 import { useStringUtils } from '@/composables/useStringUtils'
@@ -60,7 +59,11 @@ const routes = [
       next({ name: 'Map', params: { lang: userStore.getLanguage } }) // or path: '/target'
     },
   },
-  { path: '/:lang(en|fr|de|es|pl)/gallery', name: 'Gallery', component: Gallery },
+  {
+    path: '/:lang(en|fr|de|es|pl)/gallery',
+    name: 'Gallery',
+    component: () => import('@/views/viewGallery.vue'),
+  },
   {
     path: '/:lang(en|fr|de|es|pl)/imprint',
     name: 'Imprint',

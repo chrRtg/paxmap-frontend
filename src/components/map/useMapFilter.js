@@ -26,6 +26,10 @@ export function useMapFilterComposable() {
     filterForceShowChanged()
   })
 
+  /**
+   * If filterForceShow is changed, show the forced category
+   * @returns void
+   */
   function filterForceShowChanged() {
     if (!filterSetupDone) {
       return
@@ -54,6 +58,10 @@ export function useMapFilterComposable() {
   /**
    * create a flat datastructure to keep the state of the filter,
    * which category is shown/selected and which is hidden on the map
+   *
+   * This method is run only once, if no filterstate is stored in localstorage
+   *
+   * @return Object filterstate
    */
   function buildMapFilterstate() {
     let filterstate = {}
@@ -67,7 +75,12 @@ export function useMapFilterComposable() {
 
       // add categories
       for (const [ckey, cvalue] of Object.entries(sorted_category)) {
-        filterstate[value.slug][cvalue.slug] = true;
+        // if value.slug is one of poi, roleplay, structures, sitesdungeons set them to true as the map default
+        if (['poi', 'roleplay', 'structures', 'sitesdungeons'].includes(value.slug)) {
+          filterstate[value.slug][cvalue.slug] = true;
+        } else {
+          filterstate[value.slug][cvalue.slug] = false;
+        }
       }
 
     }

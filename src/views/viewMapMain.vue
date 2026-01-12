@@ -314,8 +314,8 @@ function checkOldPaxMapVersion() {
 
 .leaflet-marker-icon.marker_icon {
   border-radius: 3rem 3rem;
-  background-color: rgba(200, 200, 255, 0.2);
-  border: 1px solid #0000ff75;
+  background-color: rgba(200, 200, 255, 0.1);
+  border: 1px solid #0000ff30;
 }
 
 .leaflet-marker-icon.marker_ownericon {
