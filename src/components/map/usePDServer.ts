@@ -21,14 +21,6 @@ export function usePDServerComposable() {
 
   let serverlist: ServerAPI[] = []
 
-  onMounted(async () => {
-    if (mapStore.pdServerList.length > 0) return // already loaded
-    const serversList = await loadServerData()
-    if (serversList) {
-      mapStore.pdServerList = serversList
-    }
-  })
-
   const { open, close, patchOptions } = useModal({
     component: ServerModalView,
     attrs: {
@@ -41,6 +33,10 @@ export function usePDServerComposable() {
     },
   })
 
+  /**
+   * Set the selected server in the user store
+   * @param id
+   */
   function pdServerSet(id: number) {
     serverlist = mapStore.pdServerList
     const found = serverlist.filter((serverlist) => serverlist.id === id)
@@ -62,6 +58,10 @@ export function usePDServerComposable() {
     }
   }
 
+  /**
+   * Open the server select modal
+   * @param serverreq
+   */
   function pdServerSelect(serverreq: boolean = false) {
     patchOptions({
       attrs: {
@@ -74,41 +74,6 @@ export function usePDServerComposable() {
       },
     })
     open()
-  }
-
-  /**
-   * Load server data from API
-   * @returns
-   */
-  async function loadServerData(): Promise<ServerAPI[] | null> {
-    try {
-      const response = await fetch(import.meta.env.VITE_API_URL + 'pdservers')
-
-      if (!response.ok) {
-        if (response.status === 404) {
-          console.warn('Server List not found')
-          return null
-        }
-        throw new Error(`Failed to fetch server list: ${response.status}`)
-      }
-
-      if (!response.headers.get('content-type')?.includes('application/json')) {
-        throw new Error('Invalid response format')
-      }
-
-      const data: ServerAPI[] = await response.json()
-
-      return data // Data confirmed received and valid
-    } catch (error) {
-      if (error instanceof TypeError) {
-        console.error('Network error:', error)
-      } else if (error instanceof SyntaxError) {
-        console.error('JSON parse error:', error)
-      } else {
-        console.error('Fetch error:', error)
-      }
-      return null
-    }
   }
 
   return {

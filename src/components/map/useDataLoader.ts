@@ -6,6 +6,7 @@ import { useStringUtils } from '@/composables/useStringUtils'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 import type { PdGalleryCategory } from '@/interfaces/pdgallerycategory'
+import type { ServerAPI } from './usePDServer'
 
 export function useDataLoaderComposable() {
   const mapStore = useMapStore()
@@ -17,6 +18,7 @@ export function useDataLoaderComposable() {
     import.meta.env.VITE_API_URL + 'categories',
     import.meta.env.VITE_API_URL + 'pdlocations',
     import.meta.env.VITE_API_URL + 'pdgallery_categories',
+    import.meta.env.VITE_API_URL + 'pdservers',
   ]
 
   const { results, fetchData } = useMultiFetch(urls)
@@ -57,6 +59,9 @@ export function useDataLoaderComposable() {
       }
       if (fetchedData.value[2]) {
         createGalleryCategoriesLookup(fetchedData.value[2] as unknown as PdGalleryCategory[])
+      }
+      if (fetchedData.value[3]) {
+        mapStore.pdServerList = fetchedData.value[3] as unknown as ServerAPI[]
       }
       // console.log('categorie', toRaw(mapStore.mapCategoriesLookup))
       // console.log('locations', toRaw(mapStore.mapDataFlat))
