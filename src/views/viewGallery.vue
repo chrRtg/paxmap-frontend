@@ -419,7 +419,7 @@ async function loadMoreImages() {
 </script>
 
 <template>
-  <div class="bg-neutral-800 h-screen flex flex-col">
+  <div class="bg-neutral-800 flex flex-col">
     <div id="top-row" class="sticky top-0 z-40 bg-neutral-700 flex items-center gap-2 px-4 py-3">
       <button
         @click="setSearchMode('newest')"
@@ -449,7 +449,7 @@ async function loadMoreImages() {
       <!-- Gallery Section -->
       <div
         :class="selectedGalleryItem ? 'md:w-2/3 w-full' : 'w-full'"
-        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto flex-1 min-h-0 h-[calc(100vh-8rem)]"
+        class="md:transition-none transition-all duration-300 px-4 mr-1 overflow-y-auto flex-1 min-h-0 h-[calc(100vh-9rem)]"
       >
         <div class="w-full pt-5 pb-15">
           <div class="gallery-grid">
