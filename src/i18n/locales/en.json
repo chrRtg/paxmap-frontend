@@ -23,7 +23,7 @@
     "map": "Map",
     "help": "Help",
     "imprint": "Imprint & Privacy Policy",
-    "footertext": "All intellectual property and assets related to {paxlink} Game are reserved by {mainframelink}. This site is fan-made and not affiliated with Pax Dei game or MAINFRAME."
+    "footertext": "This site is fan-made and not affiliated with {paxlink} Game or {mainframelink}."
   },
   "pages": {
     "help": {

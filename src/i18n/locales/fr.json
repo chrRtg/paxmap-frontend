@@ -3,7 +3,7 @@
     "map": "Carte",
     "help": "Aide",
     "imprint": "Mentions & Vie privée",
-    "footertext": "Tous les droits et marques liés au jeu {paxlink} appartiennent à {mainframelink}. Ce site est fait par des fans et n'est pas affilié à Pax Dei ou MAINFRAME."
+    "footertext": "Ce site est créé par des fans et n'est pas affilié au jeu {paxlink} ou à {mainframelink}"
   },
   "mapfilter": {
     "history": "Historique",

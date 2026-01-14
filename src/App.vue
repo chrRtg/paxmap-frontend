@@ -3,12 +3,10 @@ import { onMounted, onUnmounted } from 'vue'
 import { ModalsContainer } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import { useAsideStore } from '@/stores/aside'
-import { useUserStore } from '@/stores/userstore'
 import { useDataLoaderComposable } from '@/components/map/useDataLoader'
 import UserMenu from '@/components/user/viewUserNavigation.vue'
 
 const asideStore = useAsideStore()
-const userStore = useUserStore() // pinia store for user state management
 const { fetchCLFromApi } = useDataLoaderComposable()
 
 const checkSidebarVisibility = () => {
@@ -105,27 +103,34 @@ onUnmounted(() => {
         <p class="mb-0">
           <small>
             <router-link
-              :to="{ name: 'Imprint', params: { lang: userStore.getLanguage } }"
+              :to="{ name: 'Imprint' }"
               class="inline-block py-1 px-1 mr-6 border-b-2 border-transparent font-semibold text-gray-100 hover:border-secondary-300 transition-all"
             >
               {{ $t('nav.imprint') }}
             </router-link>
 
-            <strong>&copy; 2025 by RtgQuack</strong>
+            <strong
+              >&copy; 2026 by
+              <a href="https://discord.gg/qPz5JD4NWG" target="_blank" rel="noopener noreferrer"
+                >RtgQuack</a
+              ></strong
+            >&nbsp;
 
             <i18n-t keypath="nav.footertext">
               <template v-slot:paxlink>
                 <a
-                  href="https://playpaxdei.com/en-us"
+                  href="https://playpaxdei.com/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="text-gray-400 hover:text-gray-100 no-underline hover:underline hover:decoration-primary-500"
                   >Pax Dei
                 </a>
               </template>
               <template v-slot:mainframelink>
                 <a
-                  href="https://themainframe.com/en/"
+                  href="https://themainframe.com/"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="text-gray-400 hover:text-gray-100 no-underline hover:underline hover:decoration-primary-500"
                   >MAINFRAME INDUSTRIES</a
                 >

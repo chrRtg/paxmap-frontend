@@ -82,7 +82,7 @@
     "save": "Ratować"
   },
   "nav": {
-    "footertext": "Cała własność intelektualna i zasoby związane z grą {paxlink} są zastrzeżone przez {mainframelink}. \nTa strona jest stworzona przez fanów i nie jest powiązana z grą Pax Dei ani MAINFRAME.",
+    "footertext": "Ta strona jest dziełem fanów i nie jest powiązana z grą {paxlink} ani z {mainframelink}.",
     "help": "Pomoc",
     "imprint": "Odcisk",
     "map": "Mapa"

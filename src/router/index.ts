@@ -79,7 +79,7 @@ const routes = [
     component: () => import('@/views/viewGallery.vue'),
   },
   {
-    path: '/:lang(en|fr|de|es|pl)/imprint',
+    path: '/imprint',
     name: 'Imprint',
     component: () => import('@/views/viewImprint.vue'),
   },
