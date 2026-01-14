@@ -23,32 +23,7 @@ useHead({
   link: [
     {
       rel: 'canonical',
-      href: `https://map.paxtools.info/${userStore.getLanguage}/imprint`,
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'en-US',
-      href: 'https://map.paxtools.info/en/imprint',
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'de',
-      href: 'https://map.paxtools.info/de/imprint',
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'fr',
-      href: 'https://map.paxtools.info/fr/imprint',
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'es',
-      href: 'https://map.paxtools.info/es/imprint',
-    },
-    {
-      rel: 'alternate',
-      hreflang: 'pl',
-      href: 'https://map.paxtools.info/pl/imprint',
+      href: `https://map.paxtools.info/imprint`,
     },
   ],
   meta: [
@@ -56,14 +31,14 @@ useHead({
     { property: 'og:type', content: 'website' },
     { property: 'og:title', content: pageTitle },
     { property: 'og:description', content: pageDescription },
-    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.jpg` },
+    { property: 'og:image', content: `${window.location.origin}/paxmap-preview.png` },
     { property: 'og:image:height', content: '630' },
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:alt', content: pageTitle },
     { property: 'og:url', content: `${window.location.origin}${route.path}` },
     { name: 'twitter:title', content: pageTitle },
     { name: 'twitter:description', content: pageDescription },
-    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.jpg` },
+    { name: 'twitter:image', content: `${window.location.origin}/paxmap-preview.png` },
     { name: 'twitter:image:alt', content: pageTitle },
     { name: 'twitter:image:width', content: '1200' },
     { name: 'twitter:image:height', content: '630' },
