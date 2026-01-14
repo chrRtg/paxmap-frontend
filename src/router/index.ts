@@ -31,6 +31,20 @@ const routes = [
       return `/${userStore.getLanguage}/map`
     },
   },
+  {
+    path: '/gallery',
+    redirect: () => {
+      const userStore = useUserStore()
+      return `/${userStore.getLanguage}/gallery`
+    },
+  },
+  {
+    path: '/help',
+    redirect: () => {
+      const userStore = useUserStore()
+      return `/${userStore.getLanguage}/help`
+    },
+  },
 
   {
     path: '/:lang(en|fr|de|es|pl)/map/:id(\\d+)?',
