@@ -14,7 +14,7 @@ export const useUserStore = defineStore('userStore', {
       "name": "",
       "maps": {}
     }, localStorage, { mergeDefaults: true }),
-    atok: useStorage('atok', '', sessionStorage),
+    loginPending: useStorage('loginpending', false, sessionStorage), // set when returning from the login
     username: useStorage('username', ''),
     user: useStorage('user', {}),
     permissions: useStorage('permissions', {}),
@@ -48,8 +48,15 @@ export const useUserStore = defineStore('userStore', {
     setMapHistoryMap(mapname, mapdata) {
       this.maphistory.maps[mapname] = mapdata
     },
-    setAtok(atok) {
-      this.atok = atok
+    setLoginPending(loginPending) {
+      this.loginPending = loginPending
+    },
+    clearUser() {
+      this.username = ''
+      this.user = {}
+      this.permissions = {}
+      this.roles = []
+      this.guild = []
     },
     setUserName(username) {
       this.username = username
@@ -88,7 +95,6 @@ export const useUserStore = defineStore('userStore', {
     getMapHistoryMap: (state) => {
       return state.maphistory.maps[state.maphistory.name] || ''
     },
-    getAtok: (state) => state.atok,
     getUser: (state) => state.user,
     getPermissions: (state) => state.permissions,
     getRoles: (state) => state.roles,

@@ -1,72 +1,51 @@
-import { watch, computed, onMounted } from 'vue'
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/userstore'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
+import { apiFetch } from '@/lib/api'
 
 export function useUserRegisterComposable() {
   const userStore = useUserStore()
+  const router = useRouter()
   const { t } = useI18n()
 
-  // if atok changes, refetch profile
-  const sAtok = computed(() => userStore.atok)
-  watch(sAtok, () => {
-    handleLoginStage()
+  onMounted(async () => {
+    // the /dclogin route marks the return from the login while the router starts
+    await router.isReady()
+    const justLoggedIn = userStore.loginPending
+    userStore.setLoginPending(false)
+    await fetchUserProfile(justLoggedIn)
   })
 
-  onMounted(() => {
-    // Your code here, runs when component is "loaded" (mounted)
-    if (!userStore.getAtok || userStore.getAtok.length === 0) {
-      clearUser()
-    }
-  })
-
-  function handleLoginStage() {
-    if (userStore.getAtok && userStore.getAtok.length > 0) {
-      // fetch user profile if token exists
-      fetchUserProfile()
-    } else {
-      clearUser()
-    } // Placeholder for any actions needed during login stage
-  }
-
-  function clearUser() {
-    userStore.setAtok('')
-    userStore.setUserName('')
-    userStore.setUser({})
-    userStore.setPermissions({})
-    userStore.setRoles([])
-    userStore.setGuild([])
-  }
-
-  async function fetchUserProfile() {
+  /**
+   * Ask the API who we are. The user data in the store survives reloads, the
+   * session may not, so this runs on every start of the app.
+   * @param justLoggedIn greet the user and report if the login did not work
+   */
+  async function fetchUserProfile(justLoggedIn = false) {
     try {
-      const response = await fetch(import.meta.env.VITE_API_URL + 'profile', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          Authorization: 'Bearer ' + userStore.getAtok,
-        },
-      })
+      const response = await apiFetch(import.meta.env.VITE_API_URL + 'profile')
+      if (response.status === 401 && !justLoggedIn) {
+        return // just a visitor, apiFetch has cleared the user
+      }
       if (!response.ok) {
         const errData = await response.json()
         toast.error(t('user.fetch_profile_failed', { msg: errData.message || '' }), {
           autoClose: 10000,
         })
         console.error('Fetch Profile failed:', errData)
-        clearUser()
         return
       }
-      const profileResponse = await response.json()
-      // handle success (store token, redirect, etc.)
-      handleProfileResponse(profileResponse)
-      toast.success(t('user.welcome'))
-      visibilityToast()
+      handleProfileResponse(await response.json())
+      if (justLoggedIn) {
+        toast.success(t('user.welcome'))
+        visibilityToast()
+      }
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : String(err)
       toast.error(t('user.fetch_profile_failed', { msg: errorMsg }), { autoClose: 10000 })
       console.error(err)
-      clearUser()
     }
   }
   interface ProfileResponse {
@@ -81,8 +60,19 @@ export function useUserRegisterComposable() {
     userStore.setRoles(profileResponse.roles)
   }
 
-  function logout() {
-    clearUser()
+  async function logout() {
+    try {
+      const response = await apiFetch(import.meta.env.VITE_API_URL + 'logout', { method: 'POST' })
+      if (!response.ok && response.status !== 401) {
+        throw new Error(String(response.status))
+      }
+    } catch (err) {
+      // do not pretend to be logged out while the session is still alive
+      const errorMsg = err instanceof Error ? err.message : String(err)
+      toast.error(t('user.logout_failed', { msg: errorMsg }), { autoClose: 10000 })
+      return
+    }
+    userStore.clearUser()
     window.location.reload() // simple reload to reset all states and map
   }
 

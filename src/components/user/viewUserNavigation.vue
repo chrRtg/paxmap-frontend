@@ -45,8 +45,8 @@ const { open, close } = useModal({
   attrs: {
     onDclogin(val) {
       if (val) {
-        // logut curren user first
-        logout()
+        // forget the current user, the login replaces the session
+        userStore.clearUser()
         window.location.href = import.meta.env.VITE_API_URL + 'auth/discord'
       }
       close()

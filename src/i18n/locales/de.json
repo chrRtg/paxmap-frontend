@@ -12,6 +12,7 @@
     "searchtext": "Kategorie- oder Standort-ID"
   },
   "user": {
+    "logout_failed": "Abmelden fehlgeschlagen: {msg}",
     "unknown_error": "Es ist ein unbekannter Fehler aufgetreten",
     "welcome": "Willkommen, du bist eingeloggt!",
     "fetch_profile_failed": "Profil abrufen fehlgeschlagen: {msg}",

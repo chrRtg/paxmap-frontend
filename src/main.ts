@@ -37,4 +37,5 @@ app.use(Vue3Toastify, {
   newestOnTop: true,
   clearOnUrlChange: true,
 } as ToastContainerOptions)
+sessionStorage.removeItem('atok') // left over from the former token login
 app.mount('#app')

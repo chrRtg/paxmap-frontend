@@ -117,6 +117,7 @@
     "title_req": "Se requiere servidor Pax Dei"
   },
   "user": {
+    "logout_failed": "Error al cerrar sesión: {msg}",
     "config_title": "configura tu experiencia PaxmaP",
     "fetch_profile_failed": "Error al recuperar perfil: {msg}",
     "markervisibility_all": "Ves todos los marcadores, no seleccionaste restricciones.",

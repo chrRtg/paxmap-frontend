@@ -4,7 +4,6 @@ import MapMain from '@/views/viewMapMain.vue'
 import MapSidebar from '@/views/viewMapSidebar.vue'
 import NotFound from '@/views/viewNotFound.vue'
 import { useUserStore } from '@/stores/userstore'
-import { useStringUtils } from '@/composables/useStringUtils'
 import i18n from '@/i18n'
 
 const routes = [
@@ -58,13 +57,10 @@ const routes = [
     path: '/dclogin',
     name: 'dclogin',
     children: [],
-    beforeEnter: (to: vueRouter.RouteLocationNormalized) => {
+    beforeEnter: () => {
+      // back from the Discord login, the session cookie is set
       const userStore = useUserStore()
-      const { rot13 } = useStringUtils()
-      const atok: string = (to.query.dcid as string) || ''
-      if (atok) {
-        userStore.setAtok(rot13(atok))
-      }
+      userStore.setLoginPending(true)
       // console.log('dclogin, redirect to /' + userStore.getLanguage + '/map')
       return { name: 'Map', params: { lang: userStore.getLanguage } } // or path: '/target'
     },

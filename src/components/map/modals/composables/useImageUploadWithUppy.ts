@@ -1,10 +1,10 @@
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
+import { getXsrfToken, refreshCsrfCookie } from '@/lib/api'
 import Uppy from '@uppy/core'
 import XHRUpload from '@uppy/xhr-upload'
 import type { UppyFile } from '@uppy/core'
 import { toast } from 'vue3-toastify'
 import { cropImageToRatio } from './useImageCrop'
-import { useUserStore } from '@/stores/userstore'
 import i18n from '@/i18n'
 
 export type Meta = Record<string, unknown>
@@ -24,9 +24,8 @@ function ensureOriginalStored(file: UppyFile<Meta, Body>) {
 }
 
 export function useImageUploadWithUppy() {
-  const userStore = useUserStore()
-  const uppy = computed(() =>
-    new Uppy<Meta, Body>({
+  const uppy = computed(() => {
+    const instance = new Uppy<Meta, Body>({
       debug: false, // enable internal console debug
       restrictions: {
         maxNumberOfFiles: MAX_FILES,
@@ -39,11 +38,16 @@ export function useImageUploadWithUppy() {
       formData: true,
       fieldName: 'file',
       bundle: false,
-      headers: {
-        authorization: `Bearer ${userStore.atok}`,
-      },
-    }),
-  )
+      withCredentials: true, // send the session cookie
+      headers: () => ({
+        Accept: 'application/json',
+        'X-XSRF-TOKEN': getXsrfToken(),
+      }),
+    })
+    // XHRUpload does not go through apiFetch, so get a current token beforehand
+    instance.addPreProcessor(() => refreshCsrfCookie())
+    return instance
+  })
 
   const files = ref<UppyFile<Meta, Body>[]>([])
 

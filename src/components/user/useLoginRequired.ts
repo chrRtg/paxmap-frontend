@@ -12,8 +12,7 @@ export function useLoginRequiredModal() {
       attrs: {
         onDclogin(val?: boolean) {
           if (val) {
-            // logut curren user first
-            logout()
+            userStore.clearUser()
             // the page is left now; closing the modal here would run onClosed and
             // forget the location to return to after the login
             window.location.href = import.meta.env.VITE_API_URL + 'auth/discord'
@@ -27,20 +26,6 @@ export function useLoginRequiredModal() {
     })
 
     open()
-  }
-
-  function logout() {
-    clearUser()
-    window.location.reload() // simple reload to reset all states and map
-  }
-
-  function clearUser() {
-    userStore.setAtok('')
-    userStore.setUserName('')
-    userStore.setUser({})
-    userStore.setPermissions({})
-    userStore.setRoles([])
-    userStore.setGuild([])
   }
 
   return { openLoginRequiredModal }

@@ -12,6 +12,7 @@
     "searchtext": "ID de catégorie ou de lieu"
   },
   "user": {
+    "logout_failed": "Échec de la déconnexion : {msg}",
     "unknown_error": "Oups, une erreur inconnue est survenue",
     "welcome": "Bienvenue, tu es connecté !",
     "fetch_profile_failed": "Impossible de récupérer le profil : {msg}",

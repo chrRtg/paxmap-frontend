@@ -39,18 +39,6 @@ export function useStringUtils() {
   }
 
   /**
-   * ROT13 decoder
-   * @param input string
-   * @returns decoded string
-   */
-  function rot13(input: string): string {
-    return input.replace(/[a-zA-Z]/g, (char) => {
-      const base = char <= 'Z' ? 65 : 97
-      return String.fromCharCode(((char.charCodeAt(0) - base + 13) % 26) + base)
-    })
-  }
-
-  /**
    * Function that takes a string and returns a string containing the first letter and,
    * if it exists, the first capital letter after the first character.
    * The result will be 1 or 2 characters long.
@@ -66,5 +54,5 @@ export function useStringUtils() {
     return nextCapital ? first + nextCapital[0] : first
   }
 
-  return { uuidv4, reduceString, rot13, getFirstAndNextCapital }
+  return { uuidv4, reduceString, getFirstAndNextCapital }
 }

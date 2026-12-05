@@ -90,6 +90,7 @@
     }
   },
   "user": {
+    "logout_failed": "Logout failed: {msg}",
     "unknown_error": "Unknown error occurred",
     "fetch_profile_failed": "Fetch Profile failed: {msg}",
     "welcome": "Welcome, you're logged in!",

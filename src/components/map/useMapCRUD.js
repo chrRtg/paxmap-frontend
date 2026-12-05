@@ -1,4 +1,5 @@
 import { useMapStore } from '@/stores/mapstore'
+import { apiFetch } from '@/lib/api'
 import { useUserStore } from '@/stores/userstore'
 import { useMapHistoryComposable } from '@/components/map/useMapHistory'
 import { toast } from 'vue3-toastify'
@@ -42,15 +43,13 @@ export function useMapCRUDComposable() {
       method: "POST",
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${userStore.atok}`,
-        'Accept': 'application/json',
       },
       body: raw,
       redirect: "follow"
     };
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations`, requestOptions);
+      const response = await apiFetch(`${import.meta.env.VITE_API_URL}pdlocations`, requestOptions);
       if (!response.ok) {
         toast.error(t('mapedit.error.http_create_err', { msg: response.status }), { "autoClose": 10000 })
       }
@@ -97,15 +96,13 @@ export function useMapCRUDComposable() {
       method: "PUT",
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${userStore.atok}`,
-        'Accept': 'application/json',
       },
       body: raw,
       redirect: "follow"
     };
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
+      const response = await apiFetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
       if (!response.ok) {
         toast.error(t('mapedit.error.http_update_err', { msg: response.status }), { "autoClose": 10000 })
       }
@@ -130,14 +127,12 @@ export function useMapCRUDComposable() {
       method: "GET",
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${userStore.atok}`,
-        'Accept': 'application/json',
       },
       redirect: "follow"
     };
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations?l=${loc_id}`, requestOptions);
+      const response = await apiFetch(`${import.meta.env.VITE_API_URL}pdlocations?l=${loc_id}`, requestOptions);
       if (!response.ok) {
         toast.error(t('mapedit.error.http_fetch_err', { msg: response.status }), { "autoClose": 10000 })
         return;
@@ -177,14 +172,12 @@ export function useMapCRUDComposable() {
       method: "DELETE",
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${userStore.atok}`,
-        'Accept': 'application/json',
       },
       redirect: "follow"
     };
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
+      const response = await apiFetch(`${import.meta.env.VITE_API_URL}pdlocations/${location.pd_id}`, requestOptions);
       if (!response.ok) {
         toast.error(t('mapedit.error.http_delete_err', { msg: response.status }), { "autoClose": 10000 })
       }

@@ -117,6 +117,7 @@
     "title_req": "Wymagany serwer Pax Dei"
   },
   "user": {
+    "logout_failed": "Wylogowanie nie powiodło się: {msg}",
     "config_title": "skonfiguruj swoje doświadczenie PaxmaP",
     "fetch_profile_failed": "Pobranie profilu nie powiodło się: {msg}",
     "markervisibility_all": "Widzisz wszystkie znaczniki, nie wybrałeś żadnych ograniczeń.",

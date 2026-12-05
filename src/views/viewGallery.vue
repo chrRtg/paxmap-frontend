@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { apiFetch } from '@/lib/api'
 import { ref, watch, onMounted, onActivated, computed } from 'vue'
 import { useAsideStore } from '@/stores/aside'
 import { useUserStore } from '@/stores/userstore'
@@ -155,13 +156,7 @@ async function loadGalleryImagesFromAPI(offset: number = 0): Promise<PdGalleryAP
     filterCategory.value ? `&filterpiccategory=${filterCategory.value}` : ''
   }`
   try {
-    const response = await fetch(`${apiUrl}`, {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        Authorization: `Bearer ${userStore.atok}`, // if logged in, resolve the userID  on the backend
-      },
-    })
+    const response = await apiFetch(apiUrl) // includes the own votes if logged in
 
     if (!response.ok) {
       if (response.status === 404) {
@@ -266,16 +261,9 @@ async function voteImageToAPI(
   // Placeholder for voting logic
 
   try {
-    const response = await fetch(
+    const response = await apiFetch(
       `${import.meta.env.VITE_API_URL}pdgalleryvote/vote/${pdlocation_id}/${vote}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${userStore.atok}`,
-          Accept: 'application/json',
-        },
-      },
+      { method: 'POST' },
     )
 
     if (!response.ok) {

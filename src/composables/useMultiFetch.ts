@@ -1,6 +1,6 @@
 // composables/useMultiFetch.ts
 import { ref } from 'vue'
-import { useUserStore } from '@/stores/userstore'
+import { apiFetch } from '@/lib/api'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 
@@ -11,7 +11,6 @@ export interface ApiResult {
 }
 
 export function useMultiFetch(urls: string[]) {
-  const userStore = useUserStore()
   const results = ref<ApiResult[]>([])
   const loading = ref<boolean>(false)
   const { t } = useI18n()
@@ -23,11 +22,7 @@ export function useMultiFetch(urls: string[]) {
     try {
       const settled = await Promise.allSettled(
         urls.map((url) =>
-          fetch(url, {
-            headers: {
-              Authorization: `Bearer ${userStore.getAtok}`, // to add user relevant info to pdlocation entries
-            },
-          }).then((r) => (r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`))),
+          apiFetch(url).then((r) => (r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`))),
         ),
       )
 
