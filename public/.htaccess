@@ -1,19 +1,7 @@
-<IfModule mod_headers.c>
-    RequestHeader set X-Prerender-Token "tRyKBsU6LFA7WMTM2I6W"
-    RequestHeader set X-Prerender-Version "prerender-apache@2.0.0"
-</IfModule>
+# Apache configuration of the map. Vite copies this file into every build.
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-
-  # Detect known bots/crawlers by User-Agent
-  #RewriteCond %{HTTP_USER_AGENT} googlebot|bingbot|yandex|baiduspider|facebookexternalhit|twitterbot|rogerbot|linkedinbot|embedly|quora\ link\ preview|showyoubot|outbrain|pinterest\/0\.|pinterestbot|slackbot|vkShare|W3C_Validator|whatsapp|redditbot|applebot|flipboard|tumblr|bitlybot|skypeuripreview|nuzzel|discordbot|google\ page\ speed|qwantify|bitrix\ link\ preview|xing-contenttabreceiver|google-inspectiontool|chrome-lighthouse|telegrambot|Perplexity|OAI-SearchBot|ChatGPT|GPTBot|ClaudeBot|Amazonbot [NC]
-  # Exclude requests for any existing file real files and directories
-  #RewriteCond %{REQUEST_FILENAME} !-f
-  #RewriteCond %{REQUEST_FILENAME} !-d
-  # Proxy all SPA routes for bots to Prerender.io
-  #RewriteRule ^(.*)$ http://service.prerender.io/%{REQUEST_SCHEME}://%{HTTP_HOST}/$1 [P,L]
-
   # Dont rewrite files or directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -21,4 +9,20 @@
 
   # Redirect everything else to index.html
   RewriteRule ^ index.html [L]
+</IfModule>
+
+# Security headers. The URLs have to match .env.production.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+
+  # Enforced right away: nobody may frame the map, no plugins, no foreign <base>
+  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+
+  # The complete policy only reports to the browser console for now. Once normal
+  # use shows no violations: delete the line above, rename this header to
+  # Content-Security-Policy and add "frame-ancestors 'none'" to it.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.paxtools.info https://cdn.discordapp.com; font-src 'self' data:; connect-src 'self' https://api.paxtools.info https://api.iconify.design; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>
