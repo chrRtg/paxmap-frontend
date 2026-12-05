@@ -8,6 +8,7 @@ import { useHead } from '@unhead/vue'
 import ViewDetailPanel from '@/components/gallery/ui/viewDetailPanel.vue'
 import GalleryVoteButtons from '@/components/gallery/ui/GalleryVoteButtons.vue'
 import { compute } from 'compute-scroll-into-view'
+import { boundary, onlyIfNeeded } from 'compute-scroll-into-view/middleware'
 import { useI18n } from 'vue-i18n'
 import { Icon } from '@iconify/vue'
 
@@ -310,10 +311,9 @@ async function voteImageToAPI(
 function scrollElementIntoView(element: HTMLElement, container: HTMLElement) {
   const scrollToElement = () => {
     const actions = compute(element, {
-      scrollMode: 'if-needed',
       block: 'center',
       inline: 'nearest',
-      boundary: container,
+      middleware: [boundary(container), onlyIfNeeded()],
     })
     const containerAction = actions.find((a) => a.el === container)
     if (containerAction) {

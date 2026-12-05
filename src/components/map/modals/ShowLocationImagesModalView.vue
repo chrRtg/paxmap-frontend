@@ -8,7 +8,7 @@ import lightGallery from 'lightgallery'
 import lgThumbnail from 'lightgallery/plugins/thumbnail'
 import lgZoom from 'lightgallery/plugins/zoom'
 import lgFullscreen from 'lightgallery/plugins/fullscreen'
-import type { LightGallery } from 'lightgallery/lightgallery'
+import type { LightGallery } from 'lightgallery'
 import type { PdGalleryItem } from '@/interfaces/pdgallery'
 
 // Styles

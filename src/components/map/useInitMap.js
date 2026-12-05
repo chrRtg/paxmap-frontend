@@ -11,7 +11,7 @@ import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 
 import * as L from 'leaflet'
-import 'leaflet.fullscreen'
+import { FullScreen } from 'leaflet.fullscreen'
 import '@chrRtg/L.switchBasemap/src/L.switchBasemap.js'
 import 'leaflet-control-resetview'
 
@@ -99,7 +99,7 @@ export function useInitMapComposable() {
     }).setView([1, 1], 2)
 
     // Add fullscreen control after map initialization
-    L.control.fullscreen({ position: 'topleft' }).addTo(initialMap)
+    new FullScreen({ position: 'topleft' }).addTo(initialMap)
 
     const basemaps = [
       {

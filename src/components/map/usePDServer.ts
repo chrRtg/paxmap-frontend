@@ -1,4 +1,4 @@
-import { onMounted } from 'vue'
+import { onMounted, reactive } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
 import { useModal } from 'vue-final-modal'
@@ -21,16 +21,20 @@ export function usePDServerComposable() {
 
   let serverlist: ServerAPI[] = []
 
-  const { open, close, patchOptions } = useModal({
+  const modalState = reactive({
+    serverlist: [] as { id: string; name: string; region: string }[],
+    serverreq: false,
+  })
+
+  const { open, close } = useModal({
     component: ServerModalView,
-    attrs: {
-      serverlist: [],
-      serverreq: false,
+    attrs: () => ({
+      ...modalState,
       onSelectedserver(sid: string) {
         pdServerSet(Number(sid))
         close()
       },
-    },
+    }),
   })
 
   /**
@@ -63,16 +67,12 @@ export function usePDServerComposable() {
    * @param serverreq
    */
   function pdServerSelect(serverreq: boolean = false) {
-    patchOptions({
-      attrs: {
-        serverlist: mapStore.pdServerList.map((server) => ({
-          id: server.id.toString(),
-          name: server.name,
-          region: server.region,
-        })),
-        serverreq: serverreq,
-      },
-    })
+    modalState.serverlist = mapStore.pdServerList.map((server) => ({
+      id: server.id.toString(),
+      name: server.name,
+      region: server.region,
+    }))
+    modalState.serverreq = serverreq
     open()
   }
 

@@ -21,7 +21,7 @@ const { hasPermission, isOwnerOfLocation, isMarkerLocation } = useUserPermission
 const { getFirstMapHistoryEntry } = useMapHistoryComposable()
 
 import 'leaflet/dist/leaflet.css'
-import 'leaflet.fullscreen/Control.FullScreen.css'
+import 'leaflet.fullscreen/dist/Control.FullScreen.css'
 import '@chrRtg/L.switchBasemap/src/L.switchBasemap.css'
 import 'leaflet-control-resetview/src/L.Control.ResetView.css'
 

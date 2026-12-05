@@ -1,14 +1,14 @@
+import { reactive } from 'vue'
 import { useModal } from 'vue-final-modal'
 import LocationImagesModalView from '@/components/map/modals/ShowLocationImagesModalView.vue'
 
 export function useLocationImageViewComposable() {
 
-  const { open, patchOptions } = useModal({
+  const modalState = reactive({ location_id: 0, location_images: [] })
+
+  const { open } = useModal({
     component: LocationImagesModalView,
-    attrs: {
-      location_id: 0,
-      location_images: [],
-    },
+    attrs: () => ({ ...modalState }),
   })
 
   /**
@@ -16,7 +16,7 @@ export function useLocationImageViewComposable() {
    * @param {*} data
    */
   function handleFetchLocationImagesResponse(data) {
-    patchOptions({ attrs: { location_images: data } })
+    modalState.location_images = data
     console.log('Fetched location images:', data)
   }
 
@@ -35,7 +35,7 @@ export function useLocationImageViewComposable() {
       handleFetchLocationImagesResponse(apiResult.data)
     } catch (error) {
       console.error('Error fetching location images:', error)
-      patchOptions({ attrs: { location_images: [] } })
+      modalState.location_images = []
     }
   }
 
@@ -45,7 +45,7 @@ export function useLocationImageViewComposable() {
    */
   function showLocationImages(location_id) {
     fetchLocationImages(location_id)
-    patchOptions({ attrs: { location_id: location_id } })
+    modalState.location_id = location_id
     open()
   }
 

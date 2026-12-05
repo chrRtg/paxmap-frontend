@@ -22,6 +22,9 @@ const props = defineProps<{
   locationPdId?: number
 }>()
 
+// two root nodes: forward the listeners useModal() adds to the modal itself
+defineOptions({ inheritAttrs: false })
+
 const emit = defineEmits<{
   'update:modelValue': [val: boolean]
   close: []
@@ -178,6 +181,7 @@ function getCategoryNameByLocationId(locId: number | undefined) {
 
 <template>
   <VueFinalModal
+    v-bind="$attrs"
     class="flex justify-center items-center"
     :model-value="props.modelValue"
     :display-directive="props.displayDirective"

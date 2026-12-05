@@ -1,3 +1,4 @@
+import { reactive } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useModal } from 'vue-final-modal'
 import guildModalView from '@/components/map/modals/SelectGuildModalView.vue'
@@ -7,15 +8,17 @@ export function useGuildComposable() {
 
   let guildlist = {}
 
-  const { open, close, patchOptions } = useModal({
+  const modalState = reactive({ guildlist: [] })
+
+  const { open, close } = useModal({
     component: guildModalView,
-    attrs: {
-      guildlist: {},
+    attrs: () => ({
+      ...modalState,
       onSelectedguild(sid) {
         guildSet(sid)
         close()
       },
-    },
+    }),
   })
 
   function guildSet(id) {
@@ -31,7 +34,7 @@ export function useGuildComposable() {
 
   function guildSelect() {
     guildlist = JSON.parse(userStore.getUser.guild_list);
-    patchOptions({ attrs: { guildlist: guildlist } })
+    modalState.guildlist = guildlist
     open()
   }
 
