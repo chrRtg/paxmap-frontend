@@ -3,11 +3,6 @@ import { useUserStore } from '@/stores/userstore'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 
-export type FormData = {
-  username: string
-  password: string
-}
-
 export function useUserRegisterComposable() {
   const userStore = useUserStore()
   const { t } = useI18n()
@@ -32,53 +27,6 @@ export function useUserRegisterComposable() {
     } else {
       clearUser()
     } // Placeholder for any actions needed during login stage
-  }
-
-  async function login(formData: FormData) {
-    clearUser() // clear previous state
-    try {
-      const response = await fetch(import.meta.env.VITE_API_URL + 'login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.username,
-          password: formData.password,
-        }),
-        // credentials: 'include', // include if using cookie/session auth
-      })
-      if (!response.ok) {
-        const errData = await response.json()
-        console.error('Login failed:', errData)
-        const errorMsg = t('user.login_failed', {
-          msg: errData.message || t('user.unknown_error'),
-        })
-        toast.error(errorMsg, { autoClose: 10000 })
-        clearUser()
-        // errorMessage.value = errData.message || 'Login failed.'
-        return
-      }
-      const loginData = await response.json()
-      // handle success (store token, redirect, etc.)
-      handleLoginResponse(loginData)
-      //fetchUserProfile() ATOK watch will call it anyhow
-    } catch (err) {
-      console.error('Fetch Profile failed: ', err)
-      const errorMsg = err instanceof Error ? err.message : String(err)
-      toast.error(t('user.fetch_profile_failed', { msg: errorMsg }), { autoClose: 10000 })
-      clearUser()
-    }
-  }
-
-  interface LoginResponse {
-    data: {
-      token: string
-      name: string
-    }
-  }
-
-  function handleLoginResponse(loginData: LoginResponse) {
-    userStore.setAtok(loginData.data.token)
-    userStore.setUserName(loginData.data.name)
   }
 
   function clearUser() {
@@ -156,7 +104,6 @@ export function useUserRegisterComposable() {
   }
 
   return {
-    login,
     logout,
     fetchUserProfile,
   }

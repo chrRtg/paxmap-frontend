@@ -1,29 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import { VueFinalModal } from 'vue-final-modal'
 
-export type FormData = {
-  username: string
-  password: string
-}
-
-const loginusername = ref('')
-const loginpassword = ref('')
-
 const emit = defineEmits<{
-  submit: [formData: FormData]
   dclogin: [val: boolean]
   'update:modelValue': [val: boolean]
 }>()
-
-function login() {
-  const values = {
-    username: loginusername.value,
-    password: loginpassword.value,
-  }
-  emit('submit', values)
-}
 </script>
 
 <template>
@@ -58,42 +40,6 @@ function login() {
             }}
           </button>
         </div>
-
-        <div class="flex w-full items-center gap-2 py-6 text-sm text-slate-400">
-          <div class="h-px w-full bg-slate-500"></div>
-          OR
-          <div class="h-px w-full bg-slate-500"></div>
-        </div>
-
-        <form class="w-full" @submit.prevent="login">
-          <label for="loginusername" class="sr-only">{{ $t('login.username') }}</label>
-          <input
-            v-model="loginusername"
-            name="loginusername"
-            type="text"
-            autocomplete="username"
-            required="true"
-            class="w-full px-2 mb-2 p-1 text-white bg-secondary-900/50 focus:outline-none focus:ring-1 focus:ring-secondary-500"
-            :placeholder="$t('login.username')"
-          />
-          <label for="loginpassword" class="sr-only">{{ $t('login.password') }}</label>
-          <input
-            v-model="loginpassword"
-            name="loginpassword"
-            type="password"
-            autocomplete="current-password"
-            required="true"
-            class="w-full px-2 py-1 text-white bg-secondary-900/50 focus:outline-none focus:ring-1 focus:ring-secondary-500"
-            :placeholder="$t('login.password')"
-          />
-
-          <button
-            type="submit"
-            class="inline-flex w-full items-center justify-center rounded-lg bg-primary-600 hover:bg-primary-700 p-2 py-3 mt-6 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-black focus:ring-offset-1 disabled:bg-gray-400"
-          >
-            {{ $t('login.submit') }}
-          </button>
-        </form>
       </div>
     </div>
   </VueFinalModal>

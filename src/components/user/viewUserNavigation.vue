@@ -11,7 +11,7 @@ import { useStringUtils } from '@/composables/useStringUtils'
 import { Icon } from '@iconify/vue'
 
 const { getFirstAndNextCapital } = useStringUtils()
-const { login, logout } = useUserRegisterComposable()
+const { logout } = useUserRegisterComposable()
 const { pdServerSelect } = usePDServerComposable()
 const { langSelect, getLanguageName } = useLanguageComposable()
 const { guildSelect } = useGuildComposable()
@@ -40,18 +40,9 @@ watch(
 )
 
 // ### Login Modal
-export type FormData = {
-  username: string
-  password: string
-}
-
 const { open, close } = useModal({
   component: LoginModalView,
   attrs: {
-    onSubmit(formData) {
-      login(formData)
-      close()
-    },
     onDclogin(val) {
       if (val) {
         // logut curren user first
