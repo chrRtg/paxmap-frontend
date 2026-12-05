@@ -46,7 +46,7 @@ defineProps({
  * Otherwise open login-required modal.
  */
 function onAddLocationClick(groupSlug, categorySlug, ltype) {
-  if (userStore.user?.id && ((userCanCreate.value && ltype === 'location') || userIsAdmin)) {
+  if (userStore.user?.id && ((userCanCreate.value && ltype === 'location') || userIsAdmin.value)) {
     mapStore.fireLocationCreateTrigger(groupSlug, categorySlug)
   } else {
     openLoginRequiredModal()
