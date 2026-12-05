@@ -14,9 +14,10 @@ export function useLoginRequiredModal() {
           if (val) {
             // logut curren user first
             logout()
+            // the page is left now; closing the modal here would run onClosed and
+            // forget the location to return to after the login
             window.location.href = import.meta.env.VITE_API_URL + 'auth/discord'
           }
-          close()
         },
         onClosed: () => {
           userStore.setDirectlocation(null)
