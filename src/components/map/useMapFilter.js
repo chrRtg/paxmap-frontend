@@ -44,14 +44,23 @@ export function useMapFilterComposable() {
   }
 
   /**
-   * If a filterstate is stored in localstorage, use it. Otherwise create a new one.
+   * Create the filterstate for all current categories and apply the user's choices
+   * stored in localstorage. Categories added since the last visit get their default,
+   * removed categories are dropped.
    */
   function setupFilterstate() {
-    if (userStore.getFilterState && Object.keys(userStore.getFilterState).length > 0) {
-      mapStore.setFilterState(userStore.getFilterState)
-    } else {
-      mapStore.setFilterState(buildMapFilterstate())
+    const filterstate = buildMapFilterstate()
+    const stored = userStore.getFilterState || {}
+
+    for (const [groupSlug, categories] of Object.entries(filterstate)) {
+      for (const categorySlug of Object.keys(categories)) {
+        if (stored[groupSlug]?.[categorySlug] !== undefined) {
+          categories[categorySlug] = stored[groupSlug][categorySlug]
+        }
+      }
     }
+
+    mapStore.setFilterState(filterstate)
     filterSetupDone = true
   }
 
@@ -59,7 +68,7 @@ export function useMapFilterComposable() {
    * create a flat datastructure to keep the state of the filter,
    * which category is shown/selected and which is hidden on the map
    *
-   * This method is run only once, if no filterstate is stored in localstorage
+   * These are the defaults, see setupFilterstate() for the user's stored choices
    *
    * @return Object filterstate
    */
