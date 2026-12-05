@@ -25,6 +25,8 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Project Setup
 
+Requires Node.js 24 LTS (or 22.22.2+, 26+).
+
 ```sh
 npm install
 ```
