@@ -275,6 +275,7 @@ function unMountWhileEditEvents() {
         :placeholder="$t('mapedit.textbox_placeholder')"
         class="w-full text-sm p-1 text-white bg-secondary-900/60 focus:outline-none focus:ring-1 focus:ring-secondary-500"
         rows="3"
+        maxlength="255"
       />
       <div class="flex items-center">
         <a
