@@ -10,7 +10,9 @@ import { useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 
-import * as L from 'leaflet'
+// default import: plugins such as L.switchBasemap add members to this object later,
+// which a namespace import does not show in the production build
+import L from 'leaflet'
 import { FullScreen } from 'leaflet.fullscreen'
 import '@chrRtg/L.switchBasemap/src/L.switchBasemap.js'
 import 'leaflet-control-resetview'
