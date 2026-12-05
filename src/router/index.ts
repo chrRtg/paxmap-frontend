@@ -58,11 +58,7 @@ const routes = [
     path: '/dclogin',
     name: 'dclogin',
     children: [],
-    beforeEnter: (
-      to: vueRouter.RouteLocationNormalized,
-      from: vueRouter.RouteLocationNormalized,
-      next: vueRouter.NavigationGuardNext,
-    ) => {
+    beforeEnter: (to: vueRouter.RouteLocationNormalized) => {
       const userStore = useUserStore()
       const { rot13 } = useStringUtils()
       const atok: string = (to.query.dcid as string) || ''
@@ -70,7 +66,7 @@ const routes = [
         userStore.setAtok(rot13(atok))
       }
       // console.log('dclogin, redirect to /' + userStore.getLanguage + '/map')
-      next({ name: 'Map', params: { lang: userStore.getLanguage } }) // or path: '/target'
+      return { name: 'Map', params: { lang: userStore.getLanguage } } // or path: '/target'
     },
   },
   {
@@ -97,7 +93,7 @@ const router = vueRouter.createRouter({
 })
 
 // Global guard: normalize URL
-router.beforeEach((to, from, next) => {
+router.beforeEach((to) => {
   let path = to.path // ignore query string for canonical
 
   // Remove trailing slash (except root '/')
@@ -117,9 +113,7 @@ router.beforeEach((to, from, next) => {
   }
 
   if (normalized !== to.path) {
-    next({ path: normalized, query: to.query, hash: to.hash })
-  } else {
-    next()
+    return { path: normalized, query: to.query, hash: to.hash }
   }
 })
 
