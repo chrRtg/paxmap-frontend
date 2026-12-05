@@ -13,7 +13,7 @@
     "delete": "Delete",
     "info": {
       "loc_not_found": "Location ID {msg} not found",
-      "loc_switched": "PaxMap  switched to Server &laquo;{msg}&raquo; to show your requested specific location"
+      "loc_switched": "PaxMap  switched to Server «{msg}» to show your requested specific location"
     },
     "error": {
       "title": "Error"
@@ -65,7 +65,7 @@
     "save_location": "Save Location",
     "show_images": "Show more Images",
     "imageview": {
-      "title": "Images for &raquo;{location}&laquo; on &raquo;{server}&laquo;",
+      "title": "Images for »{location}« on »{server}«",
       "hint": "Click on any image to for a large view with zoom and fullscreen capabilities."
     },
     "info": {
@@ -78,11 +78,11 @@
       "notcopy": "Could not copy text: {msg}",
       "notapi": "Clipboard API not supported",
       "http_create_err": "HTTP error on create location! Status: {msg}",
-      "http_create_err_unspec": "Error while saving your new marker &raquo;{msg}&laquo;",
+      "http_create_err_unspec": "Error while saving your new marker »{msg}«",
       "http_update_err": "HTTP error on update location! Status: {msg}",
-      "http_update_err_unspec": "Error while saving your updated marker &raquo;{msg}&laquo;",
+      "http_update_err_unspec": "Error while saving your updated marker »{msg}«",
       "http_delete_err": "HTTP error on delete location! Status: {msg}",
-      "http_delete_err_unspec": "Error while deleting your marker &raquo;{msg}&laquo;",
+      "http_delete_err_unspec": "Error while deleting your marker »{msg}«",
       "http_err_multifetch": "Unexpected error in composables/useMultiFetch.ts: {msg}",
       "http_err_fetch": "InitMap, FetchAPI Endpoint {cnt} failed: {msg}",
       "http_fetch_err": "Error while fetching a location",
@@ -90,7 +90,6 @@
     }
   },
   "user": {
-    "login_failed": "Login failed",
     "unknown_error": "Unknown error occurred",
     "fetch_profile_failed": "Fetch Profile failed: {msg}",
     "welcome": "Welcome, you're logged in!",
@@ -130,9 +129,6 @@
     "button_logout": "Logout",
     "title": "PaxmaP - Login",
     "login_with_discord": "Continue with Discord",
-    "username": "Username",
-    "password": "Password",
-    "submit": "Login with username and password",
     "reqtitle": "Login Required",
     "reqdesc": "You need to log in to access this feature.",
     "reqhint": "Logging in allows you to add and change locations, add images, vote them and more."
@@ -181,7 +177,7 @@
       "file_limit_reached": "File limit reached (max {max} images)",
       "max_images_allowed": "Maximum of {max} images allowed",
       "upload_successful": "Images uploaded successfully!",
-      "upload_failed": "Image upload failed for file &raquo;{file}&laquo; with error: &raquo;{error}&laquo;",
+      "upload_failed": "Image upload failed for file »{file}« with error: »{error}«",
       "upload_failed_summary": "{count} images failed to upload. Please try again later."
     },
     "error": {

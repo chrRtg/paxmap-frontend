@@ -1,3 +1,21 @@
+/**
+ * Escapes a string for use in HTML text and in quoted attribute values.
+ * Needed wherever a library takes HTML as a string (Leaflet, lightGallery).
+ *
+ * @param value text which may come from other users
+ * @returns escaped text, empty for null and undefined
+ */
+export function escapeHtml(value: unknown): string {
+  const entities: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }
+  return String(value ?? '').replace(/[&<>"']/g, (char) => entities[char])
+}
+
 export function useStringUtils() {
   /**
    * Converts the string to lowercase and removes all non-alphabetic characters.

@@ -19,10 +19,7 @@
     "button_login": "Logowanie",
     "button_logout": "Wylogowanie",
     "login_with_discord": "Kontynuuj z Discord",
-    "password": "Hasło",
-    "submit": "Zaloguj się za pomocą nazwy użytkownika i hasła",
     "title": "PaxmaP - Zaloguj się",
-    "username": "Nazwa użytkownika",
     "reqdesc": "Musisz się zalogować, aby uzyskać dostęp do tej funkcji.",
     "reqhint": "Logowanie pozwala dodawać i zmieniać lokalizacje, dodawać obrazy, głosować na nie i wiele więcej.",
     "reqtitle": "Wymagane logowanie"
@@ -57,7 +54,7 @@
     "textbox_placeholder": "Dodaj kilka notatek...",
     "save_location": "Zapisz lokalizację",
     "imageview": {
-      "title": "Obrazy dla &raquo;{location}&laquo; na &raquo;{server}&laquo;",
+      "title": "Obrazy dla »{location}« na »{server}«",
       "hint": "Kliknij dowolny obraz, aby wyświetlić go w powiększeniu i na pełnym ekranie."
     },
     "show_images": "Pokaż więcej zdjęć"
@@ -77,7 +74,7 @@
     },
     "info": {
       "loc_not_found": "Nie znaleziono identyfikatora lokalizacji {msg}",
-      "loc_switched": "PaxMap przełączył się na serwer &laquo;{msg}&raquo;, aby pokazać żądaną lokalizację"
+      "loc_switched": "PaxMap przełączył się na serwer «{msg}», aby pokazać żądaną lokalizację"
     },
     "save": "Ratować"
   },
@@ -122,7 +119,6 @@
   "user": {
     "config_title": "skonfiguruj swoje doświadczenie PaxmaP",
     "fetch_profile_failed": "Pobranie profilu nie powiodło się: {msg}",
-    "login_failed": "Logowanie nie powiodło się",
     "markervisibility_all": "Widzisz wszystkie znaczniki, nie wybrałeś żadnych ograniczeń.",
     "markervisibility_change": "Możesz to zmienić w menu użytkownika (w prawym górnym rogu).",
     "markervisibility_clan": "Widzisz znaczniki od siebie i członków swojego klanu.",
@@ -186,7 +182,7 @@
       "file_limit_reached": "Osiągnięto limit plików (maks. {max} obrazów)",
       "max_images_allowed": "Dozwolona maksymalna liczba zdjęć: {max}",
       "upload_successful": "Obrazy zostały pomyślnie przesłane!",
-      "upload_failed": "Nie udało się przesłać obrazu dla pliku &raquo;{file}&laquo; z błędem: &raquo;{error}&laquo;",
+      "upload_failed": "Nie udało się przesłać obrazu dla pliku »{file}« z błędem: »{error}«",
       "upload_failed_summary": "{count} obrazów nie mogło zostać przesłanych. Spróbuj ponownie później."
     },
     "description": "Dlaczego chcesz dodać te obrazy do galerii (opcjonalnie)?",

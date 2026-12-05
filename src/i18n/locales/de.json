@@ -19,15 +19,11 @@
     "markervisibility_clan": "du siehst Standorte von dir und deinen Clanmitgliedern.",
     "markervisibility_all": "du siehst alle Standorte, du hast keine Einschränkungen ausgewählt.",
     "markervisibility_change": "Das kannst du im Benutzermenü (oben rechts) ändern.",
-    "login_failed": "Fehler bei der Anmeldung",
     "config_title": "Konfiguriere dein PaxmaP-Erlebnis"
   },
   "login": {
     "login_with_discord": "Weiter mit Discord",
-    "password": "Passwort",
-    "submit": "Mit Benutzername und Passwort anmelden",
     "title": "PaxmaP - Login",
-    "username": "Benutzername",
     "button_login": "Login",
     "button_logout": "Abmelden",
     "reqdesc": "Du musst dich anmelden, um auf diese Funktion zugreifen zu können.",
@@ -44,7 +40,7 @@
     },
     "info": {
       "loc_not_found": "Standort-ID {msg} nicht gefunden",
-      "loc_switched": "PaxMap hat auf Server &laquo;{msg}&raquo; umgeschaltet, um deinen gewünschten Standort anzuzeigen"
+      "loc_switched": "PaxMap hat auf Server «{msg}» umgeschaltet, um deinen gewünschten Standort anzuzeigen"
     }
   },
   "guild": {
@@ -93,7 +89,7 @@
     "textbox_placeholder": "Füge einige Notizen hinzu ...",
     "save_location": "Standort speichern",
     "imageview": {
-      "title": "Bilder für &raquo;{location}&laquo; auf &raquo;{server}&laquo;",
+      "title": "Bilder für »{location}« auf »{server}«",
       "hint": "Klicke auf ein beliebiges Bild, um eine große Ansicht mit Zoom- und Vollbildfunktion zu erhalten."
     },
     "show_images": "Mehr Bilder anzeigen"
@@ -186,7 +182,7 @@
       "file_limit_reached": "Dateilimit erreicht (max {max} Bilder)",
       "max_images_allowed": "Maximal zulässige Anzahl von {max} Bildern",
       "upload_successful": "Bilder erfolgreich hochgeladen!",
-      "upload_failed": "Bildhochladen fehlgeschlagen für Datei &raquo;{file}&laquo; mit Fehler: &raquo;{error}&laquo;",
+      "upload_failed": "Bildhochladen fehlgeschlagen für Datei »{file}« mit Fehler: »{error}«",
       "upload_failed_summary": "{count} Bilder konnten nicht hochgeladen werden. Bitte versuche es später erneut."
     },
     "description": "Bitte teile deine Gedanken zu deinen Bildern mit (optional)",

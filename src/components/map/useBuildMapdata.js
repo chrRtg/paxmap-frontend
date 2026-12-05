@@ -2,7 +2,7 @@ import { watch, nextTick } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { usePDServerComposable } from '@/components/map/usePDServer.ts'
-import { useStringUtils } from '@/composables/useStringUtils'
+import { useStringUtils, escapeHtml } from '@/composables/useStringUtils'
 import * as L from 'leaflet'
 
 
@@ -192,7 +192,7 @@ export function useBuildMapdataComposable() {
    * @returns {L.Marker} - The created marker with tooltip.
    */
   function addLocationToMap(location, cSlug, ctSlug) {
-    var tooltip_text = mapStore.mapCategoriesLookup[cSlug].name;
+    var tooltip_text = escapeHtml(mapStore.mapCategoriesLookup[cSlug].name);
     var marker_class = 'marker_icon';
 
     // if location is owned by the user, highlight the marker background
@@ -202,7 +202,7 @@ export function useBuildMapdataComposable() {
 
     // if location has a description, add it to the tooltip and highlight the marker
     if (location.description) {
-      tooltip_text += '<br>' + location.description;
+      tooltip_text += '<br>' + escapeHtml(location.description);
       marker_class += ' marker_desc_border'
     }
 
@@ -258,7 +258,7 @@ export function useBuildMapdataComposable() {
 
     const marker = L.marker([location.lat, location.lon], {
       icon: L.divIcon({
-        html: '<div>' + location.description + '</div>',
+        html: '<div>' + escapeHtml(location.description) + '</div>',
         className: 'text-label',
         iconSize: null
       }),

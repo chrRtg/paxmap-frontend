@@ -32,7 +32,7 @@ app.use(head)
 app.use(Vue3Toastify, {
   autoClose: 3000,
   position: toast.POSITION.BOTTOM_RIGHT,
-  dangerouslyHTMLString: true,
+  dangerouslyHTMLString: false,
   theme: 'dark',
   newestOnTop: true,
   clearOnUrlChange: true,

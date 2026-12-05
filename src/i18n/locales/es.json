@@ -19,10 +19,7 @@
     "button_login": "Inicio de sesión",
     "button_logout": "Cierre de sesión",
     "login_with_discord": "Continuar con Discordia",
-    "password": "Contraseña",
-    "submit": "Iniciar sesión con nombre de usuario y contraseña",
     "title": "PaxmaP - Inicio de sesión",
-    "username": "Nombre de usuario",
     "reqdesc": "Debes iniciar sesión para acceder a esta función.",
     "reqhint": "Iniciar sesión te permite añadir y cambiar ubicaciones, añadir imágenes, votarlas y mucho más.",
     "reqtitle": "Inicio de sesión obligatorio"
@@ -33,13 +30,13 @@
     "edit_marker": "Editar marcador",
     "error": {
       "http_create_err": "Error HTTP al crear ubicación Estado: {msg}",
-      "http_create_err_unspec": "Error al guardar tu nuevo marcador &raquo;{msg}&laquo;",
+      "http_create_err_unspec": "Error al guardar tu nuevo marcador »{msg}«",
       "http_delete_err": "Error HTTP en la ubicación de borrado Estado: {msg}",
-      "http_delete_err_unspec": "Error al borrar tu marcador &raquo;{msg}&laquo;",
+      "http_delete_err_unspec": "Error al borrar tu marcador »{msg}«",
       "http_err_fetch": "InitMap, FetchAPI Endpoint {cnt} ha fallado: {msg}",
       "http_err_multifetch": "Error inesperado en composables/useMultiFetch.ts: {msg}",
       "http_update_err": "Error HTTP al actualizar la ubicación Estado: {msg}",
-      "http_update_err_unspec": "Error al guardar tu marcador actualizado &raquo;{msg}&laquo;",
+      "http_update_err_unspec": "Error al guardar tu marcador actualizado »{msg}«",
       "notapi": "API de portapapeles no compatible",
       "notcopy": "No se ha podido copiar el texto: {msg}",
       "http_fetch_err": "Error al buscar una ubicación",
@@ -57,7 +54,7 @@
     "textbox_placeholder": "Añade algunas notas...",
     "save_location": "Guardar ubicación",
     "imageview": {
-      "title": "Imágenes para &raquo;{location}&laquo; en &raquo;{server}&laquo;",
+      "title": "Imágenes para »{location}« en »{server}«",
       "hint": "Haz clic en cualquier imagen para verla en grande con zoom y a pantalla completa."
     },
     "show_images": "Mostrar más imágenes"
@@ -77,7 +74,7 @@
     },
     "info": {
       "loc_not_found": "ID de ubicación {msg} no encontrado",
-      "loc_switched": "PaxMap cambió al servidor &laquo;{msg}&raquo; para mostrar tu ubicación específica solicitada"
+      "loc_switched": "PaxMap cambió al servidor «{msg}» para mostrar tu ubicación específica solicitada"
     },
     "save": "Guardar"
   },
@@ -122,7 +119,6 @@
   "user": {
     "config_title": "configura tu experiencia PaxmaP",
     "fetch_profile_failed": "Error al recuperar perfil: {msg}",
-    "login_failed": "error de inicio de sesion",
     "markervisibility_all": "Ves todos los marcadores, no seleccionaste restricciones.",
     "markervisibility_change": "Puedes cambiar esto en el menú de usuario (arriba a la derecha).",
     "markervisibility_clan": "Ves marcadores tuyos y de los miembros de tu clan.",
@@ -186,7 +182,7 @@
       "file_limit_reached": "Límite de archivos alcanzado (máx {máx} imágenes)",
       "max_images_allowed": "Máximo de {max} imágenes permitidas",
       "upload_successful": "¡Imágenes subidas exitosamente!",
-      "upload_failed": "Error al cargar imagen para archivo &raquo;{file}&laquo; con error: &raquo;{error}&laquo;",
+      "upload_failed": "Error al cargar imagen para archivo »{file}« con error: »{error}«",
       "upload_failed_summary": "{count} imágenes no se pudieron cargar. Por favor, inténtalo más tarde."
     },
     "description": "¿Por qué deseas añadir estas imágenes a la galería? (opcional)",

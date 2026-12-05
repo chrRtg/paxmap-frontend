@@ -10,6 +10,7 @@ import lgZoom from 'lightgallery/plugins/zoom'
 import lgFullscreen from 'lightgallery/plugins/fullscreen'
 import type { LightGallery } from 'lightgallery'
 import i18n from '@/i18n'
+import { escapeHtml } from '@/composables/useStringUtils'
 import GalleryVoteButtons from '@/components/gallery/ui/GalleryVoteButtons.vue'
 
 // Styles
@@ -102,7 +103,7 @@ function handleFetchLocationImagesResponse(gallery_data: PdGalleryItem[]) {
   const lgItems = gallery_data.map((item) => ({
     src: props.storageBaseUrl + item.path,
     thumb: props.storageBaseUrl + item.path,
-    subHtml: `<span>${props.item.pdlocation.categorie.name} (${props.item.pdlocation.categorie.categorytype.name}) :: ${props.item.pdlocation.map.name} (${props.item.pdserver.name} - ${props.item.pdserver.region})</span>`,
+    subHtml: `<span>${escapeHtml(props.item.pdlocation.categorie.name)} (${escapeHtml(props.item.pdlocation.categorie.categorytype.name)}) :: ${escapeHtml(props.item.pdlocation.map.name)} (${escapeHtml(props.item.pdserver.name)} - ${escapeHtml(props.item.pdserver.region)})</span>`,
   }))
 
   if (lgItems.length > 0) {

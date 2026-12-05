@@ -1,6 +1,7 @@
 // directives/linkify.ts
 import type { Directive, DirectiveBinding } from 'vue'
 import linkifyStr from 'linkify-string'
+import { escapeHtml } from '@/composables/useStringUtils'
 
 const linkifyDirective: Directive = {
   mounted(el: HTMLElement, binding: DirectiveBinding<string>) {
@@ -9,12 +10,6 @@ const linkifyDirective: Directive = {
   updated(el: HTMLElement, binding: DirectiveBinding<string>) {
     updateLinkify(el, binding.value)
   },
-}
-
-function escapeHtml(text: string): string {
-  const div = document.createElement('div')
-  div.textContent = text
-  return div.innerHTML
 }
 
 /**

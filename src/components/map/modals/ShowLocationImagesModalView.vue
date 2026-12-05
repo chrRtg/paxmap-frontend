@@ -4,6 +4,7 @@ import { VueFinalModal } from 'vue-final-modal'
 import { Icon } from '@iconify/vue'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
+import { escapeHtml } from '@/composables/useStringUtils'
 import lightGallery from 'lightgallery'
 import lgThumbnail from 'lightgallery/plugins/thumbnail'
 import lgZoom from 'lightgallery/plugins/zoom'
@@ -103,15 +104,14 @@ function getCategoryNameByLocationId(locId: number | undefined) {
       </button>
 
       <div class="px-5 py-5 flex-shrink-0">
-        <p
-          class="pb-5 text-2xl font-semibold leading-5 text-slate-300"
-          v-html="
+        <p class="pb-5 text-2xl font-semibold leading-5 text-slate-300">
+          {{
             $t('mapedit.imageview.title', {
               location: getCategoryNameByLocationId(props.location_id),
               server: userStore.server.name,
             })
-          "
-        ></p>
+          }}
+        </p>
       </div>
 
       <div
@@ -123,9 +123,10 @@ function getCategoryNameByLocationId(locId: number | undefined) {
           v-for="img in images"
           :key="STORAGE_BASE_URL + img.path"
           :href="STORAGE_BASE_URL + img.path"
-          :data-sub-html="`<div class='caption'>${img.description ?? ''} by ${img.user.name}</div>`"
+          :data-sub-html="`<div class='caption'>${escapeHtml(img.description)} by ${escapeHtml(img.user.name)}</div>`"
         >
-          <img :src="STORAGE_BASE_URL + img.path" :alt="img.description ?? ''" />
+          <!-- lightGallery copies the alt text unescaped into its own markup -->
+          <img :src="STORAGE_BASE_URL + img.path" :alt="escapeHtml(img.description)" />
         </a>
       </div>
       <div class="text-xs text-neutral-300 m-2 p-2 bg-neutral-700">

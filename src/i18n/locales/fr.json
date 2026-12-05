@@ -19,15 +19,11 @@
     "markervisibility_clan": "Tu vois les lieux de toi et de ton clan.",
     "markervisibility_all": "Tu vois tout, aucune restriction choisie.",
     "markervisibility_change": "Tu peux changer ça dans le menu en haut à droite.",
-    "login_failed": "Erreur de connexion",
     "config_title": "Personnalise ton expérience PaxmaP"
   },
   "login": {
     "login_with_discord": "Continuer avec Discord",
-    "password": "Mot de passe",
-    "submit": "Connexion avec pseudo et mot de passe",
     "title": "PaxmaP - Connexion",
-    "username": "Pseudo",
     "button_login": "Entrer",
     "button_logout": "Déco",
     "reqdesc": "Tu dois te connecter pour accéder à cette fonction.",
@@ -44,7 +40,7 @@
     },
     "info": {
       "loc_not_found": "Lieu ID {msg} introuvable",
-      "loc_switched": "PaxMap a basculé vers le serveur &laquo;{msg}&raquo; pour afficher votre emplacement spécifique demandé"
+      "loc_switched": "PaxMap a basculé vers le serveur «{msg}» pour afficher votre emplacement spécifique demandé"
     }
   },
   "guild": {
@@ -71,13 +67,13 @@
       "notapi": "API presse-papiers non supportée",
       "notcopy": "Impossible de copier : {msg}",
       "http_create_err": "Erreur HTTP en créant le lieu ! Statut : {msg}",
-      "http_create_err_unspec": "Échec de l’enregistrement du nouveau lieu &raquo;{msg}&laquo;",
+      "http_create_err_unspec": "Échec de l’enregistrement du nouveau lieu »{msg}«",
       "http_delete_err": "Erreur HTTP en supprimant le lieu ! Statut : {msg}",
-      "http_delete_err_unspec": "Échec de la suppression du lieu &raquo;{msg}&laquo;",
+      "http_delete_err_unspec": "Échec de la suppression du lieu »{msg}«",
       "http_err_fetch": "InitMap, échec du fetchAPI {cnt} : {msg}",
       "http_err_multifetch": "Erreur inattendue dans composables/useMultiFetch.ts : {msg}",
       "http_update_err": "Erreur HTTP en mettant à jour le lieu ! Statut : {msg}",
-      "http_update_err_unspec": "Échec de l’enregistrement du lieu mis à jour &raquo;{msg}&laquo;",
+      "http_update_err_unspec": "Échec de l’enregistrement du lieu mis à jour »{msg}«",
       "http_fetch_err": "Erreur lors de la recherche d'un lieu",
       "http_fetch_err_unspec": "Erreur d'exécution lors de la recherche d'un emplacement mis à jour."
     },
@@ -93,7 +89,7 @@
     "textbox_placeholder": "Ajoute une note...",
     "save_location": "Enregistrer l'emplacement",
     "imageview": {
-      "title": "Images pour &raquo;{location}&laquo; sur &raquo;{server}&laquo;",
+      "title": "Images pour »{location}« sur »{server}«",
       "hint": "Clique sur une image pour l'agrandir, avec possibilité de zoom et de plein écran."
     },
     "show_images": "Afficher plus d'images"
@@ -186,7 +182,7 @@
       "file_limit_reached": "Limite de fichiers atteinte (max {max} images)",
       "max_images_allowed": "Maximum de {max} images autorisées",
       "upload_successful": "Images téléchargées avec succès!",
-      "upload_failed": "Échec du téléchargement de l'image pour le fichier &raquo;{file}&laquo; avec erreur: &raquo;{error}&laquo;",
+      "upload_failed": "Échec du téléchargement de l'image pour le fichier »{file}« avec erreur: »{error}«",
       "upload_failed_summary": "{count} images n'ont pas pu être téléchargées. Merci de réessayer plus tard."
     },
     "description": "Pourquoi veux-tu ajouter ces images à la galerie (facultatif) ?",
