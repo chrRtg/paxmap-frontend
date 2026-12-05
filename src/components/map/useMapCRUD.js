@@ -4,6 +4,7 @@ import { useMapHistoryComposable } from '@/components/map/useMapHistory'
 import { toast } from 'vue3-toastify'
 import { useI18n } from 'vue-i18n'
 import { useBuildMapdataComposable } from './useBuildMapdata'
+import { useStringUtils } from '@/composables/useStringUtils'
 
 
 export function useMapCRUDComposable() {
@@ -11,6 +12,7 @@ export function useMapCRUDComposable() {
   const userStore = useUserStore()
   const mapHistory = useMapHistoryComposable()
   const { addMarkerToMap } = useBuildMapdataComposable()
+  const { reduceString } = useStringUtils()
   const { t } = useI18n()
 
   let lastMarker = null
@@ -145,19 +147,14 @@ export function useMapCRUDComposable() {
       if (result && result[0] && result.length > 0) {
         const location = result[0];
 
-        // Remove old marker if it exists
-        const ctSlug = location.cattype_slug;
-        const cSlug = location.cat_slug;
+        // Remove this location's old marker from its layer, other markers stay
+        const ctSlug = reduceString(location.cattype_slug);
+        const cSlug = reduceString(location.cat_slug);
+        const layerGroup = mapStore.mapData[location.mapname]?.['mapdatalayer']?.[ctSlug]?.[cSlug];
 
-        // Find and remove the marker from the layer group
-        if (mapStore.mapData[location.mapname]?.['mapdatalayer']?.[ctSlug]?.[cSlug]) {
-          const layerGroup = mapStore.mapData[location.mapname]['mapdatalayer'][ctSlug][cSlug];
-          layerGroup.eachLayer((layer) => {
-            if (layer.options?.locationId === result.id) {
-              mapStore.map.removeLayer(layer);
-            }
-          });
-        }
+        layerGroup?.getLayers()
+          .filter((layer) => layer.options.myCustomId === location.pd_id)
+          .forEach((layer) => layerGroup.removeLayer(layer));
 
         // Re-Add the updated marker to the map
         addMarkerToMap(location);
