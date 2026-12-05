@@ -18,11 +18,11 @@ export function useMapFilterComposable() {
     renderFilterState()
   }
 
-  watch(() => mapStore.mapDataChanged, (newVal, oldVal) => {
+  watch(() => mapStore.mapDataChanged, () => {
     renderFilterState()
   })
 
-  watch(() => mapStore.filterForceShow, (newVal, oldVal) => {
+  watch(() => mapStore.filterForceShow, () => {
     filterForceShowChanged()
   })
 
@@ -83,7 +83,7 @@ export function useMapFilterComposable() {
       );
 
       // add categories
-      for (const [ckey, cvalue] of Object.entries(sorted_category)) {
+      for (const cvalue of Object.values(sorted_category)) {
         // if value.slug is one of poi, roleplay, structures, sitesdungeons set them to true as the map default
         if (['poi', 'roleplay', 'structures', 'sitesdungeons'].includes(value.slug)) {
           filterstate[value.slug][cvalue.slug] = true;
@@ -106,7 +106,7 @@ export function useMapFilterComposable() {
     const sval = mapStore.filterstate[groupSlug]._state > 50 ? false : true // enable or disable all in category group?
     mapStore.filterstate[groupSlug]._state = sval ? 100 : 0
 
-    for (const [categorySlug, value] of Object.entries(mapStore.filterstate[groupSlug])) {
+    for (const categorySlug of Object.keys(mapStore.filterstate[groupSlug])) {
       if (categorySlug.startsWith('_')) {
         continue
       }
@@ -154,7 +154,7 @@ export function useMapFilterComposable() {
    */
   function renderFilterState() {
     for (const [categoryGroupSlug, cgvalue] of Object.entries(mapStore.filterstate)) {
-      for (const [categorySlug, cvalue] of Object.entries(cgvalue)) {
+      for (const categorySlug of Object.keys(cgvalue)) {
         if (categorySlug.startsWith('_')) {
           continue
         }

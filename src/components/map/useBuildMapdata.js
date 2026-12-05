@@ -1,4 +1,4 @@
-import { watch, nextTick, toRaw } from 'vue'
+import { watch, nextTick } from 'vue'
 import { useMapStore } from '@/stores/mapstore'
 import { useUserStore } from '@/stores/userstore'
 import { usePDServerComposable } from '@/components/map/usePDServer.ts'

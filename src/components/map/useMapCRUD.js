@@ -109,7 +109,7 @@ export function useMapCRUDComposable() {
       if (!response.ok) {
         toast.error(t('mapedit.error.http_update_err', { msg: response.status }), { "autoClose": 10000 })
       }
-      const result = await response.text();
+      await response.text();
       updateSingleLocation(location.pd_id);
     } catch (error) {
       toast.error(t('mapedit.error.http_update_err_unspec', { msg: error.message }), { "autoClose": 10000 });

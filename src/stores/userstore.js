@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { get, useStorage } from '@vueuse/core'
+import { useStorage } from '@vueuse/core'
 
 export const useUserStore = defineStore('userStore', {
   state: () => ({

@@ -1,4 +1,4 @@
-import { onMounted, reactive } from 'vue'
+import { reactive } from 'vue'
 import { useUserStore } from '@/stores/userstore'
 import { useMapStore } from '@/stores/mapstore'
 import { useModal } from 'vue-final-modal'
