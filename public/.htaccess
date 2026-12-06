@@ -18,11 +18,6 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
 
-  # Enforced right away: nobody may frame the map, no plugins, no foreign <base>
-  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
-
-  # The complete policy only reports to the browser console for now. Once normal
-  # use shows no violations: delete the line above, rename this header to
-  # Content-Security-Policy and add "frame-ancestors 'none'" to it.
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.paxtools.info https://cdn.discordapp.com; font-src 'self' data:; connect-src 'self' https://api.paxtools.info https://api.iconify.design; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+  # Enforced. Adjust the hosts here together with .env.production.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.paxtools.info https://cdn.discordapp.com; font-src 'self' data:; connect-src 'self' https://api.paxtools.info https://api.iconify.design; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 </IfModule>
